@@ -110,9 +110,13 @@ function changeCat(next) {
   music.choose(next);
   showDrink(next);
   deck.dataset.country = next;
-  picker.value = next;
-  const [place, catName] = picker.selectedOptions[0].textContent.split(' · ');
+  const option = picker.querySelector('[value="'+next+'"]');
+  picker.querySelector('[aria-selected="true"]').setAttribute('aria-selected','false');
+  option.setAttribute('aria-selected','true');
+  const place = option.querySelector('span').textContent;
+  const catName = option.querySelector('small').textContent;
   byId('country-name').textContent = place;
+  byId('choose-cat').setAttribute('aria-label','Choose a cat, '+place);
   document.querySelector('h1').firstChild.nodeValue = catName.replace(/Cat$/, '');
   document.title = catName + ' · Musical Cat';
   byId('headdress').innerHTML = costume?.hat ?? '';
@@ -137,9 +141,5 @@ function fromHash() {
   const name = Object.keys(worlds).find(key=>worlds[key].name===hash) || hash;
   changeCat(Object.hasOwn(worlds,name) ? name : 'india');
 }
-picker.onchange = () => {
-  picker.blur();
-  chooseCat(picker.value);
-};
 window.addEventListener('hashchange',fromHash);
 fromHash();

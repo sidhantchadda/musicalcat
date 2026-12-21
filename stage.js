@@ -179,7 +179,6 @@ for (const button of document.querySelectorAll('.tools [aria-keyshortcuts], #loo
 
 document.addEventListener('keydown',e => {
   if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
-  if (e.target instanceof HTMLSelectElement) return;
   const code = e.code || (e.key === ' ' ? 'Space' : e.key.toUpperCase());
   const key = code.replace(/^(Key|Digit|Numpad)/,'');
   const binding = shortcuts.get(key);
@@ -187,6 +186,8 @@ document.addEventListener('keydown',e => {
   if (!binding && (!tool || tool.disabled || tool.closest('[hidden]'))) return;
   e.preventDefault();
   if (e.repeat) return;
+  // After keyboard selection, the first musical shortcut returns Space to Meow.
+  if (e.target?.id === 'choose-cat') e.target.blur();
   if (tool) tool.click();
   else hit(binding.id,binding.degree);
 });

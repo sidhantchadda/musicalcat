@@ -10,7 +10,7 @@
   <title>Bhangra Cat · Musical Cat</title>
   <link rel="icon" type="image/svg+xml" href="paw.svg">
   <link rel="preload" as="font" type="font/woff2" href="fonts/Shrikhand.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=878c08d5">
+  <link rel="stylesheet" href="style.css?v=2009cd81">
 </head>
 <body>
   <main id="stage" data-country="india">
@@ -18,19 +18,23 @@
       <div class="brand">
       <h1>Bhangra <span>Cat</span><svg viewBox="0 0 38 40" aria-hidden="true"><path d="M4 19L7 2Q8 -1 14 2T15 7L7 20ZM12 24L28 10Q32 7 35 13Q37 17 33 18L14 27ZM16 32L32 30Q36 30 35 36T30 40L16 35Z"/></svg></h1>
       <div class="countries">
-        <label class="pick">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12H22"/></svg>
+        <button class="pick" id="choose-cat" aria-haspopup="listbox" aria-controls="countries" aria-expanded="false" aria-label="Choose a cat, India">
+          <svg viewBox="0 0 32 32" aria-hidden="true" stroke="currentColor" stroke-linejoin="round">
+            <circle cx="16" cy="16" r="14" fill="#7adeff"/>
+            <path d="M3 11Q6 3 15 2L14 7 9 9 10 13 15 15 12 20 11 26 8 23 7 17Z M23 4L18 10 23 13 29 12Q28 7 23 4Z M30 16L23 15 19 19 22 23 21 29Q29 26 30 16Z" stroke-width="1.6" fill="#80d679"/>
+            <circle cx="16" cy="16" r="14" fill="none" stroke-width="2.7"/>
+          </svg>
           <span id="country-name">India</span>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6L8 11 13 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <select id="countries" aria-label="Choose a cat">
-            <option value="india">India · Bhangra Cat</option>
-            <option value="china">China · Lantern Cat</option>
-            <option value="mexico">Mexico · Mariachi Cat</option>
-            <option value="nigeria">Nigeria · Afrobeat Cat</option>
-            <option value="ireland">Ireland · Celtic Cat</option>
-            <option value="korea">South Korea · K-Pop Cat</option>
-          </select>
-        </label>
+        </button>
+        <div id="countries" role="listbox" aria-label="Choose a cat" hidden>
+          <button role="option" tabindex="-1" value="india" aria-selected="true"><span>India</span><small>Bhangra Cat</small></button>
+          <button role="option" tabindex="-1" value="china" aria-selected="false"><span>China</span><small>Lantern Cat</small></button>
+          <button role="option" tabindex="-1" value="mexico" aria-selected="false"><span>Mexico</span><small>Mariachi Cat</small></button>
+          <button role="option" tabindex="-1" value="nigeria" aria-selected="false"><span>Nigeria</span><small>Afrobeat Cat</small></button>
+          <button role="option" tabindex="-1" value="ireland" aria-selected="false"><span>Ireland</span><small>Celtic Cat</small></button>
+          <button role="option" tabindex="-1" value="korea" aria-selected="false"><span>South Korea</span><small>K-Pop Cat</small></button>
+        </div>
       </div>
       </div>
       <div class="tools">
@@ -281,7 +285,7 @@
   <script src="bank.js"></script>
   <script src="music.js?v=27dbb059"></script>
   <script src="looper.js?v=33744022"></script>
-  <script src="stage.js?v=422da089"></script>
+  <script src="stage.js?v=48989c05"></script>
   <script src="pedal.js?v=e27101b3"></script>
   <script src="instruments.js?v=0618fbac"></script>
   <script src="costumes.js"></script>
@@ -291,7 +295,8 @@
   <script src="jig.js"></script>
   <script src="seoul.js"></script>
   <script src="drinks.js"></script>
-  <script src="worlds.js"></script>
+  <script src="worlds.js?v=03a4d37e"></script>
+  <script src="picker.js?v=e365ec1f"></script>
 </body>
 <!-- GitHub mark from Primer Octicons
 MIT License
