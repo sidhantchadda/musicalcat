@@ -28,6 +28,7 @@ const music = (() => {
   const positions = new Map();
   const pitch = semitones => 2 ** (semitones / 12);
   let context, master, buffers, loopBus;
+  let playbackSession;
   const active = new Set();
   // Fade the previous performance of the same sustained sound on another tap.
   const retriggerFade = new Map([
@@ -40,15 +41,47 @@ const music = (() => {
     return b;
   }
 
+  function releaseSession() {
+    if (!playbackSession) return;
+    try {
+      playbackSession.type = 'auto';
+    } catch {
+      // Embedded browsers can revoke access as the page goes into the background.
+    }
+    playbackSession = undefined;
+  }
+
+  function resume() {
+    if (!context || context.state === 'running' || context.state === 'closed') return;
+    // A touch may still be awaiting user activation. Retry on release using
+    // the same context, which already has the first note queued.
+    context.resume().catch(() => {});
+  }
+
   function unlock() {
-    if (!context) {
+    // iOS can mute ambient Web Audio with the ringer switch. Request the
+    // music playback category only when the player starts using sound.
+    if (!playbackSession && window.navigator?.maxTouchPoints) {
+      try {
+        const session = window.navigator.audioSession;
+        if (session) {
+          session.type = 'playback';
+          playbackSession = session;
+        }
+      } catch {
+        // Audio Session is optional. Keep the normal Web Audio path available.
+      }
+    }
+    if (!context || context.state === 'closed') {
       context = new (window.AudioContext || window.webkitAudioContext)({latencyHint: 'interactive'});
+      active.clear();
+      loopBus = undefined;
       buffers = samples.map(buffer);
       master = context.createGain();
       master.gain.value = .76;
       master.connect(context.destination);
     }
-    if (context.state !== 'running') context.resume();
+    resume();
   }
 
   // Apply the WAV mixer's soft clipping once to all the layers together.
@@ -324,7 +357,7 @@ const music = (() => {
     return new Blob([output],{type:'audio/wav'});
   }
 
-  return {unlock, play, live, cancel, groove, mix, wav,
+  return {unlock, resume, releaseSession, play, live, cancel, groove, mix, wav,
     choose(country) { kit = kits[country]; positions.clear(); },
     get stepTime() { return kit.step; },
     get now() { return context?.currentTime || 0; },

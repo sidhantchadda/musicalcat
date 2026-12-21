@@ -167,4 +167,5 @@ document.addEventListener('visibilitychange',() => {
     pedal.stop();
     renderPedal();
   }
+  music.releaseSession();
 });

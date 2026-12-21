@@ -132,6 +132,12 @@ jam.onclick = () => {
   jam.querySelector('span').textContent = 'Stop Jam';
 };
 
+// Non-mouse pointerdown may precede the browser's first user activation.
+// Retry audio on release without playing or recording a second hit.
+for (const type of ['pointerup','touchend','click']) {
+  document.addEventListener(type,music.resume,{capture:true,passive:true});
+}
+
 document.querySelectorAll('[data-hit]').forEach(button => {
   button.addEventListener('pointerdown', e => {
     if (e.button !== 0 || (scene.classList.contains('playable') && button.matches('.hit-l,.hit-r'))) return;
