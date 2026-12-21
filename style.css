@@ -21,11 +21,14 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-touch-callout:none;touc
 button:focus-visible{outline:4px solid #08787f;outline-offset:6px}
 main {height:100svh;min-height:540px;display:flex;flex-direction:column;overflow:hidden;position:relative;isolation:isolate;user-select:none;-webkit-user-select:none}
 @supports(height:100dvh){main{height:100dvh}}
-header{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:clamp(22px,3.7vh,48px) clamp(24px,3.6vw,80px);pointer-events:none}
+header{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:clamp(10px,1vw,17px);padding:clamp(22px,3.7vh,48px) clamp(24px,3.6vw,80px);pointer-events:none}
 h1 {position:relative;font:normal clamp(2.25rem,3.65vw,4rem)/1 Shrikhand,Georgia,serif;letter-spacing:-.057em;white-space:nowrap;padding-top:.1em;text-shadow:0 .055em #ffc152;transform:rotate(-3deg)}
 h1 span{color:var(--pink)}
 h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
-.tools{display:flex;gap:clamp(10px,1vw,17px);align-items:center;pointer-events:auto}
+#github{pointer-events:auto;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--ink)}
+#github:hover,#github:focus-visible{background:#fffbebaa}
+#github:focus-visible{outline:3px solid #08787f}
+.tools{display:flex;gap:inherit;align-items:center;pointer-events:auto}
 .tools button{border:var(--rim) solid var(--ink);border-radius:999px;background:#fffbeb;box-shadow:0 3px 0 var(--ink);display:flex;justify-content:center;align-items:center;gap:9px;font-weight:600;font-size:1.125rem;white-space:nowrap;padding:0 1.15em;height:48px;transition:transform .12s,box-shadow .12s}
 .tools svg{width:1.12em;fill:currentColor}
 #jam{background:var(--gold)}
@@ -85,10 +88,6 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 @keyframes fly{from{transform:translate(-50%,-20%) scale(.4) rotate(0);opacity:.2}16%{opacity:1}75%{opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.15) rotate(var(--rot));opacity:0}}
 .deck{position:relative;flex:none;height:var(--deck-height);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(14px,1.85vh,23px);padding-bottom:1.1vh;background:var(--paper)}
 .deck:before{content:'';position:absolute;bottom:99%;width:112%;height:clamp(14px,2.5vh,32px);border-radius:50% 50% 0 0/100% 100% 0 0;background:var(--paper)}
-.credit{display:flex;align-items:center;justify-content:center;gap:6px}
-#github{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#695749}
-#github:hover,#github:focus-visible{color:var(--ink);background:#39221610}
-#github:focus-visible{outline:3px solid #08787f}
 #support{font-weight:600;display:inline-flex;gap:.38em;align-items:center;justify-content:center;color:var(--ink);background:color-mix(in srgb,var(--gold) 52%,#fffce9);border:2px solid var(--ink);box-shadow:0 2px var(--ink);border-radius:999px;white-space:nowrap;text-decoration:none;padding:.16rem .96rem .16rem .55rem;min-height:40px;font-size:1rem;transition:transform .15s,background-color .15s}
 #drink-icon{width:1.95em;height:1.95em;transform:rotate(-8deg);transition:transform .22s ease-out}
 #support:hover,#support:focus-visible{background:var(--gold)}
@@ -101,7 +100,7 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 @media(max-height:660px) and (orientation:landscape){
   :root{--deck-height:calc(var(--height) + 2.5rem)}
   #support{font-size:.875rem;min-height:32px;padding-block:0}
-  #github{height:32px}
+  #github{width:32px;height:32px}
   #drink-icon{width:1.8em;height:1.8em}
 }
 .hint{display:flex;align-items:center;gap:13px;font-size:clamp(1rem,2.1vh,1.35rem);font-weight:500;color:#67422a}
@@ -207,9 +206,9 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 }
 @media (max-width:650px) and (orientation:portrait) {
   main{min-height:570px}
-  header{flex-direction:column;gap:16px;padding:clamp(13px,2.8svh,26px) 0 0}
+  header{display:grid;grid-template-columns:1fr auto;gap:16px 4px;padding:clamp(13px,2.8svh,26px) 4% 0}
   h1{font-size:clamp(2rem,10vw,3.25rem)}
-  .tools{gap:10px}
+  .tools{grid-area:2/1/3/-1;justify-self:center;gap:10px}
   .tools button{font-size:1rem;padding:0 14px;height:40px;gap:6px}
   .tools svg{min-width:0}
   .dancer{width:min(102%,57vh,calc((100dvh - var(--deck-height) - 151px)*1.20));bottom:4.5%}
@@ -226,7 +225,7 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
   .hint{font-size:1rem}
 }
 @media (max-height:720px) and (orientation:portrait){
-  header{padding-top:12px;gap:9px}
+  header{padding-top:12px;row-gap:9px}
   .tools button{height:35px}
   h1{font-size:1.9rem}
   :root{--height:230px}
@@ -342,7 +341,7 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 }
 
 /* Country switcher */
-.brand{position:relative}
+.brand{position:relative;margin-right:auto}
 .countries{width:max-content;position:absolute;top:calc(100% + 14px);left:0;pointer-events:auto;font-size:clamp(.94rem,1.19vw,1.18rem);font-weight:600}
 .pick,#countries{border:var(--rim) solid var(--ink);background:#fffbeb;box-shadow:0 3px var(--ink)}
 .pick{display:flex;align-items:center;white-space:nowrap;height:calc(2.32em + 2 * var(--rim));gap:.44em;padding:0 .83em 0 .68em;border-radius:50px;transition:background .16s}
@@ -410,15 +409,16 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
   .pick{height:2.4em;padding:0 .62em}
 }
 @media(max-width:650px) and (orientation:portrait){
-  .brand{display:flex;justify-content:space-between;align-items:center;width:92%}
+  .brand{display:flex;justify-content:space-between;align-items:center;width:100%}
   .countries{position:relative;top:auto;font-size:clamp(.87rem,3.85vw,1.05rem)}
   #countries{left:auto;right:0;transform-origin:calc(100% - 2rem) top;max-height:calc(100dvh - 6.5rem)}
   .pick{height:2.65em;padding:0 .65em}
-  h1{font-size:min(8vw,2.9rem)}
+  h1{font-size:min(7.15vw,2.9rem)}
   .hint{font-size:clamp(.84rem,3.9vw,1rem);gap:7px}
 }
 @media(max-width:380px) and (orientation:portrait){
-  h1{font-size:7.45vw}
+  h1{font-size:6.9vw}
+  #github{width:34px;height:34px}
   .pick svg:first-child{display:none}
   .pick{padding:0 .51em}
 }
@@ -473,7 +473,7 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 #waveHand{transform-origin:219px 320px}
 @media(max-width:650px) and (orientation:portrait){
   [data-country=korea] .countries{font-size:clamp(.81rem,3.6vw,1rem)}
-  [data-country=nigeria] h1{font-size:min(7.45vw,2.9rem)}
+  [data-country=nigeria] h1{font-size:min(6.8vw,2.9rem)}
   [data-country=nigeria] .pad span{font-size:clamp(.71rem,3.2vw,1rem)}
   [data-country=nigeria] .rise{display:none}
   #stage[data-country=nigeria] .landscape{background-size:max(100%,83svh) 100%}
