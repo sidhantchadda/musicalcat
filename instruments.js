@@ -148,7 +148,7 @@ function switchTo(id,force = false) {
   const playable = id === 2 || id === 4;
   scene.classList.toggle('playable', playable);
   scene.setAttribute('aria-label',playable ? 'Slide to play '+labels[id] : id < 2 ? worlds[country].intro : 'Tap the cat to play '+labels[id]);
-  if (!recording) hint.textContent = 'Press a key or tap to play';
+  if (!pedal.recording) hint.textContent = 'Press a key or tap to play';
   dancer.dataset.instrument = local ? names[id] : 'world';
   dancer.dataset.pose = id < 2 ? 0 : id;
   document.querySelectorAll('.hit-l,.hit-r').forEach((button,i) => {

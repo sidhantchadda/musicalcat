@@ -22,7 +22,15 @@ Choose a country to switch cats. Bhangra Cat opens by default. Use `#china`, `#m
 | H | Agogo | Irish harp | Hi-hat |
 | Space | Meow | Meow | Meow |
 
-Tap either melodic instrument to step through a short riff, or slide across the illustration to play its ten notes. Tap the cat’s face to meow. Press J for Auto Jam or K to start and stop recording. Change countries during a take to combine the sounds. You can loop the result and save it as a WAV file.
+Tap either melodic instrument to step through a short riff, or slide across the illustration to play its ten notes. Tap the cat’s face to meow. Press J for Auto Jam.
+
+## Loop pedal
+
+1. Tap **Record** or press **K**. Your first sound starts the clock. Press **K** on the next downbeat to close the loop. The first take repeats immediately and can be up to 30 seconds long.
+2. Play along freely or switch cats. The loop keeps its original sounds.
+3. Tap **Add layer** or press **K** again. Each new note repeats on the next pass. Press **K** to keep the layer. Repeat to add more parts.
+
+**L** stops the loop or starts it from the beginning. **Z** discards the layer in progress or removes the most recent added layer. **Clear** takes two taps to erase everything. **Save WAV** downloads one pass with all layers mixed together. Loops live in the current tab, so save before reloading.
 
 ## Credits
 

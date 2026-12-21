@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffefbc">
-  <meta name="description" content="Jam with six musical cats from India, China, Mexico, Nigeria, Ireland and South Korea. Play on your keyboard or touchscreen, switch cats and record your music.">
+  <meta name="description" content="Jam with six musical cats from India, China, Mexico, Nigeria, Ireland and South Korea. Play on your keyboard or touchscreen, switch cats and layer your own loops.">
   <meta property="og:title" content="Musical Cat">
   <meta property="og:description" content="Play six musical cats with your keyboard or touchscreen and record your own beat.">
   <title>Bhangra Cat · Musical Cat</title>
@@ -38,7 +38,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M5 4Q5 .8 8 2.5L21 10Q24 12 21 14L8 21.5Q5 23 5 20Z"/><rect class="stop" x="4" y="4" width="16" height="16" rx="3"/></svg>
           <span>Auto Jam</span>
         </button>
-        <button id="record" aria-label="Record a beat" aria-pressed="false" title="Record (K)"><i></i><span>Record</span></button>
+        <button id="record" aria-label="Record a beat" aria-pressed="false" title="Record (K)" aria-keyshortcuts="K"><i></i><span>Record</span></button>
       </div>
     </header>
     <section class="scene" aria-label="Tap either side of the dhol to play">
@@ -241,6 +241,29 @@
     </section>
     <section class="deck" aria-label="Instruments">
       <p class="hint"><span>Press a key or tap to play</span></p>
+      <div id="looper" role="group" aria-label="Loop pedal" hidden>
+        <button id="loop" title="Stop loop (L)" aria-label="Stop loop" aria-keyshortcuts="L">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 4Q6 1 9 3L21 10Q24 12 21 14L9 21Q6 23 6 20Z"/><rect class="stop" x="4" y="4" width="16" height="16" rx="3"/></svg>
+          <span>Stop</span>
+        </button>
+        <div class="track">
+          <div id="wave" aria-hidden="true"><div id="bars"></div><i></i></div>
+          <span id="duration"></span>
+          <span id="layers" aria-live="polite"></span>
+        </div>
+        <button id="undo" aria-label="Undo last layer" title="Undo last layer (Z)" aria-keyshortcuts="Z">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M4 10h10a6 6 0 0 1 0 12h-3"/></svg>
+          <span>Undo</span>
+        </button>
+        <button id="save" aria-label="Save WAV" title="Save all layers as WAV">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M3 16v3q0 2 2 2h14q2 0 2-2v-3"/></svg>
+          <span>Save WAV</span>
+        </button>
+        <button id="clear" aria-label="Clear loop" title="Clear loop">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></svg>
+          <span>Clear</span>
+        </button>
+      </div>
       <div class="pads"></div>
       <footer class="credit">
         <a id="support" href="https://buymeacoffee.com/sidhantchadda" target="_blank" rel="noopener noreferrer" title="Support Musical Cat on Buy Me a Coffee">
@@ -253,21 +276,13 @@
       </footer>
     </section>
   </main>
-  <dialog id="take">
-    <button class="round close" aria-label="Close" autofocus>×</button>
-    <h2>Your beat</h2>
-    <div id="wave"></div>
-    <div class="clip-info"><span id="clip-status">Ready to loop</span><span id="duration"></span></div>
-    <div class="clip-tools">
-      <button id="loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M5 4Q5 .8 8 2.5L21 10Q24 12 21 14L8 21.5Q5 23 5 20Z"/><rect class="stop" x="4" y="4" width="16" height="16" rx="3"/></svg><span>Loop</span></button>
-      <button id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" d="M12 3V15M7 10L12 15 17 10M3 16V20H21V16"/></svg>Save WAV</button>
-    </div>
-  </dialog>
   <p id="notice" role="status"></p>
   <script src="pads.js"></script>
   <script src="bank.js"></script>
   <script src="music.js"></script>
+  <script src="looper.js"></script>
   <script src="stage.js"></script>
+  <script src="pedal.js"></script>
   <script src="instruments.js"></script>
   <script src="costumes.js"></script>
   <script src="orchestra.js"></script>

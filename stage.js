@@ -1,10 +1,11 @@
 const byId = id => document.getElementById(id);
 const buttons = [...document.querySelectorAll('.pad')];
 const jam = byId('jam'), record = byId('record');
-const take = byId('take');
+const pedal = createLoopPedal(music);
+const hint = document.querySelector('.hint span');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const scene = document.querySelector('.scene');
-let recording = null, jamClock = null, nextStep, origin;
+let jamClock = null, nextStep, origin;
 let noticeTimer, meowTimer, shoutTimer;
 let streak = 0, lastTap = 0;
 const release = [];
@@ -85,7 +86,7 @@ function celebrate(id) {
 
 function trigger(event,auto) {
   music.play(event, auto ? 'jam' : 'live');
-  if (recording) recording.events.push(event);
+  pedal.capture(event);
   if (!auto) return dance(event.id);
   const timer = setTimeout(() => {
     visuals.delete(timer);
@@ -136,7 +137,7 @@ document.querySelectorAll('[data-hit]').forEach(button => {
     if (e.button !== 0 || (scene.classList.contains('playable') && button.matches('.hit-l,.hit-r'))) return;
     e.preventDefault();
     hit(Number(button.dataset.hit));
-    if (!recording && scene.classList.contains('playable')) {
+    if (!pedal.recording && scene.classList.contains('playable')) {
       hint.textContent = 'Slide across the scene to play notes';
     }
   });
@@ -167,113 +168,15 @@ scene.addEventListener('lostpointercapture', e => fingers.delete(e.pointerId));
 
 document.addEventListener('keydown',e => {
   if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
-  if (take.open || e.target instanceof HTMLSelectElement) return;
+  if (e.target instanceof HTMLSelectElement) return;
   const code = e.code || (e.key === ' ' ? 'Space' : e.key.toUpperCase());
   const key = code.replace(/^(Key|Digit|Numpad)/,'');
   const binding = shortcuts.get(key);
-  const tool = {J:jam, K:record}[key];
+  const tool = {J:jam, K:record, L:byId('loop'), Z:byId('undo')}[key];
+  if (!pedal.duration && (key === 'L' || key === 'Z')) return;
   if (!binding && !tool) return;
   e.preventDefault();
   if (e.repeat) return;
   if (tool) tool.click();
   else hit(binding.id,binding.degree);
-});
-
-take.querySelector('.close').onclick = () => take.close();
-take.onclick = e => {
-  if (e.target !== take) return;
-  const box = take.getBoundingClientRect();
-  if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) take.close();
-};
-
-let clip, loopSource, progressFrame, recordClock;
-const loop = byId('loop');
-const hint = document.querySelector('.hint span');
-function captureStatus() {
-  const first = recording.events.find(e => !e.cancelled && e.at <= music.now);
-  if (!first) return;
-  const elapsed = Math.max(0, music.now - first.at);
-  if (elapsed >= 30) return finishRecording();
-  record.querySelector('span').textContent = '0:' + String(Math.floor(elapsed)).padStart(2,'0');
-  hint.textContent = 'Recording · Tap the timer to stop';
-}
-
-function finishRecording() {
-  clearInterval(recordClock);
-  record.setAttribute('aria-pressed','false');
-  record.setAttribute('aria-label','Record a beat');
-  record.querySelector('span').textContent = 'Record';
-  hint.textContent = 'Press a key or tap to play';
-  const events = recording.events.filter(e => !e.cancelled && e.at <= music.now).sort((a,b) => a.at-b.at);
-  recording = null;
-  if (!events.length) return notice('Play a sound to record a beat');
-  const start = events[0].at;
-  const seconds = Math.min(30,Math.max(.6,music.now - start));
-  stopJam();
-  clip = music.mix(events.map(e => ({...e,at:e.at - start})).filter(e => e.at < seconds),seconds);
-  byId('duration').textContent = seconds.toFixed(1) + ' s';
-  const wave = byId('wave');
-  wave.replaceChildren();
-  for (let i=0; i<64; i++) {
-    const bar = document.createElement('i');
-    const segment = clip.subarray(i*clip.length/64, (i+1)*clip.length/64);
-    const rms = Math.sqrt(segment.reduce((total,n) => total + n*n,0)/segment.length);
-    bar.style.height = Math.min(100,rms*260)+'%';
-    wave.append(bar);
-  }
-  take.showModal();
-}
-
-record.onclick = () => {
-  if (recording) return finishRecording();
-  music.unlock();
-  recording = {events:music.pending()};
-  record.setAttribute('aria-pressed','true');
-  record.setAttribute('aria-label','Stop recording');
-  record.querySelector('span').textContent = '0:00';
-  hint.textContent = 'Play a sound to start recording';
-  recordClock = setInterval(captureStatus,60);
-};
-
-function stopLoop() {
-  loopSource?.stop();
-  loopSource = null;
-  cancelAnimationFrame(progressFrame);
-  loop.classList.remove('playing');
-  loop.querySelector('span').textContent = 'Loop';
-  byId('clip-status').textContent = 'Ready to loop';
-  document.querySelectorAll('#wave i').forEach(bar => bar.classList.remove('played'));
-}
-loop.onclick = () => {
-  if (loopSource) return stopLoop();
-  music.unlock();
-
-  loopSource = music.loop(clip);
-  loop.classList.add('playing');
-  loop.querySelector('span').textContent = 'Stop';
-  byId('clip-status').textContent = 'Looping';
-  const start = music.now;
-  const bars = [...document.querySelectorAll('#wave i')];
-  function progress() {
-    const fraction = ((music.now - start) / loopSource.buffer.duration) % 1;
-    bars.forEach((bar,i) => bar.classList.toggle('played', i < fraction*bars.length));
-    progressFrame = requestAnimationFrame(progress);
-  }
-  progress();
-};
-take.onclose = stopLoop;
-byId('save').onclick = () => {
-  const link = document.createElement('a');
-  link.download = worlds[country].name+'-cat.wav';
-  link.href = URL.createObjectURL(music.wav(clip));
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(link.href),30000);
-};
-document.addEventListener('visibilitychange',() => {
-  if (!document.hidden) return;
-  if (recording) finishRecording();
-  if (jamClock !== null) stopJam();
-  if (loopSource) stopLoop();
 });

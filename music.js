@@ -27,7 +27,7 @@ const music = (() => {
   const answers = [12, 11, 9, 7, 9, 11, 12, 14, 12, 7, 5, 4, 2, 4, 2, 0];
   const positions = new Map();
   const pitch = semitones => 2 ** (semitones / 12);
-  let context, master, buffers;
+  let context, master, buffers, loopBus;
   const active = new Set();
   // Fade the previous performance of the same sustained sound on another tap.
   const retriggerFade = new Map([
@@ -51,36 +51,62 @@ const music = (() => {
     if (context.state !== 'running') context.resume();
   }
 
+  // Apply the WAV mixer's soft clipping once to all the layers together.
+  function loopOutput() {
+    if (!loopBus) {
+      loopBus = context.createGain();
+      loopBus.gain.value = 1/8;
+      const limiter = context.createWaveShaper();
+      limiter.curve = Float32Array.from({length:4097},(_,i)=>Math.tanh(i/256-8));
+      loopBus.connect(limiter).connect(master);
+    }
+    return loopBus;
+  }
+
+  function fadeVoice(voice, at, fade) {
+    voice.gain.gain.setValueAtTime(voice.event.gain, at);
+    voice.gain.gain.linearRampToValueAtTime(0, at + fade);
+    voice.src.stop(at + fade);
+  }
+
   function play(event, group) {
     const src = context.createBufferSource();
     const gain = context.createGain();
     src.buffer = buffers[event.sample];
     src.playbackRate.value = event.speed;
     gain.gain.value = event.gain;
-    src.connect(gain).connect(master);
+    const isLayer = group !== 'live' && group !== 'jam';
+    src.connect(gain).connect(isLayer ? loopOutput() : master);
     const fade = retriggerFade.get(event.sample);
     if (fade && group === 'live') {
       for (const prior of active) {
+        if (prior.group !== 'live' && prior.group !== 'jam') continue;
         if (prior.event.sample !== event.sample || prior.event.at > event.at || prior.event.release !== undefined) continue;
         prior.event.release = event.at - prior.event.at;
-        prior.gain.gain.setValueAtTime(prior.event.gain, event.at);
-        prior.gain.gain.linearRampToValueAtTime(0, event.at + fade);
-        prior.src.stop(event.at + fade);
+        fadeVoice(prior,event.at,fade);
       }
     }
     const voice = {src, event, group, gain};
     active.add(voice);
     src.onended = () => active.delete(voice);
     src.start(event.at);
+    if (fade && event.release !== undefined) fadeVoice(voice,event.at+event.release,fade);
   }
 
   function cancel(group) {
     for (const voice of active) {
-      if (voice.group === group && voice.event.at > context.currentTime) {
+      if (voice.group !== group) continue;
+      const now = context.currentTime;
+      if (voice.event.at > now) {
         voice.src.stop();
         voice.event.cancelled = true;
-        active.delete(voice);
-      }
+      } else if (group !== 'jam') {
+        // Stop or undo a ringing layer without a pop.
+        voice.gain.gain.cancelScheduledValues(now);
+        voice.gain.gain.setTargetAtTime(0,now,.004);
+        voice.src.stop(now+.025);
+      } else continue;
+      active.delete(voice);
     }
   }
 
@@ -284,15 +310,6 @@ const music = (() => {
     return data;
   }
 
-  function loop(data) {
-    const source = context.createBufferSource();
-    source.buffer = buffer(data);
-    source.loop = true;
-    source.connect(master);
-    source.start();
-    return source;
-  }
-
   function wav(data) {
     const output = new ArrayBuffer(44 + data.length * 2);
     const view = new DataView(output);
@@ -307,10 +324,10 @@ const music = (() => {
     return new Blob([output],{type:'audio/wav'});
   }
 
-  return {unlock, play, live, cancel, groove, mix, loop, wav,
+  return {unlock, play, live, cancel, groove, mix, wav,
     choose(country) { kit = kits[country]; positions.clear(); },
     get stepTime() { return kit.step; },
     get now() { return context?.currentTime || 0; },
-    pending: () => [...active].map(v => v.event).filter(e => e.at >= context.currentTime)
+    pending: () => [...active].filter(v => v.group === 'jam' && v.event.at >= context.currentTime).map(v => v.event)
   };
 })();
