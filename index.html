@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffefbc">
+  <meta name="description" content="Jam with six musical cats from India, China, Mexico, Nigeria, Ireland and South Korea. Play on your keyboard or touchscreen, switch cats and record your music.">
+  <meta property="og:title" content="Musical Cat">
+  <meta property="og:description" content="Play six musical cats with your keyboard or touchscreen and record your own beat.">
+  <title>Bhangra Cat · Musical Cat</title>
+  <link rel="icon" type="image/svg+xml" href="paw.svg">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/Shrikhand.woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage" data-country="india">
+    <header>
+      <div class="brand">
+      <h1>Bhangra <span>Cat</span><svg viewBox="0 0 38 40" aria-hidden="true"><path d="M4 19L7 2Q8 -1 14 2T15 7L7 20ZM12 24L28 10Q32 7 35 13Q37 17 33 18L14 27ZM16 32L32 30Q36 30 35 36T30 40L16 35Z"/></svg></h1>
+      <div class="countries">
+        <label class="pick">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12H22"/></svg>
+          <span id="country-name">India</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6L8 11 13 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <select id="countries" aria-label="Choose a cat">
+            <option value="india">India · Bhangra Cat</option>
+            <option value="china">China · Lantern Cat</option>
+            <option value="mexico">Mexico · Mariachi Cat</option>
+            <option value="nigeria">Nigeria · Afrobeat Cat</option>
+            <option value="ireland">Ireland · Celtic Cat</option>
+            <option value="korea">South Korea · K-Pop Cat</option>
+          </select>
+        </label>
+      </div>
+      </div>
+      <div class="tools">
+        <button id="jam" aria-pressed="false" title="Auto Jam (J)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M5 4Q5 .8 8 2.5L21 10Q24 12 21 14L8 21.5Q5 23 5 20Z"/><rect class="stop" x="4" y="4" width="16" height="16" rx="3"/></svg>
+          <span>Auto Jam</span>
+        </button>
+        <button id="record" aria-label="Record a beat" aria-pressed="false" title="Record (K)"><i></i><span>Record</span></button>
+      </div>
+    </header>
+    <section class="scene" aria-label="Tap either side of the dhol to play">
+      <div class="landscape"></div>
+      <div class="kite kite-a" aria-hidden="true"><svg viewBox="0 0 180 205"><path d="M0 199 Q37 177 66 140T134 77" fill="none" stroke="#b7764f" stroke-width="1.6"/><g transform="rotate(24 132 50)"><path d="M132 8 L170 49 132 91 94 49Z" fill="#fd6477"/><path d="M132 8V91L170 49Z" fill="#ea405c"/><path d="M118 76Q132 70 146 76L132 91ZM132 30L96 51 94 49 132 8 170 49 168 51Z" fill="#ffac38"/><path d="M94 49Q132 9 170 49 M132 8V91" stroke="#ac4938" fill="none" stroke-width="1.3"/><path d="M132 88L145 104Q132 101 119 104Z" fill="#f25062"/></g><path fill="#ff9e21" d="M80 114L85 120 93 119 94 129 85 125 77 127Z"/><path fill="#fa5259" d="M55 139L59 146 69 145 68 155 58 150 49 151Z"/></svg></div>
+      <div class="kite kite-b" aria-hidden="true"><svg viewBox="0 0 160 174"><path d="M159 169 Q118 142 93 106T48 66" fill="none" stroke="#ac7957" stroke-width="1.4"/><g transform="rotate(-19 40 46)"><path d="M40 4 L78 45 40 87 2 45Z" fill="#3bbcb0"/><path d="M40 4V87L78 45Z" fill="#119b9f"/><path d="M2 45L40 10 78 45 40 33Z M40 84L54 98Q40 96 26 98Z" fill="#ffab28"/><path d="M2 45Q40 4 78 45M40 4V87" stroke="#377979" fill="none" stroke-width="1.3"/></g><path fill="#fb6a56" d="M81 102L89 102 95 94 100 105 91 106 85 113Z"/><path fill="#19a8a1" d="M109 134L115 132 122 125 126 134 118 136 112 143Z"/></svg></div>
+      <div class="dancer" data-instrument="dhol">
+        <svg id="cat" viewBox="0 0 760 600" aria-hidden="true" fill="#ff9b30" stroke="#382015" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <path id="star" d="M0 -24Q3 -4 18 0Q3 4 0 24Q-3 4 -18 0Q-3 -4 0 -24Z"/>
+            <g id="note"><ellipse rx="14" ry="10" transform="rotate(-22)"/><path d="M7 0V-48Q10 -53 15 -48Q20 -38 30 -32Q42 -22 32 -8Q34 -25 15 -27V-2Z"/></g>
+            <g id="notes"><ellipse rx="13" ry="10" transform="rotate(-24)"/><ellipse cx="40" cy="-6" rx="13" ry="10" transform="rotate(-24 40 -6)"/><path d="M6 0V-47Q6 -50 9 -51L43 -59Q46 -60 46 -56V-6H38V-40L14 -35V-1Z"/></g>
+            <g id="motif" fill="#fff6c9" stroke="none"><path d="M0 -9L7 0 0 9 -7 0Z"/><circle r="3" fill="#f69614"/></g>
+            <g id="tassel" stroke-width="4">
+              <path d="M0 -12V10"/>
+              <circle cy="8" r="7" fill="#ffc52f"/>
+              <path d="M-6 16Q0 13 6 16L14 39Q0 46 -14 39Z" fill="currentColor"/>
+              <path d="M-2 29L-4 40M3 32L5 40" stroke-width="3"/>
+            </g>
+            <g id="sleeve">
+              <path d="M303 318Q253 322 210 287L173 355Q231 405 300 399Q330 354 303 318Z" fill="#fffdf1"/>
+              <path d="M185 358Q247 392 276 374L294 396Q240 403 185 358Z" fill="#f2d9af" stroke="none"/>
+              <path d="M205 293L213 281Q236 288 258 314L220 389Q198 381 174 356Z" fill="#fff9df" stroke-width="5"/>
+              <path d="M238 298L200 377L214 386L253 308Z" fill="#ffbe23" stroke-width="3.5"/>
+              <path d="M244 332L265 348" fill="none" stroke-width="4"/>
+              <path d="M220 313Q195 324 187 356L168 345L190 296Z" fill="#f68020" stroke-width="5"/>
+            </g>
+            <g id="paw">
+              <path d="M158 340C121 332 126 288 149 284Q163 267 180 278Q206 271 216 298Q225 323 205 338Q182 354 158 340Z" fill="#fff5de"/>
+              <path d="M149 284Q142 295 148 302 M180 278Q166 286 174 302" fill="none" stroke-width="4.5"/>
+              <path d="M194 307Q176 295 169 310Q160 329 191 335" fill="#fff5de" stroke-width="5"/>
+            </g>
+            <linearGradient id="wood" x2="0%" y2="100%">
+              <stop stop-color="#ffd277"/><stop offset=".22" stop-color="#f79634"/><stop offset=".6" stop-color="#de6320"/><stop offset=".92" stop-color="#b84018"/><stop offset="1" stop-color="#e88039"/>
+            </linearGradient>
+            <clipPath id="face-mask"><path d="M223 205Q212 247 236 284Q267 331 380 331Q493 331 524 284Q548 247 537 205L380 132Z"/></clipPath>
+            <clipPath id="tail-mask"><path d="M461 485C556 525 601 498 610 455C617 419 581 417 578 445Q575 481 482 449Z"/></clipPath>
+          </defs>
+          <!-- Floating musical accents -->
+          <g stroke="none" id="accents">
+            <g class="rise" fill="#482718"><use href="#note" transform="translate(124 150) rotate(-17) scale(1.16)"/><use href="#notes" transform="translate(603 135) rotate(14) scale(1.15)"/></g>
+            <g class="sink" fill="#482718"><use href="#notes" transform="translate(45 426) rotate(-14) scale(.92)"/><use href="#note" transform="translate(693 376) rotate(12) scale(.83)"/></g>
+            <g class="twinkle">
+              <use href="#star" transform="translate(31 263) scale(1.08)" fill="#ff9a00"/>
+              <use href="#star" transform="translate(74 241) scale(.53)" fill="#ff9a00"/>
+              <use href="#star" transform="translate(667 275) scale(.75)" fill="#06a89b"/>
+              <use href="#star" transform="translate(702 230) scale(1.15)" fill="#f89004"/>
+              <use href="#star" transform="translate(146 471) scale(.8)" fill="#fa4558"/>
+              <use href="#star" transform="translate(578 75) scale(.67)" fill="#f78801"/>
+            </g>
+            <path d="M169 80L177 64 195 84 193 91ZM202 51L217 47 218 78 211 78Z" fill="#f85c3f"/>
+          </g>
+          <ellipse id="shadow" cx="387" cy="562" rx="171" ry="18" stroke="none" fill="#ba6216" opacity=".32"/>
+          <g id="hop">
+            <!-- The ankle, raised knee and curled tail move independently. -->
+            <g id="tail">
+              <g clip-path="url(#tail-mask)" stroke="none"><path d="M450 410H628V515H450Z"/>
+              <path d="M591 411L618 420 621 458Q604 475 575 457L573 425Z" fill="#fff5d9"/>
+              <path d="M512 457L530 459Q538 474 528 495Q527 473 512 457M552 449L569 443Q587 450 589 476Q570 455 552 449M548 516L565 511 552 490Z" fill="#ca5923"/></g>
+              <path d="M461 485C556 525 601 498 610 455C617 419 581 417 578 445Q575 481 482 449Z" fill="none"/>
+            </g>
+            <g id="foot">
+              <path d="M397 482L450 487L447 527Q482 534 478 555Q476 569 453 567H407Q389 566 394 548Z" fill="#fff8e5"/>
+              <path d="M458 565Q462 552 454 549M438 565Q441 554 436 550" fill="none" stroke-width="4"/>
+              <path d="M383 441L473 439Q507 484 469 509L459 527Q429 539 392 526L384 506Q361 503 362 475Z" fill="#fffdf2"/>
+              <path d="M380 484Q423 507 472 488Q462 509 426 511L393 511Z" fill="#ead0ad" stroke="none"/>
+              <path d="M388 511Q425 524 463 508L460 526Q425 541 391 526Z" fill="#00ada7" stroke-width="4"/>
+            </g>
+            <g id="kick">
+              <path d="M366 429Q319 396 266 442Q237 462 235 489Q256 538 309 516L359 507Q385 504 392 462Z" fill="#fffef2"/>
+              <path d="M251 487Q271 512 304 503L361 485Q346 504 291 518Z" fill="#ebceaa" stroke="none"/>
+              <path d="M242 444Q282 447 297 514L280 520L220 457Z" fill="#00afa7" stroke-width="5"/>
+              <g transform="rotate(-26 244 483)"><path d="M210 481C203 436 255 427 271 469C290 521 234 540 220 506Q213 496 210 481Z" fill="#fff5dc"/>
+                <g stroke="none" fill="#f88976"><ellipse cx="225" cy="468" rx="5" ry="7"/><ellipse cx="238" cy="461" rx="5" ry="7"/><ellipse cx="252" cy="466" rx="5" ry="7"/><path d="M229 492Q238 464 254 486C270 507 241 502 235 506Q223 507 229 492"/></g>
+              </g>
+            </g>
+            <g id="torso">
+              <g id="left-arm" transform="translate(-12 0)">
+                <use href="#sleeve"/>
+                <g id="bass-stick"><path id="bass-outline" d="M191 338Q164 299 122 277Q86 257 83 221" fill="none" stroke-width="22"/>
+                <path id="bass-wood" d="M191 338Q164 299 122 277Q86 257 83 221" fill="none" stroke-width="11" stroke="#bf5d24"/>
+                </g>
+                <use href="#paw"/>
+              </g>
+              <g id="right-arm" transform="translate(12 0)">
+                <use href="#sleeve" transform="translate(760 0) scale(-1 1)"/>
+                <g id="high-stick"><path id="high-outline" d="M567 338Q636 250 648 209" fill="none" stroke-width="14"/>
+                <path id="high-wood" d="M567 338Q636 250 648 209" fill="none" stroke-width="6" stroke="#ffbc44"/>
+                </g>
+                <use href="#paw" transform="translate(760 0) scale(-1 1)"/>
+              </g>
+              <g class="base-vest">
+              <path d="M272 333Q280 293 380 302Q466 294 488 334L495 393L509 465Q415 508 253 458L267 380Z" fill="#007a82"/>
+              <path d="M269 339Q271 299 378 308Q460 292 486 328L478 406L272 391Z" fill="#00b7a9" stroke-width="4"/>
+              <path d="M347 318L369 375L409 370L426 312Z" fill="#fff6db" stroke-width="4"/>
+              <path d="M334 314L359 376M437 320L417 375" stroke="#ffca22" stroke-width="10"/>
+              <path d="M411 316L427 323L316 386L299 379Z" fill="#a44e22" stroke-width="4"/>
+              <path d="M258 462Q359 493 500 471L491 491Q375 511 260 475Z" fill="#fb345c" stroke-width="4"/>
+              <use href="#motif" transform="translate(299 338)"/><use href="#motif" transform="translate(457 352)"/>
+              </g>
+              <g id="outfit"></g>
+              <g id="head">
+                <g id="scarf" transform="translate(19 -19) rotate(7 229 194)">
+                  <path d="M281 157C208 152 218 241 140 211L155 239L132 255C207 303 226 211 285 236Z" fill="#f6346c"/>
+                  <path d="M162 240Q191 253 219 218T269 186L262 233Q235 222 207 252Q184 277 140 255Z" fill="#c91c50" stroke="none"/>
+                  <path d="M159 216L174 243L156 265M175 216L191 242L173 266" stroke="#ffce28" stroke-width="6" fill="none"/>
+                </g>
+                <g id="ears">
+                  <path d="M235 235Q202 169 221 112Q230 90 304 151L291 217Z"/>
+                  <path d="M237 195Q227 167 232 129Q250 134 277 164Z" fill="#ff8b87" stroke-width="4"/>
+                </g>
+                <use href="#ears" transform="translate(760 0) scale(-1 1)"/>
+                <path d="M229 194Q213 207 212 233L219 231Q206 250 212 263L220 259C224 300 283 334 377 334C468 334 526 308 539 263L548 268Q555 247 541 232L550 233Q548 211 529 193L390 136Z"/>
+                <g clip-path="url(#face-mask)" stroke="none">
+                  <path d="M190 302Q257 247 313 271Q342 282 361 228Q380 201 399 231Q413 279 451 270Q502 252 563 310L431 369H280Z" fill="#fff6dd"/>
+                  <path d="M294 174Q314 191 311 220Q285 205 279 185M336 174L343 222Q316 207 318 171M426 180L419 224Q444 203 446 177M481 184Q474 207 448 220Q447 205 459 177M211 225L256 238Q242 246 210 242M550 222L504 237Q518 245 552 241" fill="#d65e20"/>
+                </g>
+                <path d="M224 268C249 319 322 330 383 330Q517 329 536 266L509 265Q490 291 455 283H283L248 259Z" stroke="none" fill="#fff6dd"/>
+                <g stroke-width="5" stroke="#392117" fill="none"><path d="M250 262L201 249M249 277L209 285M510 264L560 253M510 278L551 285"/></g>
+                <g stroke="none" fill="#ff816c"><ellipse cx="279" cy="269" rx="22" ry="12"/><ellipse cx="480" cy="269" rx="22" ry="12"/></g>
+                <g id="eyes" fill="none" stroke-width="10">
+                  <path d="M281 247Q303 217 325 245"/><path d="M434 245Q457 216 479 245"/>
+                </g>
+                <g id="wide-eyes" fill="#382015" stroke="none">
+                  <ellipse cx="305" cy="240" rx="14" ry="20"/><ellipse cx="454" cy="240" rx="14" ry="20"/>
+                  <g fill="white"><circle cx="309" cy="233" r="5"/><circle cx="458" cy="233" r="5"/></g>
+                </g>
+                <g id="grin">
+                  <path d="M352 270Q363 265 380 261L409 270Q403 312 380 312Q359 313 352 270Z" fill="#6d2722" stroke-width="5"/>
+                  <path d="M361 292Q380 275 399 292Q392 310 379 309Q368 309 361 292Z" fill="#ff7477" stroke="none"/>
+                  <path d="M337 258Q347 283 380 262Q409 282 423 258" fill="#fff6dd" stroke-width="6"/>
+                </g>
+                <ellipse id="mew" cx="380" cy="282" rx="16" ry="19" fill="#852b2c"/>
+                <path d="M370 247Q380 244 391 247Q392 253 380 259Q367 253 370 247Z" fill="#432218" stroke-width="4"/>
+                <g id="pagri">
+                <g id="fan" transform="rotate(7 389 119)">
+                  <path d="M370 132L302 67Q296 57 316 54Q308 38 329 37Q328 20 350 25Q356 9 375 20Q387 4 402 19Q421 7 426 25Q446 17 449 37Q471 32 466 51Q490 51 477 66L405 135Z" fill="#ff397e"/>
+                  <path d="M389 114L315 55 370 113 330 37 381 116 352 25 386 112 375 19 395 111 402 19 400 106 427 24 408 109 449 36 416 111 466 51 412 124 372 122Z" stroke="none" fill="#bc1149"/>
+                  <path d="M313 71Q384 -9 472 68" stroke="#ffcb36" stroke-width="6" fill="none"/>
+                  <path d="M326 83Q384 16 458 82" fill="none" stroke-width="4.5" stroke="#ffedac" stroke-dasharray="1 12"/>
+                  <path d="M350 77Q391 46 434 76" stroke-width="4" fill="none" stroke="#ffca25"/>
+                </g>
+                <path d="M245 188C233 143 258 104 307 95Q383 76 457 94Q523 108 519 182Q441 192 379 218Q305 182 245 188Z" fill="#ed145d"/>
+                <path d="M267 130Q340 67 489 112Q503 121 507 137Q398 114 285 163Z" fill="#fc4781" stroke-width="5"/>
+                <path d="M245 172Q244 121 277 110Q342 132 446 170L374 211Q330 183 245 172Z" fill="#ff3972" stroke-width="5"/>
+                <path d="M243 161Q259 141 276 144Q342 161 392 190L380 215Q285 190 244 197Q235 177 243 161Z" fill="#f72162" stroke-width="5"/>
+                <path d="M331 198Q362 151 484 111Q507 119 513 145Q456 152 382 214Z" fill="#ff578b" stroke-width="5"/>
+                <path d="M351 205Q408 149 501 136Q525 139 520 191Q445 186 381 218Z" fill="#fb296c" stroke-width="5"/>
+                <path d="M357 201Q430 164 482 165Q506 164 517 174L517 187Q447 182 380 214Z" fill="#cd1559" stroke="none"/>
+                <path d="M249 182Q306 177 367 202M394 197Q458 171 511 178" stroke="#ffc622" fill="none" stroke-width="5"/>
+                <use href="#motif" transform="translate(272 162) scale(.76)"/><use href="#motif" transform="translate(300 166) scale(.76)"/><use href="#motif" transform="translate(328 176) scale(.76)"/>
+                <use href="#motif" transform="translate(440 171) scale(.76)"/><use href="#motif" transform="translate(468 163) scale(.76)"/><use href="#motif" transform="translate(496 158) scale(.76)"/>
+                <path d="M379 150L403 184L380 213L357 184Z" fill="#ffcc23" stroke-width="4"/>
+                <path d="M380 168L390 184L380 198L370 184Z" fill="#10b5a7" stroke-width="3"/>
+                </g>
+                <g id="headdress"></g>
+              </g>
+              <g id="dhol">
+                <g transform="rotate(8 380 414)">
+                  <ellipse cx="510" cy="414" rx="35" ry="66" fill="#ffeab6"/>
+                  <path d="M261 346Q385 334 506 349Q555 410 506 479Q387 496 261 482Z" fill="url(#wood)"/>
+                  <path d="M303 348Q345 411 303 484M473 346Q513 406 475 483" fill="none" stroke="#692912" stroke-width="22"/>
+                  <path d="M310 348Q352 411 310 484M467 346Q507 406 469 483" fill="none" stroke="#ffb521" stroke-width="6"/>
+                  <path d="M321 363Q400 355 487 366M327 451Q391 461 490 450M335 388Q413 383 504 391M337 426Q430 430 481 426" fill="none" stroke="#8e2c15" stroke-width="3" opacity=".6"/>
+                  <path id="laces" d="M295 364L350 487L344 344L405 488L398 343L457 484L451 344L511 458L498 358" stroke-width="9" fill="none" stroke="#582913"/>
+                  <path d="M295 364L350 487L344 344L405 488L398 343L457 484L451 344L511 458L498 358" fill="none" stroke="#fff2bc" stroke-width="5"/>
+                  <g fill="#03a49b" stroke-width="3">
+                    <path d="M333 397L356 393L363 410L336 414Z"/><path d="M390 395L413 391L420 408L393 412Z"/><path d="M444 395L467 391L474 409L447 414Z"/>
+                  </g>
+                  <g fill="#fb376b" stroke-width="4">
+                    <path d="M298 347L315 345Q290 414 317 483L297 484Q271 409 298 347Z"/>
+                    <path d="M489 347L509 347Q562 408 509 481L488 482Q538 416 489 347Z"/>
+                  </g>
+                  <path d="M501 349Q552 412 499 480M302 350Q279 417 305 482" fill="none" stroke="#ffca27" stroke-width="5"/>
+                  <g id="skin">
+                    <ellipse cx="261" cy="414" rx="51" ry="70" fill="#e68124"/>
+                    <ellipse cx="255" cy="414" rx="44" ry="66" fill="#fff2c0" stroke-width="5"/>
+                    <ellipse cx="256" cy="414" rx="37" ry="57" fill="#ffe09d" stroke-width="3"/>
+                    <ellipse cx="249" cy="411" rx="30" ry="50" fill="#fff2c9" stroke="none"/>
+                    <path d="M230 401Q234 378 250 375M271 442L267 448" fill="none" stroke="#e5a958" stroke-width="4"/>
+                  </g>
+                  <g id="baubles">
+                    <use href="#tassel" transform="translate(315 481) rotate(24)" color="#09b7ab"/>
+                    <use href="#tassel" transform="translate(344 488) rotate(9) scale(.86)" color="#ff3669"/>
+                    <use href="#tassel" transform="translate(467 482) rotate(-12)" color="#ff3169"/>
+                    <use href="#tassel" transform="translate(491 475) rotate(-26) scale(.8)" color="#0db8a6"/>
+                    <use href="#tassel" transform="translate(509 356) rotate(-42) scale(.9)" color="#ee2961"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <div id="shout" aria-hidden="true"></div>
+        <div id="bursts" aria-hidden="true"></div>
+        <button class="hit hit-l" tabindex="-1" aria-label="Play bass drum" data-hit="0"></button>
+        <button class="hit hit-r" tabindex="-1" aria-label="Play treble drum" data-hit="1"></button>
+        <button class="hit hit-head" tabindex="-1" aria-label="Meow" data-hit="6"></button>
+      </div>
+    </section>
+    <section class="deck" aria-label="Instruments">
+      <p class="hint"><span>Press a key or tap to play</span></p>
+      <div class="pads"></div>
+      <footer class="credit">
+        <a id="support" href="https://buymeacoffee.com/sidhantchadda" target="_blank" rel="noopener noreferrer" title="Support Musical Cat on Buy Me a Coffee">
+          <svg id="drink-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></svg>
+          <span id="drink-label"></span>
+        </a>
+        <a id="github" href="https://github.com/sidhantchadda/musicalcat" target="_blank" rel="noopener noreferrer" aria-label="Musical Cat on GitHub" title="View on GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" aria-hidden="true" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+        </a>
+      </footer>
+    </section>
+  </main>
+  <dialog id="take">
+    <button class="round close" aria-label="Close" autofocus>×</button>
+    <h2>Your beat</h2>
+    <div id="wave"></div>
+    <div class="clip-info"><span id="clip-status">Ready to loop</span><span id="duration"></span></div>
+    <div class="clip-tools">
+      <button id="loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M5 4Q5 .8 8 2.5L21 10Q24 12 21 14L8 21.5Q5 23 5 20Z"/><rect class="stop" x="4" y="4" width="16" height="16" rx="3"/></svg><span>Loop</span></button>
+      <button id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" d="M12 3V15M7 10L12 15 17 10M3 16V20H21V16"/></svg>Save WAV</button>
+    </div>
+  </dialog>
+  <p id="notice" role="status"></p>
+  <script src="pads.js"></script>
+  <script src="bank.js"></script>
+  <script src="music.js"></script>
+  <script src="stage.js"></script>
+  <script src="instruments.js"></script>
+  <script src="costumes.js"></script>
+  <script src="orchestra.js"></script>
+  <script src="wardrobe.js"></script>
+  <script src="lagos.js"></script>
+  <script src="jig.js"></script>
+  <script src="seoul.js"></script>
+  <script src="drinks.js"></script>
+  <script src="worlds.js"></script>
+</body>
+<!-- GitHub mark from Primer Octicons
+MIT License
+
+Copyright (c) 2026 GitHub Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</html>
