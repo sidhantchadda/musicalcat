@@ -46,7 +46,7 @@ function tickPedal() {
 function setRecordButton(text, action = text) {
   record.querySelector('span').textContent = text;
   record.setAttribute('aria-label',action);
-  record.title = action+' (K)';
+  record.title = action+' (L or K)';
 }
 
 function renderPedal() {
@@ -66,7 +66,7 @@ function renderPedal() {
     const action = pedal.playing ? 'Stop' : 'Play';
     loopButton.querySelector('span').textContent = action;
     loopButton.setAttribute('aria-label',action+' loop');
-    loopButton.title = action+' loop (L)';
+    loopButton.title = action+' loop (X)';
     loopButton.classList.toggle('playing',pedal.playing);
     undoButton.disabled = !recording && pedal.count === 1;
     const undoLabel = recording ? 'Discard current layer' : 'Undo last layer';

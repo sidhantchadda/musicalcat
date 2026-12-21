@@ -26,11 +26,11 @@ Tap either melodic instrument to step through a short riff, or slide across the 
 
 ## Loop pedal
 
-1. Tap **Record** or press **K**. Your first sound starts the clock. Press **K** on the next downbeat to close the loop. The first take repeats immediately and can be up to 30 seconds long.
+1. Tap **Record** or press **L**. Your first sound starts the clock. Press **L** on the next downbeat to close the loop. The first take repeats immediately and can be up to 30 seconds long.
 2. Play along freely or switch cats. The loop keeps its original sounds.
-3. Tap **Add layer** or press **K** again. Each new note repeats on the next pass. Press **K** to keep the layer. Repeat to add more parts.
+3. Tap **Add layer** or press **L** again. Each new note repeats on the next pass. Press **L** to keep the layer. Repeat to add more parts.
 
-**L** stops the loop or starts it from the beginning. **Z** discards the layer in progress or removes the most recent added layer. **Clear** takes two taps to erase everything. **Save WAV** downloads one pass with all layers mixed together. Loops live in the current tab, so save before reloading.
+**K** also works for all **L** actions. **X** stops the loop or starts it from the beginning. **Z** discards the layer in progress or removes the most recent added layer. **Clear** takes two taps to erase everything. **Save WAV** downloads one pass with all layers mixed together. Loops live in the current tab, so save before reloading.
 
 ## Credits
 

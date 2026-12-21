@@ -166,15 +166,25 @@ scene.addEventListener('pointermove',e => {
 });
 scene.addEventListener('lostpointercapture', e => fingers.delete(e.pointerId));
 
+// The first shortcut is the visible keycap. Keep alternate keys playable too.
+const toolKeys = new Map();
+for (const button of document.querySelectorAll('.tools [aria-keyshortcuts], #looper [aria-keyshortcuts]')) {
+  const keys = button.getAttribute('aria-keyshortcuts').split(' ');
+  for (const key of keys) toolKeys.set(key,button);
+  const cap = document.createElement('kbd');
+  cap.setAttribute('aria-hidden','true');
+  cap.textContent = keys[0];
+  button.append(cap);
+}
+
 document.addEventListener('keydown',e => {
   if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
   if (e.target instanceof HTMLSelectElement) return;
   const code = e.code || (e.key === ' ' ? 'Space' : e.key.toUpperCase());
   const key = code.replace(/^(Key|Digit|Numpad)/,'');
   const binding = shortcuts.get(key);
-  const tool = {J:jam, K:record, L:byId('loop'), Z:byId('undo')}[key];
-  if (!pedal.duration && (key === 'L' || key === 'Z')) return;
-  if (!binding && !tool) return;
+  const tool = toolKeys.get(key);
+  if (!binding && (!tool || tool.disabled || tool.closest('[hidden]'))) return;
   e.preventDefault();
   if (e.repeat) return;
   if (tool) tool.click();

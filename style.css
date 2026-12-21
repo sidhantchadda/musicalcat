@@ -31,6 +31,12 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 #jam{background:var(--gold)}
 #jam svg{width:.95em}
 #record{min-width:7.5em}
+.tools kbd,#looper kbd{display:none}
+@media(min-width:851px) and (pointer:fine){
+  .tools kbd,#looper kbd{display:grid;place-items:center;width:1.5em;height:1.5em;font:600 .78em/1 Fredoka,system-ui;border:1.5px solid #39221680;border-radius:5px;background:#fff9}
+  .tools button{padding-inline:.9em}
+  #record{min-width:9em}
+}
 #record i {display:block;width:.77em;height:.77em;background:#f03342;border-radius:50%}
 #record[aria-pressed=true] i{border-radius:3px;animation:flash .8s infinite alternate}
 #record[aria-pressed=true] {background:#ffdfdc;font-variant-numeric:tabular-nums}
