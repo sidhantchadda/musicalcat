@@ -95,7 +95,7 @@ function setPads(theme) {
 
 function changeCat(next) {
   if (next === country) return;
-  const restart = jamClock !== null;
+  const restart = jamClock !== null && !sequencer?.playing;
   if (restart) stopJam();
   clearTimeout(returnTimer);
   clearTimeout(meowTimer);
@@ -123,23 +123,42 @@ function changeCat(next) {
   byId('outfit').innerHTML = costume?.coat ?? '';
   byId('ensemble').innerHTML = (costume?.bow ?? '')+(theme.art ?? '');
   setPads(theme);
+  sequencer?.refresh();
   switchTo(0,true);
   if (restart) jam.click();
 }
 
 function chooseCat(next) {
   changeCat(next);
-  const hash = next === 'india' ? '' : '#'+next;
+  updateAddress();
+}
+function updateAddress() {
+  const hash = sequencer?.open ? sequencer.hash() : country === 'india' ? '' : '#'+country;
+  const url = new URL(location.href);
+  if (url.hash === hash && !url.searchParams.has('beat')) return;
+  if (url.searchParams.has('beat')) url.searchParams.delete('beat');
+  url.hash = hash;
   try {
-    history.replaceState(null,'',location.href.split('#')[0]+hash);
+    history.replaceState(null,'',url);
   } catch {
-    location.hash = hash;
+    // Some embedded previews restrict history. Share still builds a fresh link.
   }
 }
-function fromHash() {
-  const hash = location.hash.slice(1).toLowerCase();
+function fromHash(fragment = location.hash) {
+  const hash = fragment.slice(1).toLowerCase();
+  if (hash.includes('/')) {
+    const beat = readBeat(fragment,worlds);
+    if (!beat) {
+      sequencer.notify('This beat link is incomplete or invalid.');
+      return;
+    }
+    if (jamClock !== null) stopJam();
+    changeCat(beat.country);
+    sequencer.restore(beat);
+    updateAddress();
+    return;
+  }
   const name = Object.keys(worlds).find(key=>worlds[key].name===hash) || hash;
   changeCat(Object.hasOwn(worlds,name) ? name : 'india');
 }
-window.addEventListener('hashchange',fromHash);
-fromHash();
+window.addEventListener('hashchange',() => fromHash());

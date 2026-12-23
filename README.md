@@ -24,15 +24,21 @@ Choose a country to switch cats. Bhangra Cat opens by default. Use `#china`, `#m
 
 Tap either melodic instrument to step through a short riff, or slide across the illustration to play its ten notes. Tap the cat’s face to meow. Press J for Auto Jam.
 
-## Loop pedal
+## Sequencer
 
-1. Tap **Record** or press **L**. Your first sound starts the clock. Press **L** on the next downbeat to close the loop. The first take repeats immediately and can be up to 30 seconds long.
-2. Play along freely or switch cats. The loop keeps its original sounds.
-3. Tap **Add layer** or press **L** again. Each new note repeats on the next pass. Press **L** to keep the layer. Repeat to add more parts.
+Tap **Sequencer** beside Auto Jam to open the eight-step grid. Hit **Play** for a starter beat, or use **Clear** to start from scratch. Each column lasts half a beat. Tap cells to add or remove sounds and use **−** and **+** to change tempo. The arrow keys move around the grid and Enter toggles a step.
 
-**K** also works for all **L** actions. **X** stops the loop or starts it from the beginning. **Z** discards the layer in progress or removes the most recent added layer. **Clear** takes two taps to erase everything. **Save WAV** downloads one pass with all layers mixed together. Loops live in the current tab, so save before reloading.
+With the grid open, play a key, tap an instrument or slide across a melody. The first note starts the loop on step one. Each hit sounds immediately and lands on the nearest step. Different instruments can play together. Playing another pitch on the same row and step replaces that note. Tapping a melody pad cycles through pitches.
+
+Tap grid cells to edit without starting playback. A new melody cell uses the last pitch you played on that row. Switching cats keeps the rhythm and changes the instruments. Close the grid to play freely.
+
+**Share** lets you choose WhatsApp, Messages, Facebook, X, Discord or **Copy link**. **More apps** opens the device’s share sheet when available. On desktop, Discord copies your link and opens your chats so you can paste it. If Messages opens without the draft, use **Copy link** and paste it into your conversation.
+
+Your friend can press **Play**, edit the beat and share their own version. The URL holds the cat, tempo, notes and rests. Each link is a snapshot, and the site needs no database. Local preview links only work on the computer running the preview. When playing from a file, copy the beat code and append it to the address of another copy of Musical Cat.
 
 ## Credits
+
+The share menu uses the WhatsApp, Facebook, X and Discord marks from [Simple Icons 13.21.0](https://github.com/simple-icons/simple-icons/tree/13.21.0/icons) (CC0).
 
 Bhangra Cat’s backing track uses a variation on the [chaal pattern](https://www.youtube.com/watch?v=BTZocUxSqEk). The original cat artwork is drawn in SVG. Fredoka and Shrikhand are bundled under the licenses in `fonts`.
 

@@ -1,9 +1,9 @@
 // Use the stage costumes with bolder facial features for the small portraits.
-function catPortrait(key) {
+function catPortrait(key, prefix = 'mini') {
   const {fur = '#ff9b30', stripe = '#d65e20'} = worlds[key];
   const hat = costumes[key]?.hat ?? byId('pagri').innerHTML;
   // The same SVG patterns and gradients may be on stage at the same time.
-  const miniature = hat.replace(/(id="|url\(#)/g,'$1mini-'+key+'-');
+  const miniature = hat.replace(/(id="|url\(#)/g,'$1'+prefix+'-'+key+'-');
   return `<svg class="portrait" aria-hidden="true" viewBox="170 0 420 360" fill="${fur}"
       stroke="#382015" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
     ${pair(`<path d="M223 214Q190 148 213 87Q223 60 312 147L282 215Z"/>

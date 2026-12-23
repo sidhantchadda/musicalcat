@@ -1,21 +1,14 @@
 const byId = id => document.getElementById(id);
 const buttons = [...document.querySelectorAll('.pad')];
-const jam = byId('jam'), record = byId('record');
-const pedal = createLoopPedal(music);
+const jam = byId('jam');
 const hint = document.querySelector('.hint span');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const scene = document.querySelector('.scene');
-let jamClock = null, nextStep, origin;
-let noticeTimer, meowTimer, shoutTimer;
+let jamClock = null, nextStep, origin, sequencer;
+let meowTimer, shoutTimer;
 let streak = 0, lastTap = 0;
 const release = [];
 const visuals = new Set();
-
-function notice(message) {
-  byId('notice').textContent = message;
-  clearTimeout(noticeTimer);
-  noticeTimer = setTimeout(() => byId('notice').textContent = '', 2200);
-}
 
 function animate(id, frames, duration) {
   if (reduced.matches) return;
@@ -86,7 +79,6 @@ function celebrate(id) {
 
 function trigger(event,auto) {
   music.play(event, auto ? 'jam' : 'live');
-  pedal.capture(event);
   if (!auto) return dance(event.id);
   const timer = setTimeout(() => {
     visuals.delete(timer);
@@ -97,11 +89,13 @@ function trigger(event,auto) {
 
 function hit(id, degree) {
   music.unlock();
+  if (sequencer?.open) degree = sequencer.record(id,degree);
   perform(id,degree);
   trigger(music.live(id, degree),false);
 }
 
 function schedule() {
+  if (sequencer?.playing) return sequencer.schedule();
   while (origin + nextStep * music.stepTime < music.now + .135) {
     const at = origin + nextStep * music.stepTime;
     if (at >= music.now - .03) music.groove(nextStep,at).forEach(e => trigger(e,true));
@@ -113,7 +107,8 @@ function stopJam() {
   clearTimeout(returnTimer);
   clearInterval(jamClock);
   jamClock = null;
-  music.cancel('jam');
+  music.cancel('jam',sequencer?.playing);
+  sequencer?.stop();
   visuals.forEach(clearTimeout);
   visuals.clear();
   jam.setAttribute('aria-pressed','false');
@@ -121,6 +116,7 @@ function stopJam() {
 }
 
 jam.onclick = () => {
+  if (sequencer?.playing) stopJam();
   if (jamClock !== null) return stopJam();
   music.unlock();
   switchTo(0);
@@ -133,7 +129,7 @@ jam.onclick = () => {
 };
 
 // Non-mouse pointerdown may precede the browser's first user activation.
-// Retry audio on release without playing or recording a second hit.
+// Retry audio on release without playing a second hit.
 for (const type of ['pointerup','touchend','click']) {
   document.addEventListener(type,music.resume,{capture:true,passive:true});
 }
@@ -143,7 +139,7 @@ document.querySelectorAll('[data-hit]').forEach(button => {
     if (e.button !== 0 || (scene.classList.contains('playable') && button.matches('.hit-l,.hit-r'))) return;
     e.preventDefault();
     hit(Number(button.dataset.hit));
-    if (!pedal.recording && scene.classList.contains('playable')) {
+    if (scene.classList.contains('playable')) {
       hint.textContent = 'Slide across the scene to play notes';
     }
   });
@@ -174,7 +170,7 @@ scene.addEventListener('lostpointercapture', e => fingers.delete(e.pointerId));
 
 // The first shortcut is the visible keycap. Keep alternate keys playable too.
 const toolKeys = new Map();
-for (const button of document.querySelectorAll('.tools [aria-keyshortcuts], #looper [aria-keyshortcuts]')) {
+for (const button of document.querySelectorAll('.tools [aria-keyshortcuts]')) {
   const keys = button.getAttribute('aria-keyshortcuts').split(' ');
   for (const key of keys) toolKeys.set(key,button);
   const cap = document.createElement('kbd');
@@ -196,4 +192,10 @@ document.addEventListener('keydown',e => {
   if (e.target?.id === 'choose-cat') e.target.blur();
   if (tool) tool.click();
   else hit(binding.id,binding.degree);
+});
+
+document.addEventListener('visibilitychange',() => {
+  if (!document.hidden) return;
+  if (jamClock !== null) stopJam();
+  music.releaseSession();
 });

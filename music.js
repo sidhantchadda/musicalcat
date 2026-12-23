@@ -6,7 +6,7 @@ const music = (() => {
     const pcm = new DataView(bytes.buffer);
     return Float32Array.from({length: bytes.length / 2}, (_, i) => pcm.getInt16(i * 2, true) / 32768);
   });
-  // Pad numbers stay fixed. Each event retains its sound so a recording can span themes.
+  // Pad numbers stay fixed across instrument kits.
   const major = [0,2,4,5,7,9,11,12,14,16];
   const kits = {
     nigeria: {samples:[23,24,25,26,27,28,6,29,37], scale:[0,2,3,5,7,9,10,12,14,15], tuning:[7,7], step:60/104/4, groove:lagos,
@@ -27,7 +27,7 @@ const music = (() => {
   const answers = [12, 11, 9, 7, 9, 11, 12, 14, 12, 7, 5, 4, 2, 4, 2, 0];
   const positions = new Map();
   const pitch = semitones => 2 ** (semitones / 12);
-  let context, master, buffers, loopBus;
+  let context, master, buffers;
   let playbackSession;
   const active = new Set();
   // Fade the previous performance of the same sustained sound on another tap.
@@ -75,25 +75,12 @@ const music = (() => {
     if (!context || context.state === 'closed') {
       context = new (window.AudioContext || window.webkitAudioContext)({latencyHint: 'interactive'});
       active.clear();
-      loopBus = undefined;
       buffers = samples.map(buffer);
       master = context.createGain();
       master.gain.value = .76;
       master.connect(context.destination);
     }
     resume();
-  }
-
-  // Apply the WAV mixer's soft clipping once to all the layers together.
-  function loopOutput() {
-    if (!loopBus) {
-      loopBus = context.createGain();
-      loopBus.gain.value = 1/8;
-      const limiter = context.createWaveShaper();
-      limiter.curve = Float32Array.from({length:4097},(_,i)=>Math.tanh(i/256-8));
-      loopBus.connect(limiter).connect(master);
-    }
-    return loopBus;
   }
 
   function fadeVoice(voice, at, fade) {
@@ -108,12 +95,10 @@ const music = (() => {
     src.buffer = buffers[event.sample];
     src.playbackRate.value = event.speed;
     gain.gain.value = event.gain;
-    const isLayer = group !== 'live' && group !== 'jam';
-    src.connect(gain).connect(isLayer ? loopOutput() : master);
+    src.connect(gain).connect(master);
     const fade = retriggerFade.get(event.sample);
     if (fade && group === 'live') {
       for (const prior of active) {
-        if (prior.group !== 'live' && prior.group !== 'jam') continue;
         if (prior.event.sample !== event.sample || prior.event.at > event.at || prior.event.release !== undefined) continue;
         prior.event.release = event.at - prior.event.at;
         fadeVoice(prior,event.at,fade);
@@ -126,25 +111,42 @@ const music = (() => {
     if (fade && event.release !== undefined) fadeVoice(voice,event.at+event.release,fade);
   }
 
-  function cancel(group) {
+  function cancelQueued(voice) {
+    voice.src.stop();
+    voice.event.cancelled = true;
+    active.delete(voice);
+  }
+
+  function cancelStep(id,at) {
+    for (const voice of active) {
+      if (voice.group === 'jam' && voice.event.id === id && voice.event.at === at) cancelQueued(voice);
+    }
+  }
+
+  function cancel(group, stopTails = false) {
     for (const voice of active) {
       if (voice.group !== group) continue;
       const now = context.currentTime;
       if (voice.event.at > now) {
-        voice.src.stop();
-        voice.event.cancelled = true;
-      } else if (group !== 'jam') {
-        // Stop or undo a ringing layer without a pop.
+        cancelQueued(voice);
+      } else if (group !== 'jam' || stopTails) {
+        // Stop ringing notes without a pop.
         voice.gain.gain.cancelScheduledValues(now);
         voice.gain.gain.setTargetAtTime(0,now,.004);
         voice.src.stop(now+.025);
-      } else continue;
-      active.delete(voice);
+        active.delete(voice);
+      }
     }
   }
 
   function note(id, at, power = 1, offset = 0) {
     return {id, sample:kit.samples[id], at, speed:pitch(offset), gain:power * levels[id]};
+  }
+
+  // Fixed tuning keeps the same pitches on every pass and in shared beats.
+  function stepNote(id, degree, at) {
+    const offset = id === 2 || id === 4 ? kit.scale[degree] - kit.tuning[id === 2 ? 0 : 1] : 0;
+    return note(id, at, .8, offset);
   }
 
   function live(id, degree) {
@@ -219,7 +221,7 @@ const music = (() => {
     return out;
   }
   // The new arrangements use independent grids. Keep all scheduled offsets
-  // relative to the current step, so changing stages never changes a saved take.
+  // relative to the current step, so each arrangement stays in time.
   const lagosLines = [
     [,,,7,,,10,9,,,7], [,,,,,,5,,3,,0], [,,,7,,,10,,12,,,10,,9], [7,,,,,5,,,3],
     [0,,,3,,,,5,,,,,,7], [,,9,,10,,9,,7,,,5], [,,,,,7,9,10,,14,,12], [10,,9,7,,,5,,3,,0]
@@ -343,24 +345,9 @@ const music = (() => {
     return data;
   }
 
-  function wav(data) {
-    const output = new ArrayBuffer(44 + data.length * 2);
-    const view = new DataView(output);
-    const label = (i, string) => [...string].forEach((c,j) => view.setUint8(i + j,c.charCodeAt(0)));
-    const u32 = (i, n) => view.setUint32(i,n,true);
-    const u16 = (i, n) => view.setUint16(i,n,true);
-    label(0,'RIFF'); u32(4,output.byteLength - 8); label(8,'WAVEfmt ');
-    u32(16,16); u16(20,1); u16(22,1); u32(24,rate);
-    u32(28,rate * 2); u16(32,2); u16(34,16);
-    label(36,'data'); u32(40,data.length * 2);
-    data.forEach((n,i) => view.setInt16(44 + i * 2,Math.round(n * 32767),true));
-    return new Blob([output],{type:'audio/wav'});
-  }
-
-  return {unlock, resume, releaseSession, play, live, cancel, groove, mix, wav,
+  return {unlock, resume, releaseSession, play, live, stepNote, cancel, cancelStep, groove, mix,
     choose(country) { kit = kits[country]; positions.clear(); },
     get stepTime() { return kit.step; },
-    get now() { return context?.currentTime || 0; },
-    pending: () => [...active].filter(v => v.group === 'jam' && v.event.at >= context.currentTime).map(v => v.event)
+    get now() { return context?.currentTime || 0; }
   };
 })();
