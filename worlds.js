@@ -146,7 +146,7 @@ function updateAddress() {
 }
 function fromHash(fragment = location.hash) {
   const hash = fragment.slice(1).toLowerCase();
-  if (hash.includes('/')) {
+  if (/^[0-9]/.test(hash) || hash.includes('/')) {
     const beat = readBeat(fragment,worlds);
     if (!beat) {
       sequencer.notify('This beat link is incomplete or invalid.');

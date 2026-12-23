@@ -1,21 +1,92 @@
-// Version 1 stores each percussion row as one byte and each melody step
-// as a single hex digit (0 for a rest, 1–a for the ten playable pitches).
+// The first digit identifies the kit. Keep this order stable even if the
+// cat picker changes. Use only letters and numbers for chat auto-linking.
+const beatKits = ['india','china','mexico','nigeria','ireland','korea'];
+const beatDigits = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const rhythmRows = [0,1,3,5,6];
 const melodyRows = [2,4];
+const beatRows = [...rhythmRows,...melodyRows];
 
+function beatCode(value) {
+  let code = '';
+  while (value) {
+    code = beatDigits[Number(value % 62n)] + code;
+    value /= 62n;
+  }
+  return code;
+}
+
+function beatValue(code) {
+  let value = 0n;
+  for (const digit of code) value = value*62n + BigInt(beatDigits.indexOf(digit));
+  return value;
+}
+
+// A full grid has 2^40 × 11^16 possibilities, at most 17 base-62 digits.
+// Also try a list of just the played cells so even a lone note on the
+// last step is short. Cell numbers are 1–56, with 0 reserved as invalid.
 function beatHash(country, pattern) {
-  const drums = rhythmRows.map(i => {
-    const mask = pattern.rows[i].reduce((bits,value,col) =>
-      value === null ? bits : bits | (1 << col), 0);
-    return mask.toString(16).padStart(2,'0');
-  }).join('');
-  const notes = melodyRows.flatMap(i => pattern.rows[i])
-    .map(pitch => pitch === null ? '0' : (pitch+1).toString(16)).join('');
-  const selected = melodyRows.map(i => pattern.pitches[i]).join('');
-  return '#'+country+'/1-'+pattern.bpm+'-'+drums+notes+selected;
+  let grid = 0n, hits = 0n;
+  for (let cell=55;cell>=0;cell--) {
+    const row = beatRows[Math.floor(cell/8)];
+    const key = pattern.rows[row][cell%8];
+    const melodic = melodyRows.includes(row);
+    grid *= melodic ? 11n : 2n;
+    if (key === null) continue;
+    grid += BigInt(key+1);
+    if (melodic) hits = hits*10n + BigInt(key);
+    hits = hits*57n + BigInt(cell+1);
+  }
+
+  const sparse = hits < grid;
+  const body = beatCode(sparse ? hits : grid);
+  const tempo = (pattern.bpm - 60)/5;
+  const pitches = pattern.pitches[2]*10 + pattern.pitches[4];
+  // Three digits carry the tempo, pitch pair, payload length and layout.
+  const header = ((tempo*100 + pitches)*18 + body.length)*2 + Number(sparse);
+  return '#'+beatKits.indexOf(country)+beatCode(BigInt(header)).padStart(3,'0')+body;
 }
 
 function readBeat(hash, themes) {
+  if (!/^#[0-5][a-zA-Z0-9]{3,20}$/.test(hash)) return readOriginalBeat(hash,themes);
+  const country = beatKits[Number(hash[1])];
+  const header = Number(beatValue(hash.slice(2,5)));
+  const body = hash.slice(5);
+  if (!Object.hasOwn(themes,country) || header >= 25*100*18*2 ||
+      body.length !== Math.floor(header/2)%18 || body.startsWith('0')) return null;
+
+  const settings = Math.floor(header/36);
+  const bpm = 60 + Math.floor(settings/100)*5;
+  const selected = [Math.floor(settings/10)%10, settings%10];
+  let value = beatValue(body);
+  const rows = Array.from({length:7},()=>Array(8).fill(null));
+  if (header%2) {
+    if (!value) return null;
+    let previous = -1;
+    while (value) {
+      const cell = Number(value%57n)-1;
+      if (cell <= previous) return null;
+      previous = cell;
+      value /= 57n;
+      const row = beatRows[Math.floor(cell/8)];
+      const melodic = melodyRows.includes(row);
+      rows[row][cell%8] = melodic ? Number(value%10n) : 0;
+      if (melodic) value /= 10n;
+    }
+  } else {
+    for (const row of beatRows) {
+      const radix = melodyRows.includes(row) ? 11n : 2n;
+      for (let col=0;col<8;col++) {
+        const key = Number(value%radix);
+        rows[row][col] = key === 0 ? null : key-1;
+        value /= radix;
+      }
+    }
+    if (value) return null;
+  }
+  return {country,bpm,rows,selected};
+}
+
+function readOriginalBeat(hash, themes) {
   const parts = /^#([a-z]+)\/1-([1-9]\d{1,2})-([0-9a-f]{10})([0-9a]{16})(\d{2})$/.exec(hash);
   if (!parts) return null;
   const [,country,tempo,drums,notes,selected] = parts;

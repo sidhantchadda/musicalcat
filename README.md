@@ -34,7 +34,7 @@ Tap grid cells to edit without starting playback. A new melody cell uses the las
 
 **Share** lets you choose WhatsApp, Messages, Facebook, X, Discord or **Copy link**. **More apps** opens the device’s share sheet when available. On desktop, Discord copies your link and opens your chats so you can paste it. If Messages opens without the draft, use **Copy link** and paste it into your conversation.
 
-Your friend can press **Play**, edit the beat and share their own version. The URL holds the cat, tempo, notes and rests. Each link is a snapshot, and the site needs no database. Local preview links only work on the computer running the preview. When playing from a file, copy the beat code and append it to the address of another copy of Musical Cat.
+Your friend can press **Play**, edit the beat and share their own version. Each link stores the cat, tempo, notes, rests and selected pitches in 4–21 characters after `#`. The code is case-sensitive and needs no database. Local preview links only work on the computer running the preview. When playing from a file, copy the beat code and append it to the address of another copy of Musical Cat.
 
 ## Credits
 
