@@ -32,7 +32,9 @@ With the grid open, play a key, tap an instrument or slide across a melody. The 
 
 Tap grid cells to edit without starting playback. A new melody cell uses the last pitch you played on that row. Switching cats keeps the rhythm and changes the instruments. Close the grid to play freely.
 
-**Share** lets you choose WhatsApp, Messages, Facebook, X, Discord or **Copy link**. **More apps** opens the device’s share sheet when available. On desktop, Discord copies your link and opens your chats so you can paste it. If Messages opens without the draft, use **Copy link** and paste it into your conversation.
+The address bar stays unchanged while you play. Use **Share → Copy link** to keep your current beat before reloading. If you opened a shared beat, reloading restores the original.
+
+**Share** also lets you choose WhatsApp, Messages, Facebook, X or Discord. **More apps** opens the device’s share sheet when available. On desktop, Discord copies your link and opens your chats so you can paste it. If Messages opens without the draft, use **Copy link** and paste it into your conversation.
 
 Your friend can press **Play**, edit the beat and share their own version. Each link stores the cat, tempo, notes, rests and selected pitches in 4–21 characters after `#`. The code is case-sensitive and needs no database. Local preview links only work on the computer running the preview. When playing from a file, copy the beat code and append it to the address of another copy of Musical Cat.
 

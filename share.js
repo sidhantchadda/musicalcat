@@ -109,8 +109,8 @@ function beatLink(page, hash) {
   return page.origin + page.pathname + hash;
 }
 
-// Facebook can drop fragments when it rewrites links. Only its composer
-// needs a query parameter. On arrival the normal hash takes over again.
+// Facebook can drop fragments when it rewrites links. Read its query
+// parameter when the incoming link has no fragment.
 function incomingBeatHash(page) {
   const beat = new URLSearchParams(page.search).get('beat');
   return page.hash || (beat ? '#'+beat : '');

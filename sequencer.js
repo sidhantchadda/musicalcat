@@ -25,7 +25,6 @@ sequencer = (() => {
         if (e.detail) cell.blur();
         const degree = pattern.toggle(i,col);
         refresh();
-        updateAddress();
         if (pattern.empty && playing) stopJam();
         if (degree === null || jamClock !== null) return;
         music.unlock();
@@ -82,10 +81,7 @@ sequencer = (() => {
       button.title = open ? hint : '';
     });
   }
-  toggle.onclick = () => {
-    setOpen(grid.hidden);
-    updateAddress();
-  };
+  toggle.onclick = () => setOpen(grid.hidden);
 
   function highlight(col) {
     if (col === previous) return;
@@ -125,14 +121,12 @@ sequencer = (() => {
     button.onclick = () => {
       pattern.bpm += delta;
       showTempo();
-      updateAddress();
     };
   }
   clear.onclick = () => {
     if (playing) stopJam();
     pattern.clear();
     refresh();
-    updateAddress();
   };
 
   function notify(message) {
@@ -140,7 +134,6 @@ sequencer = (() => {
     status.textContent = message;
     statusTimer = setTimeout(() => status.textContent = '',2400);
   }
-  const hash = () => beatHash(country,pattern);
   share.onclick = () => showShareSheet(country,pattern);
 
   // Keep Space available for Meow after clicking a transport control.
@@ -152,7 +145,7 @@ sequencer = (() => {
   setOpen(new URLSearchParams(location.search).has('sequencer'));
 
   return {
-    refresh, hash, notify,
+    refresh, notify,
     restore(beat) {
       pattern.restore(beat);
       showTempo();
@@ -169,7 +162,6 @@ sequencer = (() => {
       const col = pattern.record(row,degree);
       schedule();
       refresh(row);
-      updateAddress();
       if (!reduced.matches) {
         cells[row][col].animate([
           {outline:'3px solid var(--color)',outlineOffset:'0px'},

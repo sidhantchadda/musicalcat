@@ -53,7 +53,7 @@ for (const option of catOptions) {
   option.insertAdjacentHTML('afterbegin',catPortrait(option.value));
   option.onclick = e => {
     closePicker();
-    chooseCat(option.value);
+    changeCat(option.value);
     if (e.detail === 0) catButton.focus();
   };
 }

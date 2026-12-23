@@ -128,22 +128,7 @@ function changeCat(next) {
   if (restart) jam.click();
 }
 
-function chooseCat(next) {
-  changeCat(next);
-  updateAddress();
-}
-function updateAddress() {
-  const hash = sequencer?.open ? sequencer.hash() : country === 'india' ? '' : '#'+country;
-  const url = new URL(location.href);
-  if (url.hash === hash && !url.searchParams.has('beat')) return;
-  if (url.searchParams.has('beat')) url.searchParams.delete('beat');
-  url.hash = hash;
-  try {
-    history.replaceState(null,'',url);
-  } catch {
-    // Some embedded previews restrict history. Share still builds a fresh link.
-  }
-}
+// Read incoming links without rewriting them. Only Share encodes a new beat.
 function fromHash(fragment = location.hash) {
   const hash = fragment.slice(1).toLowerCase();
   if (/^[0-9]/.test(hash) || hash.includes('/')) {
@@ -155,7 +140,6 @@ function fromHash(fragment = location.hash) {
     if (jamClock !== null) stopJam();
     changeCat(beat.country);
     sequencer.restore(beat);
-    updateAddress();
     return;
   }
   const name = Object.keys(worlds).find(key=>worlds[key].name===hash) || hash;
