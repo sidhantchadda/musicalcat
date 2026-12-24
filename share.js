@@ -179,6 +179,13 @@ async function shareBeat(device, data) {
   return copyBeat(device,data.url);
 }
 
+// Generate the code on demand and on this device. No beat is sent to a QR service.
+async function beatQR(url) {
+  const {renderSVG} = await import('./vendor/uqr-0.1.3.js');
+  const svg = renderSVG(url,{border:4,ecc:'M',pixelSize:8,blackColor:'#261811'});
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+
 function showShareSheet(country,pattern,original) {
   const dialog = byId('share-dialog');
   const field = byId('beat-link');
@@ -186,7 +193,8 @@ function showShareSheet(country,pattern,original) {
   const native = byId('share-native');
   const feedback = byId('share-feedback');
   const cat = document.querySelector('h1').textContent.trim();
-  const url = beatLink(location,beatHash(country,pattern));
+  const hash = beatHash(country,pattern);
+  const url = beatLink(location,hash);
   const offline = url.startsWith('#');
   const remix = original && (original.country !== country || original.bpm !== pattern.bpm ||
     original.rows.some((row,i)=>row.some((value,j)=>value !== pattern.rows[i][j])));
@@ -200,6 +208,10 @@ function showShareSheet(country,pattern,original) {
   const label = offline ? 'Copy beat code' : 'Copy link';
   const hint = preview ? 'This preview link only works on this device.' : '';
   const apps = dialog.querySelector('.share-apps');
+  const actions = dialog.querySelector('.share-actions');
+  const qr = byId('show-qr');
+  const qrPanel = byId('qr-panel');
+  const back = byId('qr-back');
   const copyText = copy.querySelector('span');
   let timer;
 
@@ -237,7 +249,31 @@ function showShareSheet(country,pattern,original) {
   copy.onclick = () => finish(copyBeat(navigator,url));
   native.hidden = !hasNativeShare(navigator,data);
   native.onclick = () => finish(shareBeat(navigator,data));
-  apps.hidden = offline;
+  function showCode(visible) {
+    apps.hidden = offline || visible;
+    actions.hidden = visible;
+    qrPanel.hidden = !visible;
+  }
+  async function openCode() {
+    try {
+      const src = await beatQR(url);
+      if (!dialog.open || qr.onclick !== openCode) return;
+      reset();
+      byId('beat-qr').src = src;
+      byId('beat-sheet').href = new URL('../classroom/'+hash,url).href;
+      showCode(true);
+      back.focus({preventScroll:true});
+    } catch {
+      if (dialog.open && qr.onclick === openCode) feedback.textContent = 'QR code unavailable. Try Copy link.';
+    }
+  }
+  qr.hidden = offline;
+  qr.onclick = openCode;
+  back.onclick = () => {
+    showCode(false);
+    qr.focus({preventScroll:true});
+  };
+  showCode(false);
   if (!offline) {
     const {mobile,messagesLabel,links} = shareLinks(data,navigator,post);
     for (const [app,href] of Object.entries(links)) byId('share-'+app).href = href;

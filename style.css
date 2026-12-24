@@ -559,8 +559,8 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 #share-heading{font:normal 1.89rem/1.15 Shrikhand,Georgia,serif;letter-spacing:-.045em}
 #share-heading span{color:var(--pink)}
 #share-summary{color:#754831;font-size:1.03rem;margin-top:.16rem;font-weight:550}
-#share-dialog button{background:#fffdf3;border:2px solid var(--ink);box-shadow:0 2px var(--ink);border-radius:2rem;display:flex;align-items:center;justify-content:center;gap:.45rem;font-weight:600}
-#share-dialog button svg{width:1.24em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#share-dialog button,#share-dialog #beat-sheet{background:#fffdf3;border:2px solid var(--ink);box-shadow:0 2px var(--ink);border-radius:2rem;display:flex;align-items:center;justify-content:center;gap:.45rem;font-weight:600}
+#share-dialog button svg,#beat-sheet svg{width:1.24em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #share-close{width:2.15rem;height:2.15rem;flex:none;padding:0;margin-left:auto;align-self:flex-start}
 .share-apps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:1.6rem -.55rem .25rem}
 .share-apps a{display:flex;flex-direction:column;align-items:center;gap:.58rem;color:inherit;text-decoration:none;text-align:center;font-size:.92rem;font-weight:550;touch-action:manipulation;border-radius:12px}
@@ -574,7 +574,16 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 #share-x svg{width:54%}
 #share-discord{--brand:#5865f2}
 .share-actions{display:flex;gap:.8rem;margin-top:1.5rem}
-.share-actions button{flex:1;padding:.68rem .3rem;font-size:1.08rem;min-height:46px}
+.share-actions button,#beat-sheet{flex:1;padding:.68rem .3rem;font-size:1.08rem;min-height:46px;white-space:nowrap}
+#share-native:not([hidden]) + #show-qr{flex:0 0 46px}
+#share-native:not([hidden]) + #show-qr span{display:none}
+#share-dialog #show-qr svg{stroke-width:2.2;width:1.38em}
+#qr-panel{text-align:center}
+#qr-panel p{margin:1.15rem 0 .8rem;font-size:1.1rem;font-weight:550}
+#beat-qr{display:block;width:min(100%,44dvh,320px);height:auto;aspect-ratio:1;margin:auto;border:2px solid var(--ink);border-radius:14px}
+#share-dialog #beat-sheet{background:#82ddcb;color:inherit;text-decoration:none}
+#beat-sheet:focus-visible{outline:3px solid #08787f;outline-offset:3px}
+#qr-panel .share-actions{margin-top:1.1rem}
 #share-dialog #copy-beat{background:var(--gold)}
 #share-dialog #copy-beat.copied{background:#80e1c6}
 #copy-beat.copied svg{display:none}
@@ -584,7 +593,7 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 .share-apps a:focus-visible{outline:3px solid #08787f;outline-offset:3px}
 @media(hover:hover){
   .share-apps a:hover .app-icon{transform:translateY(-4px) rotate(-5deg)}
-  #share-dialog button:hover{transform:translateY(-1px);box-shadow:0 3px var(--ink)}
+  #share-dialog button:hover,#share-dialog #beat-sheet:hover{transform:translateY(-1px);box-shadow:0 3px var(--ink)}
 }
 .share-apps a:active .app-icon,#share-dialog button:active{transform:translateY(2px);box-shadow:none}
 @media(max-width:520px){
@@ -597,19 +606,29 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
   .share-apps{margin:1.35rem -.65rem 0}
   .share-apps a{font-size:clamp(.68rem,3.33vw,.93rem)}
   .share-actions{margin-top:1.22rem;gap:.65rem}
-  .share-actions button{font-size:1rem}
+  .share-actions button,#beat-sheet{font-size:1rem}
   #share-feedback{font-size:.82rem}
 }
 @media(max-width:360px){
   #share-heading{font-size:6vw}
   #share-summary{font-size:.84rem}
   .share-header{gap:.5rem}
+  .share-actions{gap:.38rem}
+  .share-actions button,#beat-sheet{font-size:.91rem}
+  #share-dialog .share-actions button{gap:.22rem}
+  #share-native:not([hidden]) + #show-qr{flex-basis:42px}
+  #share-native:not([hidden]) svg{display:none}
 }
 @media(max-height:380px){
   .share-content{padding-block:.8rem 1rem}
   .share-apps,.share-actions{margin-top:.85rem}
   .app-icon{width:2.8rem}
   #share-art{width:3rem}
+  #share-dialog:has(#qr-panel:not([hidden])){width:min(32rem,calc(100vw - 2rem))}
+  #qr-panel:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1rem;align-items:end}
+  #beat-qr{grid-area:1/1/3/2;width:min(100%,46dvh)}
+  #qr-panel .share-actions{margin:0;align-self:start}
+  #qr-panel .share-actions :is(button,a) svg{display:none}
 }
 @media(prefers-reduced-motion:no-preference){
   #share-dialog[open]{animation:share-in .2s cubic-bezier(.2,.8,.3,1.15)}

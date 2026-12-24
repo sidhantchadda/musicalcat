@@ -2,7 +2,7 @@
 
 Play [Musical Cat](https://musicalcat.com/) on a keyboard or touchscreen.
 
-Choose a country to switch cats. Bhangra Cat opens by default. Use `#china`, `#mexico`, `#nigeria`, `#ireland` or `#korea` to open a specific stage.
+Choose [Bhangra Cat](https://musicalcat.com/in/), [Lantern Cat](https://musicalcat.com/cn/), [Mariachi Cat](https://musicalcat.com/mx/), [Afrobeat Cat](https://musicalcat.com/ng/), [Celtic Cat](https://musicalcat.com/ie/) or [K-Pop Cat](https://musicalcat.com/kr/). Use the country menu to switch instruments without leaving the player.
 
 | Keys | Bhangra Cat | Lantern Cat | Mariachi Cat |
 | --- | --- | --- | --- |
@@ -38,7 +38,15 @@ The address bar stays unchanged while you play. Use **Share → Copy link** to k
 
 Your friend can press **Play**, edit the beat and share their own version. New links include a short country path (for example `/mx/`) so chat apps can preview the matching cat. Older links still play and get the group preview. Each link stores the cat, tempo, notes, rests and selected pitches in 4–21 characters after `#`. The code is case-sensitive and needs no database. Local preview links only work on the computer running the preview. When playing from a file, copy the beat code and append it to the address of another copy of Musical Cat.
 
+## Pass the beat
+
+Open the [rhythm worksheet](https://musicalcat.com/classroom/) to mark eight steps on screen or print a sheet for a partner. Choose a cat and start with a blank grid or the player’s example. Tap squares, or use the arrow keys and Enter. On a melody row, type a number or letter from that row to choose the note.
+
+Scan the QR code or select **Open sequencer** to hear the result. Changes made in pencil need to be entered by hand. To print a loop you already made, choose **Share → QR code → Beat sheet** in the sequencer. QR codes are generated on your device.
+
 ## Credits
+
+QR codes use [uqr 0.1.3](https://github.com/unjs/uqr) by Anthony Fu and Project Nayuki under the [MIT license](vendor/uqr-LICENSE.txt).
 
 The share menu uses the WhatsApp, Facebook, X and Discord marks from [Simple Icons 13.21.0](https://github.com/simple-icons/simple-icons/tree/13.21.0/icons) (CC0).
 

@@ -1,0 +1,45 @@
+/* Leave enough room for the grid on both US Letter and A4 portrait paper. */
+@page{size:portrait;margin:12mm}
+:root{color:#201710;font-size:11pt;background:white}
+body{min-height:0;background:white}
+header,main{width:100%}
+header{padding:0 0 2mm}
+.brand{font-size:16pt;transform:none}
+.brand img{width:8mm;height:8mm}
+.on-paper{display:flex}
+.print,footer,.mode,#cats,.open,details,h1:after,h1:before{display:none}
+.intro{margin:0 0 3mm}
+.intro p{font-size:12pt;margin:1mm 0}
+h1{font-size:28pt;text-shadow:none;transform:none}
+.names{gap:7mm;justify-content:space-between;margin:4mm 0}
+.names span{flex:1;display:flex;align-items:end;gap:2mm}
+.names span:after{content:"";border-bottom:1px solid;flex:1;margin-bottom:1mm}
+.sheet{display:block;border-radius:4mm;border-width:1.5pt;box-shadow:none;background:white;break-inside:avoid}
+.music{padding:4mm 4mm 2mm}
+.sheet-top{padding:0 1mm;display:flex;margin:0 0 1mm}
+.sheet-top>div:first-child{display:flex;align-items:center;justify-content:space-between;width:100%}
+h2{font-size:16pt}
+#kit-info{font-size:11pt;margin:0;color:inherit}
+table{border-spacing:1mm}
+thead th,thead th:first-child,tbody th{font-size:11pt;color:inherit}
+thead th:first-child,tbody th{width:39mm;padding-left:1mm}
+tbody th:before{display:none}
+th kbd{display:block;font-size:9pt;margin:0 1mm 0 0}
+kbd{background:white;border-color:#111}
+td button,td button[aria-pressed=true]{height:10.5mm;font-size:13pt;border:1px solid #53402f;background:white;border-radius:1.8mm;outline:0}
+td:nth-child(even) button{border-left:1.5pt solid}
+.key{margin-top:1mm;font-size:10pt;color:inherit}
+aside{
+  display:grid;grid-template-columns:31mm 1fr auto;grid-template-rows:1fr 1fr;
+  gap:1mm 4mm;align-items:end;justify-items:start;text-align:left;border:0;border-top:1pt dashed;
+  padding:2mm 5mm;background:white;
+}
+#sheet-qr{width:31mm;height:31mm;grid-area:1/1/3/2;margin:0;border:0;border-radius:0}
+#scan-title{grid-area:1/2;display:block;font-size:13pt}
+aside p{grid-area:2/2;font-size:10pt;text-align:left;align-self:start;margin:0;max-width:none;line-height:1.15}
+#short-path{grid-area:1/3/3/4;align-self:center;display:block;white-space:pre-line;font:9.5pt/1.4 ui-monospace,monospace;font-variant-ligatures:none}
+.lesson{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin:6mm 0 0;break-inside:avoid}
+article+article{margin:0}
+article h3{font-size:12.5pt;gap:1.8mm}
+article b{width:6mm;height:6mm;flex:none;font-size:10pt;border:1pt solid}
+article p{font-size:10.5pt;line-height:1.29;margin-top:2mm}

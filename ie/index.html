@@ -28,7 +28,7 @@
   <link rel="icon" type="image/svg+xml" href="../paw.svg">
   <link rel="preload" as="image" type="image/webp" href="../celtic.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/Shrikhand.woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=9bad19c8">
+  <link rel="stylesheet" href="../style.css?v=3ddd8fc9">
 </head>
 <body>
   <main id="stage" data-country="ireland">
@@ -568,6 +568,21 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2M7 7l5-5 5 5M4 11H3v8q0 2 2 2h14q2 0 2-2v-8h-1"/></svg>
           More apps
         </button>
+        <button id="show-qr" aria-label="Show QR code" aria-controls="qr-panel" title="Show QR code" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h4M21 21h-1M15 21h-.1M21 13h-.1"/></svg>
+          <span>QR code</span>
+        </button>
+      </div>
+      <div id="qr-panel" hidden>
+        <p>Scan to play and remix</p>
+        <img id="beat-qr" alt="QR code for this beat" width="320" height="320">
+        <div class="share-actions">
+          <button id="qr-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M11 5l-7 7 7 7"/></svg>Back</button>
+          <a id="beat-sheet" href="../classroom/" target="_blank" rel="noopener" title="Open a printable beat sheet in a new tab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M17 17h4V9H3v8h4M7 14h10v7H7zM7 11.5h1"/></svg>
+            Beat sheet
+          </a>
+        </div>
       </div>
       <p id="share-feedback" role="status"></p>
       <input id="beat-link" aria-label="Beat link" readonly hidden>
@@ -578,7 +593,7 @@
   <script src="../music.js?v=5a1956d8"></script>
   <script src="../stage.js?v=5809b357"></script>
   <script src="../instruments.js?v=a8ac6a4b"></script>
-  <script src="../costumes.js"></script>
+  <script src="../costumes.js?v=018881c5"></script>
   <script src="../orchestra.js"></script>
   <script src="../wardrobe.js"></script>
   <script src="../lagos.js"></script>
@@ -587,10 +602,10 @@
   <script src="../drinks.js"></script>
   <script src="../themes.js?v=2d9355bf"></script>
   <script src="../worlds.js?v=d2d4522b"></script>
-  <script src="../picker.js?v=51fc625c"></script>
+  <script src="../picker.js?v=9bc8ec68"></script>
   <script src="../pattern.js?v=1104058d"></script>
-  <script src="../share.js?v=ac37016e"></script>
-  <script src="../sequencer.js?v=f3565924"></script>
+  <script src="../share.js?v=52d9a995"></script>
+  <script src="../sequencer.js?v=5d3bb6da"></script>
   <!-- Keep Cloudflare Web Analytics off previews and offline copies. -->
   <script>
     if (location.hostname === 'musicalcat.com' || location.hostname === 'www.musicalcat.com') {

@@ -153,8 +153,10 @@ sequencer = (() => {
     button.addEventListener('click',e => { if (e.detail) button.blur(); });
     button.addEventListener('keydown',e => { if (e.key === ' ') e.stopPropagation(); });
   }
+  const initialGrid = new URLSearchParams(location.search).get('sequencer');
+  if (initialGrid === 'blank') pattern.clear();
   refresh();
-  setOpen(new URLSearchParams(location.search).has('sequencer'));
+  setOpen(initialGrid !== null);
 
   return {
     refresh, notify,

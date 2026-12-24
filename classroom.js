@@ -1,0 +1,154 @@
+// Keep a silent working copy. Only the player makes sound, and all QR data
+// stays here in the browser.
+function worksheet(page,kits,keys) {
+  const incoming = readBeat(page.hash,kits);
+  const pattern = createPattern();
+  const starter = createPattern();
+  const history = [];
+  let filled = !!incoming, pastLimit = false;
+  const kit = incoming?.country ?? beatKits[0];
+  const root = page.protocol === 'file:' ? 'https://musicalcat.com/' : new URL('../',page).href;
+
+  function reset(useExample = filled) {
+    filled = useExample;
+    pastLimit = false;
+    history.length = 0;
+    pattern.restore(filled && incoming ? incoming : {
+      bpm:starter.bpm,rows:starter.rows,selected:melodyRows.map(row=>starter.pitches[row])
+    });
+    if (!filled) pattern.clear();
+  }
+  reset();
+  return {
+    kit, custom:!!incoming, reset,
+    mark(row,col,key) {
+      const value = pattern.rows[row][col];
+      const pitch = pattern.pitches[row];
+      if (key !== undefined && (key.length!==1 || keys[row].length!==10 || !keys[row].includes(key))) return;
+      if (key !== undefined && keys[row].indexOf(key)===value && pitch===value) return;
+      history.push({row,col,value,pitch});
+      if (history.length>256) {
+        history.shift();
+        pastLimit = true;
+      }
+      if (key === undefined) pattern.toggle(row,col);
+      else pattern.rows[row][col] = pattern.pitches[row] = keys[row].indexOf(key);
+    },
+    undo() {
+      const last = history.pop();
+      if (!last) return;
+      pattern.rows[last.row][last.col] = last.value;
+      pattern.pitches[last.row] = last.pitch;
+    },
+    view(country) {
+      const index = beatKits.indexOf(country);
+      const url = new URL(beatPaths[index]+'/',root);
+      const edited = pastLimit || history.length>0;
+      if (edited || (incoming && filled)) url.hash = beatHash(country,pattern);
+      else url.search = filled ? '?sequencer' : '?sequencer=blank';
+      const cells = pattern.rows.map((row,i)=>row.map(note=>{
+        if (note === null) return '';
+        return keys[i].length===10 ? keys[i][note] : '●';
+      }));
+      return {...kits[country],bpm:pattern.bpm,cells,url,edited,filled,empty:pattern.empty,canUndo:history.length>0};
+    }
+  };
+}
+
+function mountWorksheet() {
+  const element = id => document.getElementById(id);
+  const {kits,keys} = JSON.parse(element('kit-data').textContent);
+  const sheet = worksheet(location,kits,keys);
+  const buttons = [...element('cats').children];
+  const rows = [...element('grid').rows];
+  const blank = element('blank'), example = element('example');
+  const qr = element('sheet-qr'), print = element('print-sheet');
+  const undo = element('undo'), reset = element('reset');
+  let country = sheet.kit, revision = 0;
+  if (sheet.custom) example.textContent = 'Your beat';
+  print.onclick = () => window.print();
+  buttons.forEach(button => button.onclick = () => {
+    country = button.dataset.kit;
+    display();
+  });
+  blank.onclick = () => { sheet.reset(false); display(); };
+  example.onclick = () => { sheet.reset(true); display(); };
+  undo.onclick = () => { sheet.undo(); display(); };
+  reset.onclick = () => { sheet.reset(); display(); };
+  const marks = rows.map(row=>[...row.querySelectorAll('button')]);
+  let active = marks[0][0];
+  marks.forEach((line,row)=>line.forEach((button,col)=>{
+    button.onclick = () => { sheet.mark(row,col); display(); };
+    button.onfocus = () => {
+      active.tabIndex = -1;
+      active = button;
+      active.tabIndex = 0;
+    };
+    button.onkeydown = event => {
+      if (event.metaKey || event.altKey || event.ctrlKey || event.isComposing) return;
+      const next = {
+        ArrowUp:[(row+6)%7,col], ArrowDown:[(row+1)%7,col],
+        ArrowLeft:[row,(col+7)%8], ArrowRight:[row,(col+1)%8],
+        Home:[row,0], End:[row,7]
+      }[event.key];
+      if (next) {
+        event.preventDefault();
+        marks[next[0]][next[1]].focus();
+      } else if (event.key.length===1 && keys[row].length===10 && keys[row].includes(event.key.toUpperCase())) {
+        event.preventDefault();
+        if (event.repeat) return;
+        sheet.mark(row,col,event.key.toUpperCase());
+        display();
+      }
+    };
+  }));
+
+  async function display() {
+    const version = ++revision;
+    const view = sheet.view(country);
+    for (const b of buttons) b.setAttribute('aria-pressed',String(b.dataset.kit===country));
+    const refocus = document.activeElement === undo || document.activeElement === reset;
+    blank.hidden = example.hidden = view.edited;
+    reset.hidden = undo.hidden = !view.edited;
+    undo.disabled = !view.canUndo;
+    blank.setAttribute('aria-pressed',String(!view.filled));
+    example.setAttribute('aria-pressed',String(view.filled));
+    if (refocus && !view.edited) (view.filled ? example : blank).focus();
+    element('sheet-cat').textContent = view.name;
+    element('kit-info').textContent = view.place+' · '+view.bpm+' BPM';
+    rows.forEach((row,i)=>{
+      row.querySelector('span').textContent = view.labels[i];
+      view.cells[i].forEach((note,j)=>{
+        const button = marks[i][j];
+        button.textContent = note;
+        button.setAttribute('aria-pressed',String(!!note));
+        button.setAttribute('aria-label',view.labels[i]+', step '+(j+1)+(note && note!=='●' ? ', key '+note : ''));
+        button.title = keys[i].length===10 ? 'Tap to toggle or type a key from '+keys[i] : 'Tap to toggle';
+      });
+    });
+    element('play-sheet').href = view.url.href;
+    element('short-path').textContent = view.url.host+view.url.pathname+'\n'+view.url.search+view.url.hash;
+    element('scan-caption').textContent = !view.empty ? 'Opens this beat. Press Play to hear it.' :
+      'Opens a blank grid. Tap the squares to enter your marks.';
+    // A slow code from a previous selection must never appear on the printout.
+    qr.hidden = print.disabled = true;
+    try {
+      const src = await beatQR(view.url.href);
+      if (revision!==version) return;
+      qr.src = src;
+      if (qr.decode) await qr.decode();
+      if (revision!==version) return;
+      qr.hidden = false;
+      element('scan-title').textContent = 'Scan to play';
+    } catch {
+      if (revision!==version) return;
+      element('scan-title').textContent = 'Play online';
+      element('scan-caption').textContent = 'Visit musicalcat.com and open the sequencer.';
+    } finally {
+      if (revision===version) print.disabled = false;
+    }
+  }
+  display();
+}
+
+document.addEventListener('DOMContentLoaded',mountWorksheet);
