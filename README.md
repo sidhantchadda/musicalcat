@@ -38,6 +38,12 @@ The address bar stays unchanged while you play. Use **Share → Copy link** to k
 
 Your friend can press **Play**, edit the beat and share their own version. New links include a short country path (for example `/mx/`) so chat apps can preview the matching cat. Older links still play and get the group preview. Each link stores the cat, tempo, notes, rests and selected pitches in 4–21 characters after `#`. The code is case-sensitive and needs no database. Local preview links only work on the computer running the preview. When playing from a file, copy the beat code and append it to the address of another copy of Musical Cat.
 
+## Guess the instrument
+
+[Play the listening game](https://musicalcat.com/guess-the-instrument/) to hear six mystery sounds, one per cat. Choose a picture or press **1**, **2** or **3**. After answering, tap any picture to compare the sounds. You can also open **Explore all 24 sounds** to practice.
+
+There’s a new set each day. **Copy round link** on the results screen saves the same six questions without your answers.
+
 ## Pass the beat
 
 Open the [rhythm worksheet](https://musicalcat.com/classroom/) to mark eight steps on screen or print a sheet for a partner. Choose a cat and start with a blank grid or the player’s example. Tap squares, or use the arrow keys and Enter. On a melody row, type a number or letter from that row to choose the note.
