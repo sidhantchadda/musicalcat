@@ -50,6 +50,8 @@ Open the [rhythm worksheet](https://musicalcat.com/classroom/) to mark eight ste
 
 Scan the QR code or select **Open sequencer** to hear the result. Changes made in pencil need to be entered by hand. To print a loop you already made, choose **Share → QR code → Beat sheet** in the sequencer. QR codes are generated on your device.
 
+The [eight-page classroom pack](https://musicalcat.com/classroom/musical-cat-classroom.pdf) has a teacher guide, a listening activity and a blank rhythm sheet for each cat. Use [the round on the sheet](https://musicalcat.com/guess-the-instrument/#rg23) to match the printed pictures and answer key.
+
 ## Credits
 
 QR codes use [uqr 0.1.3](https://github.com/unjs/uqr) by Anthony Fu and Project Nayuki under the [MIT license](vendor/uqr-LICENSE.txt).
