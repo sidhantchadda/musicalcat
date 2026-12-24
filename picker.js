@@ -1,5 +1,6 @@
 const catButton = byId('choose-cat');
-const catOptions = [...picker.children];
+const catOptions = [...byId('country-options').children];
+const dailyQuiz = byId('daily-quiz');
 
 function openPicker() {
   picker.hidden = false;
@@ -16,6 +17,10 @@ catButton.onclick = e => {
   if (picker.hidden) return openPicker();
   closePicker();
   if (e.detail) catButton.blur();
+};
+dailyQuiz.onclick = e => {
+  closePicker();
+  if (e.detail === 0) catButton.focus();
 };
 catButton.onkeydown = e => {
   // Space activates the picker when tabbing to it, otherwise it plays Meow.
@@ -41,11 +46,23 @@ for (const option of catOptions) {
 picker.onkeydown = e => {
   // Keep menu navigation out of the instrument and loop shortcuts.
   e.stopPropagation();
-  if (e.key === 'Escape' || e.key === 'Tab') {
+  if (e.key === 'Escape') {
     closePicker();
     catButton.focus();
     return;
   }
+  // The quiz is a link after the listbox, never a seventh selectable cat.
+  if (e.key === 'Tab') {
+    if (!e.shiftKey) return;
+    e.preventDefault();
+    if (e.target===dailyQuiz) picker.querySelector('[aria-selected="true"]').focus();
+    else {
+      closePicker();
+      catButton.focus();
+    }
+    return;
+  }
+  if (e.target===dailyQuiz) return;
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   const index = catOptions.indexOf(e.target);
   if (e.key === ' ' && index >= 0) {
@@ -68,7 +85,9 @@ picker.onkeydown = e => {
   }
 };
 
-document.addEventListener('pointerdown',e => {
-  if (!picker.hidden && !catButton.parentElement.contains(e.target)) closePicker();
-});
+for (const type of ['pointerdown','focusin']) {
+  document.addEventListener(type,e=>{
+    if (!picker.hidden && !catButton.parentElement.contains(e.target)) closePicker();
+  });
+}
 window.addEventListener('blur',closePicker);

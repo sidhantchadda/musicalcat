@@ -32,7 +32,7 @@
   <link rel="preload" as="image" type="image/webp" href="../mariachi.webp" fetchpriority="high">
   <link rel="preload" as="script" href="../sounds/mexico.js?v=eee46eea">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/Shrikhand.woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=87de9910">
+  <link rel="stylesheet" href="../style.css?v=9d7057f9">
 </head>
 <body>
   <main id="stage" data-country="mexico">
@@ -40,7 +40,7 @@
       <div class="brand">
       <h1>Mariachi <span>Cat</span><svg viewBox="0 0 38 40" aria-hidden="true"><path d="M4 19L7 2Q8 -1 14 2T15 7L7 20ZM12 24L28 10Q32 7 35 13Q37 17 33 18L14 27ZM16 32L32 30Q36 30 35 36T30 40L16 35Z"/></svg></h1>
       <div class="countries">
-        <button class="pick" id="choose-cat" aria-haspopup="listbox" aria-controls="countries" aria-expanded="false" aria-label="Choose a cat, Mexico">
+        <button class="pick" id="choose-cat" aria-haspopup="listbox" aria-controls="country-options" aria-expanded="false" aria-label="Choose a cat, Mexico">
           <svg viewBox="0 0 32 32" aria-hidden="true" stroke="currentColor" stroke-linejoin="round">
             <circle cx="16" cy="16" r="14" fill="#7adeff"/>
             <path d="M3 11Q6 3 15 2L14 7 9 9 10 13 15 15 12 20 11 26 8 23 7 17Z M23 4L18 10 23 13 29 12Q28 7 23 4Z M30 16L23 15 19 19 22 23 21 29Q29 26 30 16Z" stroke-width="1.6" fill="#80d679"/>
@@ -49,13 +49,25 @@
           <span id="country-name">Mexico</span>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6L8 11 13 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <div id="countries" role="listbox" aria-label="Choose a cat" hidden>
-          <a role="option" tabindex="-1" data-sound="../sounds/india.js?v=c674e45d" href="../in/" data-kit="india" aria-selected="false"><span>India</span><small>Bhangra Cat</small></a>
-          <a role="option" tabindex="-1" data-sound="../sounds/china.js?v=61f91445" href="../cn/" data-kit="china" aria-selected="false"><span>China</span><small>Lantern Cat</small></a>
-          <a role="option" tabindex="-1" data-sound="../sounds/mexico.js?v=eee46eea" href="../mx/" data-kit="mexico" aria-selected="true"><span>Mexico</span><small>Mariachi Cat</small></a>
-          <a role="option" tabindex="-1" data-sound="../sounds/nigeria.js?v=13f3c54b" href="../ng/" data-kit="nigeria" aria-selected="false"><span>Nigeria</span><small>Afrobeat Cat</small></a>
-          <a role="option" tabindex="-1" data-sound="../sounds/ireland.js?v=e0e1a21b" href="../ie/" data-kit="ireland" aria-selected="false"><span>Ireland</span><small>Celtic Cat</small></a>
-          <a role="option" tabindex="-1" data-sound="../sounds/korea.js?v=51af85bf" href="../kr/" data-kit="korea" aria-selected="false"><span>South Korea</span><small>K-Pop Cat</small></a>
+        <div id="countries" hidden>
+          <div id="country-options" role="listbox" aria-label="Choose a cat">
+            <a role="option" tabindex="-1" data-sound="../sounds/india.js?v=c674e45d" href="../in/" data-kit="india" aria-selected="false"><span>India</span><small>Bhangra Cat</small></a>
+            <a role="option" tabindex="-1" data-sound="../sounds/china.js?v=61f91445" href="../cn/" data-kit="china" aria-selected="false"><span>China</span><small>Lantern Cat</small></a>
+            <a role="option" tabindex="-1" data-sound="../sounds/mexico.js?v=eee46eea" href="../mx/" data-kit="mexico" aria-selected="true"><span>Mexico</span><small>Mariachi Cat</small></a>
+            <a role="option" tabindex="-1" data-sound="../sounds/nigeria.js?v=13f3c54b" href="../ng/" data-kit="nigeria" aria-selected="false"><span>Nigeria</span><small>Afrobeat Cat</small></a>
+            <a role="option" tabindex="-1" data-sound="../sounds/ireland.js?v=e0e1a21b" href="../ie/" data-kit="ireland" aria-selected="false"><span>Ireland</span><small>Celtic Cat</small></a>
+            <a role="option" tabindex="-1" data-sound="../sounds/korea.js?v=51af85bf" href="../kr/" data-kit="korea" aria-selected="false"><span>South Korea</span><small>K-Pop Cat</small></a>
+          </div>
+          <a id="daily-quiz" href="../guess-the-instrument/" target="_blank" rel="noopener" aria-label="Daily sound quiz (opens in a new tab)">
+            <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+              <path fill="#ffbf48" d="M5 13 4 3 13 8M27 13l1-10-9 5"/>
+              <path fill="#ff87ae" d="M2 20C2-1 30-1 30 20H26C26 5 6 5 6 20Z"/>
+              <rect x="2" y="17" width="8" height="12" rx="3" fill="#7cddcd" transform="rotate(-12 6 23)"/>
+              <rect x="22" y="17" width="8" height="12" rx="3" fill="#7cddcd" transform="rotate(12 26 23)"/>
+            </svg>
+            Daily sound quiz
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3H13V12"/></svg>
+          </a>
         </div>
       </div>
       </div>
@@ -619,7 +631,7 @@
   <script src="../drinks.js"></script>
   <script src="../themes.js?v=2d9355bf"></script>
   <script src="../worlds.js?v=5e34b604"></script>
-  <script src="../picker.js?v=1226601e"></script>
+  <script src="../picker.js?v=fd80d472"></script>
   <script src="../pattern.js?v=1104058d"></script>
   <script src="../share.js?v=52d9a995"></script>
   <script src="../sequencer.js?v=f1779b38"></script>
