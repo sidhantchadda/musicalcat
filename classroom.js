@@ -55,6 +55,14 @@ function worksheet(page,kits,keys) {
   };
 }
 
+// Build a portable link from the worksheet's generated kit and beat only.
+// Even a teacher preparing a sheet offline can paste this into a website.
+function lessonEmbed({name,url}) {
+  const href = 'https://musicalcat.com/'+beatPaths[routeIndex(url)]+'/'+url.search+url.hash;
+  return `<iframe title="${name} sequencer" src="${href}" loading="lazy" height="600" style="display:block;width:100%;border:0"></iframe>
+<a href="${href}" target="_blank" rel="noopener nofollow">Open the original ${name} grid in a new tab</a>`;
+}
+
 function mountWorksheet() {
   const element = id => document.getElementById(id);
   const {kits,keys} = JSON.parse(element('kit-data').textContent);
@@ -64,9 +72,25 @@ function mountWorksheet() {
   const blank = element('blank'), example = element('example');
   const qr = element('sheet-qr'), print = element('print-sheet');
   const undo = element('undo'), reset = element('reset');
+  const embedCode = element('embed-code'), embedStatus = element('embed-status');
   let country = sheet.kit, revision = 0;
   if (sheet.custom) example.textContent = 'Your beat';
   print.onclick = () => window.print();
+  element('copy-embed').onclick = async () => {
+    const version = revision;
+    const code = lessonEmbed(sheet.view(country));
+    const copied = await copyBeat(navigator,code);
+    if (version!==revision) return;
+    embedCode.hidden = copied==='copied';
+    if (embedCode.hidden) {
+      embedStatus.textContent = 'Copied! Paste it into an HTML block.';
+    } else {
+      embedStatus.textContent = 'Select and copy the code below.';
+      embedCode.value = code;
+      embedCode.focus();
+      embedCode.select();
+    }
+  };
   buttons.forEach(button => button.onclick = () => {
     country = button.dataset.kit;
     display();
@@ -105,6 +129,8 @@ function mountWorksheet() {
 
   async function display() {
     const version = ++revision;
+    embedStatus.textContent = embedCode.value = '';
+    embedCode.hidden = true;
     const view = sheet.view(country);
     for (const b of buttons) b.setAttribute('aria-pressed',String(b.dataset.kit===country));
     const refocus = document.activeElement === undo || document.activeElement === reset;

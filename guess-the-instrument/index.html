@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/Shrikhand.woff2" crossorigin>
-  <link rel="stylesheet" href="../classroom.css?v=0ea77bb7">
+  <link rel="stylesheet" href="../classroom.css?v=5ee0bf68">
   <link rel="stylesheet" href="../listen.css?v=810c2bba">
 </head>
 <body>
@@ -722,9 +722,9 @@
   <script src="../kit-sounds.js?v=bbac654a"></script>
   <script src="../music.js?v=885d4cf4"></script>
   <script src="../listen.js?v=36070045"></script>
-  <!-- Keep Cloudflare Web Analytics off previews and offline copies. -->
+  <!-- Keep Cloudflare Web Analytics off previews, offline copies and embedded players. -->
   <script>
-    if (location.hostname === 'musicalcat.com' || location.hostname === 'www.musicalcat.com') {
+    if (window.self === window.top && (location.hostname === 'musicalcat.com' || location.hostname === 'www.musicalcat.com')) {
       const beacon = document.createElement('script');
       beacon.type = 'module';
       beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';

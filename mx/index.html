@@ -659,10 +659,10 @@
   <script src="../pattern.js?v=1104058d"></script>
   <script src="../share.js?v=6410de46"></script>
   <script src="../sequencer.js?v=f1779b38"></script>
-  <script src="../saved.js?v=4a166561" defer></script>
-  <!-- Keep Cloudflare Web Analytics off previews and offline copies. -->
+  <script src="../saved.js?v=8f186c1c" defer></script>
+  <!-- Keep Cloudflare Web Analytics off previews, offline copies and embedded players. -->
   <script>
-    if (location.hostname === 'musicalcat.com' || location.hostname === 'www.musicalcat.com') {
+    if (window.self === window.top && (location.hostname === 'musicalcat.com' || location.hostname === 'www.musicalcat.com')) {
       const beacon = document.createElement('script');
       beacon.type = 'module';
       beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';

@@ -22,7 +22,7 @@
   <meta name="apple-mobile-web-app-title" content="Musical Cat">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/Shrikhand.woff2" crossorigin>
-  <link rel="stylesheet" href="../classroom.css?v=0ea77bb7">
+  <link rel="stylesheet" href="../classroom.css?v=5ee0bf68">
   <link rel="stylesheet" href="../paper.css?v=fb03170c" media="print">
 </head>
 <body>
@@ -346,16 +346,18 @@
       <p><strong>To start simply,</strong> use just the top two rows. If the class gets lost, lower the tempo with the minus button and say the counts together. To add a challenge, ask partners to leave one whole beat silent.</p>
       <p><strong>For a melody,</strong> move to a square with the arrow keys and type a number or a letter from its row. On paper, write the key in the square. Two marks in the same column sound together.</p>
       <p><strong>To bring your own loop,</strong> open Share in the sequencer, choose the QR icon and select Beat sheet. The printed code opens that version of the loop. Pencil edits need to be entered on the grid.</p>
+      <p><button id="copy-embed" type="button">Copy embed code</button> to put this playable grid on a class website. Each student can change their own copy. <span id="embed-status" role="status"></span></p>
+      <textarea id="embed-code" aria-label="Player embed code" readonly hidden rows="5"></textarea>
     </details>
   </main>
   <footer><a href="../">Play Musical Cat</a><span aria-hidden="true">·</span><a href="../guess-the-instrument/">Guess the instrument</a></footer>
   <script type="application/json" id="kit-data">{"kits":{"india":{"name":"Bhangra Cat","place":"India","labels":["Dhol Bass","Dhol Treble","Tumbi","Chimta","Algoza","Clap","Meow"]},"china":{"name":"Lantern Cat","place":"China","labels":["Dagu","Drum Rim","Pipa","Gong","Dizi","Cymbals","Meow"]},"mexico":{"name":"Mariachi Cat","place":"Mexico","labels":["Strum ↓","Strum ↑","Trumpet","Maracas","Violin","Guitarrón","Meow"]},"nigeria":{"name":"Afrobeat Cat","place":"Nigeria","labels":["Low Drum","High Drum","Guitar","Shekere","Sax","Agogo","Meow"]},"ireland":{"name":"Celtic Cat","place":"Ireland","labels":["Bodhrán","Rim Tap","Fiddle","Bones","Whistle","Harp","Meow"]},"korea":{"name":"K-Pop Cat","place":"South Korea","labels":["Kick","Snare","Synth","Bass","Vocal","Hi-hat","Meow"]}},"keys":["A","D","1234567890","F","QWERTYUIOP","H","Space"]}</script>
   <script src="../pattern.js?v=1104058d"></script>
   <script src="../share.js?v=6410de46"></script>
-  <script src="../classroom.js?v=85d417bb"></script>
-  <!-- Keep Cloudflare Web Analytics off previews and offline copies. -->
+  <script src="../classroom.js?v=1838d0ea"></script>
+  <!-- Keep Cloudflare Web Analytics off previews, offline copies and embedded players. -->
   <script>
-    if (location.hostname === 'musicalcat.com' || location.hostname === 'www.musicalcat.com') {
+    if (window.self === window.top && (location.hostname === 'musicalcat.com' || location.hostname === 'www.musicalcat.com')) {
       const beacon = document.createElement('script');
       beacon.type = 'module';
       beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';

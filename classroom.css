@@ -99,6 +99,10 @@ article p,details p{margin-top:.68rem;font-size:1.04rem;line-height:1.48;font-we
 details{border-block:2px dashed #d1b682;padding:1rem 1.25rem;background:#fff5d8b3}
 summary{cursor:pointer;font-size:1.13rem;font-weight:600}
 details p{max-width:51rem;margin:.8rem auto}
+#copy-embed{font-weight:650;text-decoration:underline;text-underline-offset:.15em;min-height:2rem}
+#embed-status{font-weight:600;color:#016763}
+#embed-code{width:100%;max-width:51rem;margin:0 auto 1rem;border:2px solid var(--ink);border-radius:.7rem;font-size:1rem;padding:.6rem;color:inherit;background:#fffdf5}
+#embed-code:not([hidden]){display:block}
 footer{padding:1.4rem 0 2.1rem;justify-content:center;gap:.7rem;color:#80522e;font-size:.96rem}
 footer a{font-weight:600;text-underline-offset:3px}
 @media(hover:hover){

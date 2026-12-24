@@ -52,6 +52,8 @@ Open the [rhythm worksheet](https://musicalcat.com/classroom/) to mark eight ste
 
 Scan the QR code or select **Open sequencer** to hear the result. Changes made in pencil need to be entered by hand. To print a loop you already made, choose **Share → QR code → Beat sheet** in the sequencer. QR codes are generated on your device.
 
+To put a playable grid on a class website, choose **Class tips and printable pack → Copy embed code** on the worksheet. Paste it into an HTML block that accepts iframes. Each visitor gets a fresh copy of that grid. The link below the player opens the original in a new tab. Use **Share → Copy link** to keep edits. Embedded players skip Cloudflare Web Analytics and the saved beat library.
+
 The [eight-page classroom pack](https://musicalcat.com/classroom/musical-cat-classroom.pdf) has a teacher guide, a listening activity and a blank rhythm sheet for each cat. Use [the round on the sheet](https://musicalcat.com/guess-the-instrument/#rg23) to match the printed pictures and answer key.
 
 ## Credits

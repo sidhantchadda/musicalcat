@@ -149,4 +149,7 @@ function mountSavedBeats() {
   return {showSave,updateMenu};
 }
 
-if (location.protocol==='https:' || location.protocol==='http:') savedBeats = mountSavedBeats();
+// Keep private beat libraries out of third-party embeds.
+if ((location.protocol==='https:' || location.protocol==='http:') && window.self===window.top) {
+  savedBeats = mountSavedBeats();
+}
