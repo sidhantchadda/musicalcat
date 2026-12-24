@@ -293,6 +293,11 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 .pick{display:flex;align-items:center;white-space:nowrap;height:calc(2.32em + 2 * var(--rim));gap:.44em;padding:0 .83em 0 .68em;border-radius:50px;transition:background .16s}
 .pick svg{width:1.33em;transition:transform .18s}
 .pick svg:last-of-type{width:.84em}
+.pick[aria-busy=true]{cursor:progress}
+@media(prefers-reduced-motion:no-preference){
+  .pick[aria-busy=true] svg:last-of-type{animation:loading-kit 1s linear .2s infinite}
+}
+@keyframes loading-kit{to{rotate:360deg}}
 .pick[aria-expanded=true]{background:var(--gold)}
 .pick[aria-expanded=true] svg:last-of-type{transform:rotate(180deg)}
 .pick:active{transform:translateY(2px);box-shadow:0 1px var(--ink)}

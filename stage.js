@@ -5,6 +5,7 @@ const hint = document.querySelector('.hint span');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const scene = document.querySelector('.scene');
 let jamClock = null, nextStep, origin, sequencer;
+let waitingForSound;
 let meowTimer, shoutTimer;
 let streak = 0, lastTap = 0;
 const release = [];
@@ -87,12 +88,31 @@ function trigger(event,auto) {
   visuals.add(timer);
 }
 
-function hit(id, degree) {
+function withSound(action) {
+  // Unlock synchronously in the touch event, even on a slow connection.
   music.unlock();
-  if (sequencer?.open) degree = sequencer.record(id,degree);
-  perform(id,degree);
-  trigger(music.live(id, degree),false);
-  if (sequencer && !sequencer.open) sequencer.suggest();
+  if (!sequencer) {
+    // Later game scripts may still be arriving. Let the entry link choose
+    // the correct cat and pattern before interpreting this first gesture.
+    document.addEventListener('DOMContentLoaded',()=>{
+      if (sequencer && !document.hidden) withSound(action);
+    },{once:true});
+    return;
+  }
+  if (kitSounds.ready(country)) return action();
+  // A first visit to a cat can get here. Keep one gesture instead of playing
+  // a burst of stale notes together. A new tap can retry a failed download.
+  if (!loadingKit) selectKit(country);
+  waitingForSound = action;
+}
+
+function hit(id, degree) {
+  withSound(()=>{
+    if (sequencer?.open) degree = sequencer.record(id,degree);
+    perform(id,degree);
+    trigger(music.live(id, degree),false);
+    if (sequencer && !sequencer.open) sequencer.suggest();
+  });
 }
 
 function schedule() {
@@ -119,14 +139,15 @@ function stopJam() {
 jam.onclick = () => {
   if (sequencer?.playing) stopJam();
   if (jamClock !== null) return stopJam();
-  music.unlock();
-  switchTo(0);
-  origin = music.now + .022;
-  nextStep = 0;
-  schedule();
-  jamClock = setInterval(schedule,25);
-  jam.setAttribute('aria-pressed','true');
-  jam.querySelector('span').textContent = 'Stop Jam';
+  withSound(()=>{
+    switchTo(0);
+    origin = music.now + .022;
+    nextStep = 0;
+    schedule();
+    jamClock = setInterval(schedule,25);
+    jam.setAttribute('aria-pressed','true');
+    jam.querySelector('span').textContent = 'Stop Jam';
+  });
 };
 
 // Non-mouse pointerdown may precede the browser's first user activation.
@@ -197,6 +218,7 @@ document.addEventListener('keydown',e => {
 
 document.addEventListener('visibilitychange',() => {
   if (!document.hidden) return;
+  waitingForSound = undefined;
   if (jamClock !== null) stopJam();
   music.releaseSession();
 });

@@ -1,31 +1,20 @@
-// Audio is bundled so that a first tap works offline with no fetch or decode delay.
+// Each cat uses the original 32 kHz samples. Only the chosen kit is needed.
 const music = (() => {
   const rate = 32000;
-  // Read little-endian PCM straight into the playback arrays. Avoid copying
-  // the whole sound bank through two per-byte callbacks on the main thread.
-  const samples = bank.map(data => {
-    const bytes = atob(data);
-    const pcm = new Float32Array(bytes.length / 2);
-    for (let i = 0; i < pcm.length; i++) {
-      const high = bytes.charCodeAt(2*i+1);
-      const signed = high < 128 ? high : high - 256;
-      pcm[i] = (signed * 256 + bytes.charCodeAt(2*i)) / 32768;
-    }
-    return pcm;
-  });
+  const samples = kitSounds.pcm;
   // Pad numbers stay fixed across instrument kits.
   const major = [0,2,4,5,7,9,11,12,14,16];
   const kits = {
-    nigeria: {samples:[23,24,25,26,27,28,6,29,37], scale:[0,2,3,5,7,9,10,12,14,15], tuning:[7,7], step:60/104/4, groove:lagos,
+    nigeria: {...kitSounds.kits.nigeria, scale:[0,2,3,5,7,9,10,12,14,15], tuning:[7,7], step:60/104/4, groove:lagos,
       melody:[[7,12,10,7,10,12,10,7,3,5,3,0,7,10,7,5],[7,10,9,7,5,3,0,7,10,12,10,9,7,5,3,0]]},
-    ireland: {samples:[30,31,32,33,34,35,6,36], scale:major, tuning:[7,7], step:60/111/3, groove:jig,
+    ireland: {...kitSounds.kits.ireland, scale:major, tuning:[7,7], step:60/111/3, groove:jig,
       melody:[[0,4,7,9,7,4,2,5,9,12,11,9,7,4,2,0],[7,9,11,12,11,9,7,4,2,0,2,4,5,4,2,0]]},
-    korea: {samples:[37,38,39,40,41,42,6], scale:major, tuning:[7,7], step:60/124/4, groove:seoul,
+    korea: {...kitSounds.kits.korea, scale:major, tuning:[7,7], step:60/124/4, groove:seoul,
       melody:[[4,7,9,9,7,4,2,4,7,9,7,4,2,4,2,0],[7,9,9,12,9,7,4,2,4,7,4,7,9,12,11,9]]},
-    india: {samples:[0,1,2,3,4,5,6,7], scale:major, tuning:[7,12], step:60/111/3},
-    china: {groove:festival, samples:[8,9,10,11,12,13,6,14], scale:[0,2,4,7,9,12,14,16,19,21], tuning:[7,12], step:60/112/4,
+    india: {...kitSounds.kits.india, scale:major, tuning:[7,12], step:60/111/3},
+    china: {groove:festival, ...kitSounds.kits.china, scale:[0,2,4,7,9,12,14,16,19,21], tuning:[7,12], step:60/112/4,
       melody:[[0,4,7,9,7,4,2,4,7,12,14,12,9,7,4,2],[12,14,16,19,16,14,12,9,7,9,12,9,7,4,2,0]]},
-    mexico: {groove:plaza, shakes:[21,22], samples:[15,16,17,18,19,20,6,20], scale:major, tuning:[7,7], step:60/126/3,
+    mexico: {groove:plaza, ...kitSounds.kits.mexico, scale:major, tuning:[7,7], step:60/126/3,
       melody:[[7,7,9,11,12,7,4,0,5,5,4,2,4,0,2,0],[4,7,12,14,16,14,12,11,9,7,5,4,2,4,2,0]]}
   };
   let kit = kits.india;
@@ -99,6 +88,8 @@ const music = (() => {
   function play(event, group) {
     const src = context.createBufferSource();
     const gain = context.createGain();
+    // Kits selected after the first gesture share the same AudioContext.
+    buffers[event.sample] ??= buffer(samples[event.sample]);
     src.buffer = buffers[event.sample];
     src.playbackRate.value = event.speed;
     gain.gain.value = event.gain;

@@ -25,14 +25,16 @@ sequencer = (() => {
       line.append(cell);
       cell.onclick = e => {
         if (e.detail) cell.blur();
+        waitingForSound = undefined;
         const degree = pattern.toggle(i,col);
         refresh();
         if (pattern.empty && playing) stopJam();
         if (degree === null || jamClock !== null) return;
-        music.unlock();
-        music.play(music.stepNote(i,degree,music.now),'live');
-        perform(i, pads[i][0].length === 10 ? degree : undefined);
-        dance(i,true);
+        withSound(()=>{
+          music.play(music.stepNote(i,degree,music.now),'live');
+          perform(i, pads[i][0].length === 10 ? degree : undefined);
+          dance(i,true);
+        });
       };
       cell.onkeydown = e => {
         if (e.key === ' ') e.stopPropagation();
@@ -74,6 +76,7 @@ sequencer = (() => {
   }
 
   function setOpen(open) {
+    waitingForSound = undefined;
     if (!open && playing) stopJam();
     if (open) {
       discovered = true;
@@ -118,10 +121,11 @@ sequencer = (() => {
   }
   play.onclick = () => {
     if (playing) return stopJam();
-    music.unlock();
-    switchTo(0);
-    start();
-    schedule();
+    withSound(()=>{
+      switchTo(0);
+      start();
+      schedule();
+    });
   };
 
   function showTempo() {
@@ -136,6 +140,7 @@ sequencer = (() => {
     };
   }
   clear.onclick = () => {
+    waitingForSound = undefined;
     if (playing) stopJam();
     pattern.clear();
     refresh();

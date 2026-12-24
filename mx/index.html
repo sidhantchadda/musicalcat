@@ -30,8 +30,9 @@
   <meta name="apple-mobile-web-app-title" content="Musical Cat">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="preload" as="image" type="image/webp" href="../mariachi.webp" fetchpriority="high">
+  <link rel="preload" as="script" href="../sounds/mexico.js?v=eee46eea">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/Shrikhand.woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=ebd73665">
+  <link rel="stylesheet" href="../style.css?v=87de9910">
 </head>
 <body>
   <main id="stage" data-country="mexico">
@@ -49,12 +50,12 @@
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6L8 11 13 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div id="countries" role="listbox" aria-label="Choose a cat" hidden>
-          <a role="option" tabindex="-1" href="../in/" data-kit="india" aria-selected="false"><span>India</span><small>Bhangra Cat</small></a>
-          <a role="option" tabindex="-1" href="../cn/" data-kit="china" aria-selected="false"><span>China</span><small>Lantern Cat</small></a>
-          <a role="option" tabindex="-1" href="../mx/" data-kit="mexico" aria-selected="true"><span>Mexico</span><small>Mariachi Cat</small></a>
-          <a role="option" tabindex="-1" href="../ng/" data-kit="nigeria" aria-selected="false"><span>Nigeria</span><small>Afrobeat Cat</small></a>
-          <a role="option" tabindex="-1" href="../ie/" data-kit="ireland" aria-selected="false"><span>Ireland</span><small>Celtic Cat</small></a>
-          <a role="option" tabindex="-1" href="../kr/" data-kit="korea" aria-selected="false"><span>South Korea</span><small>K-Pop Cat</small></a>
+          <a role="option" tabindex="-1" data-sound="../sounds/india.js?v=c674e45d" href="../in/" data-kit="india" aria-selected="false"><span>India</span><small>Bhangra Cat</small></a>
+          <a role="option" tabindex="-1" data-sound="../sounds/china.js?v=61f91445" href="../cn/" data-kit="china" aria-selected="false"><span>China</span><small>Lantern Cat</small></a>
+          <a role="option" tabindex="-1" data-sound="../sounds/mexico.js?v=eee46eea" href="../mx/" data-kit="mexico" aria-selected="true"><span>Mexico</span><small>Mariachi Cat</small></a>
+          <a role="option" tabindex="-1" data-sound="../sounds/nigeria.js?v=13f3c54b" href="../ng/" data-kit="nigeria" aria-selected="false"><span>Nigeria</span><small>Afrobeat Cat</small></a>
+          <a role="option" tabindex="-1" data-sound="../sounds/ireland.js?v=e0e1a21b" href="../ie/" data-kit="ireland" aria-selected="false"><span>Ireland</span><small>Celtic Cat</small></a>
+          <a role="option" tabindex="-1" data-sound="../sounds/korea.js?v=51af85bf" href="../kr/" data-kit="korea" aria-selected="false"><span>South Korea</span><small>K-Pop Cat</small></a>
         </div>
       </div>
       </div>
@@ -605,9 +606,9 @@
     </div>
   </dialog>
   <script src="../pads.js?v=8fedd947"></script>
-  <script src="../bank.js"></script>
-  <script src="../music.js?v=5a1956d8"></script>
-  <script src="../stage.js?v=5809b357"></script>
+  <script src="../kit-sounds.js?v=bbac654a"></script>
+  <script src="../music.js?v=885d4cf4"></script>
+  <script src="../stage.js?v=92e177cd"></script>
   <script src="../instruments.js?v=a8ac6a4b"></script>
   <script src="../costumes.js?v=018881c5"></script>
   <script src="../orchestra.js"></script>
@@ -617,11 +618,11 @@
   <script src="../seoul.js"></script>
   <script src="../drinks.js"></script>
   <script src="../themes.js?v=2d9355bf"></script>
-  <script src="../worlds.js?v=d2d4522b"></script>
-  <script src="../picker.js?v=9bc8ec68"></script>
+  <script src="../worlds.js?v=5e34b604"></script>
+  <script src="../picker.js?v=1226601e"></script>
   <script src="../pattern.js?v=1104058d"></script>
   <script src="../share.js?v=52d9a995"></script>
-  <script src="../sequencer.js?v=5d3bb6da"></script>
+  <script src="../sequencer.js?v=f1779b38"></script>
   <!-- Keep Cloudflare Web Analytics off previews and offline copies. -->
   <script>
     if (location.hostname === 'musicalcat.com' || location.hostname === 'www.musicalcat.com') {

@@ -33,7 +33,7 @@ for (const option of catOptions) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
     e.preventDefault();
     closePicker();
-    changeCat(option.dataset.kit);
+    selectKit(option.dataset.kit);
     if (e.detail === 0) catButton.focus();
   };
 }

@@ -3,6 +3,7 @@ const deck = byId('stage');
 const entryKit = deck.dataset.country;
 const entryTitle = document.title;
 let country = entryKit;
+let loadingKit;
 music.choose(country);
 
 function setPads(theme) {
@@ -53,21 +54,59 @@ function changeCat(next) {
   if (restart) jam.click();
 }
 
+// Keep a playing cat available until the next one is ready. A request that
+// finishes late must never replace a newer choice or restore an old pattern.
+async function selectKit(next, restore) {
+  const trigger = byId('choose-cat');
+  const commit = () => {
+    changeCat(next);
+    restore?.();
+  };
+  waitingForSound = undefined;
+  if (kitSounds.ready(next)) {
+    loadingKit = undefined;
+    trigger.setAttribute('aria-busy','false');
+    commit();
+    return;
+  }
+  const request = loadingKit = Symbol(next);
+  trigger.setAttribute('aria-busy','true');
+  const playing = jamClock !== null;
+  if (!playing) commit();
+  try {
+    await kitSounds.load(next);
+  } catch {
+    if (loadingKit !== request) return;
+    loadingKit = waitingForSound = undefined;
+    trigger.setAttribute('aria-busy','false');
+    sequencer.notify(playing ? 'Couldn’t load that cat. Please choose it again.' : 'Couldn’t load sounds. Tap to retry.');
+    return;
+  }
+  if (loadingKit !== request) return;
+  loadingKit = undefined;
+  trigger.setAttribute('aria-busy','false');
+  if (playing) commit();
+  const play = waitingForSound;
+  waitingForSound = undefined;
+  play?.();
+}
+
 // Read incoming links without rewriting them. Only Share encodes a new beat.
 function fromHash(fragment = location.hash) {
   const hash = fragment.slice(1).toLowerCase();
   if (/^[0-9]/.test(hash) || hash.includes('/')) {
     const beat = readBeat(fragment,worlds);
     if (!beat) {
+      selectKit(country);
       sequencer.notify('This beat link is incomplete or invalid.');
       return;
     }
-    if (jamClock !== null) stopJam();
-    changeCat(beat.country);
-    sequencer.restore(beat);
-    return;
+    return selectKit(beat.country,()=>{
+      if (jamClock !== null) stopJam();
+      sequencer.restore(beat);
+    });
   }
   const name = Object.keys(worlds).find(key=>worlds[key].name===hash) || hash;
-  changeCat(Object.hasOwn(worlds,name) ? name : entryKit);
+  return selectKit(Object.hasOwn(worlds,name) ? name : entryKit);
 }
 window.addEventListener('hashchange',() => fromHash());
