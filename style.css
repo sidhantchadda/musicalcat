@@ -313,15 +313,17 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 #countries a:focus-visible{outline:2px solid #08787f;outline-offset:-2px}
 #countries [aria-selected=true]:focus-visible{outline-offset:1px}
 #country-options{border-bottom:2px dashed #dec49e;margin-bottom:4px;padding-bottom:4px}
-#daily-quiz{
+#daily-quiz,#my-beats:not([hidden]){
   display:flex;align-items:center;justify-content:center;gap:.52rem;padding:.3rem .5rem;
   min-height:44px;border-radius:7px 7px 15px 15px;color:inherit;font-size:1rem;
   text-decoration:none;line-height:1.2;touch-action:manipulation;
 }
 #daily-quiz svg:first-child{width:1.6rem}
 #daily-quiz svg:last-child{width:.85rem}
+#my-beats{border:0;width:100%;background:none}
+#my-beats svg{width:1.37em;stroke:var(--ink);fill:#ff83a3;stroke-width:2}
 @media(hover:hover){
-  #daily-quiz:hover{background:#ffedbd}
+  #daily-quiz:hover,#my-beats:hover{background:#ffedbd}
   .pick:hover svg:first-child{transform:rotate(-18deg) scale(1.08)}
   .pick:hover:not([aria-expanded=true]),#countries a[aria-selected=false]:hover{background:color-mix(in srgb,var(--gold) 27%,#fffbeb)}
   #country-options a:hover .portrait{transform:rotate(-8deg) scale(1.1)}
@@ -559,7 +561,7 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 }
 
 /* Beat sharing */
-#share-dialog {
+#share-dialog,#saved-dialog {
   padding:0;
   color:var(--ink);
   background:var(--paper);
@@ -571,18 +573,18 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
   box-shadow:0 5px var(--ink),0 16px 48px #36220b38;
   overscroll-behavior:contain;
 }
-#share-dialog::backdrop{background:#361d1359;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+:is(#share-dialog,#saved-dialog)::backdrop{background:#361d1359;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 #share-dialog [hidden],#share-feedback:empty{display:none}
 .share-content{padding:1.45rem 1.65rem 1.55rem}
 .share-header{display:flex;align-items:center;gap:1rem}
 #share-art{width:4.5rem;flex:none;transform:rotate(-7deg)}
 #share-art svg{display:block}
-#share-heading{font:normal 1.89rem/1.15 Shrikhand,Georgia,serif;letter-spacing:-.045em}
-#share-heading span{color:var(--pink)}
+#share-heading,#saved-heading{font:normal 1.89rem/1.15 Shrikhand,Georgia,serif;letter-spacing:-.045em}
+#share-heading span,#saved-heading span{color:var(--pink)}
 #share-summary{color:#754831;font-size:1.03rem;margin-top:.16rem;font-weight:550}
-#share-dialog button,#share-dialog #beat-sheet{background:#fffdf3;border:2px solid var(--ink);box-shadow:0 2px var(--ink);border-radius:2rem;display:flex;align-items:center;justify-content:center;gap:.45rem;font-weight:600}
-#share-dialog button svg,#beat-sheet svg{width:1.24em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-#share-close{width:2.15rem;height:2.15rem;flex:none;padding:0;margin-left:auto;align-self:flex-start}
+#share-dialog button,#saved-close,#share-dialog #beat-sheet{background:#fffdf3;border:2px solid var(--ink);box-shadow:0 2px var(--ink);border-radius:2rem;display:flex;align-items:center;justify-content:center;gap:.45rem;font-weight:600}
+#share-dialog button svg,#saved-dialog button svg,#beat-sheet svg{width:1.24em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#share-close,#saved-close{width:2.15rem;height:2.15rem;flex:none;padding:0;margin-left:auto;align-self:flex-start}
 .share-apps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:1.6rem -.55rem .25rem}
 .share-apps a{display:flex;flex-direction:column;align-items:center;gap:.58rem;color:inherit;text-decoration:none;text-align:center;font-size:.92rem;font-weight:550;touch-action:manipulation;border-radius:12px}
 .app-icon{display:grid;place-items:center;background:var(--brand);color:white;width:min(3.55rem,14vw);aspect-ratio:1;border:2px solid var(--ink);box-shadow:0 2.5px var(--ink);border-radius:31%;transition:transform .15s ease-out}
@@ -611,6 +613,31 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 #copy-beat.copied:before{content:'';width:.88em;height:.45em;border-left:3px solid;border-bottom:3px solid;transform:translateY(-2px) rotate(-45deg)}
 #share-feedback{text-align:center;color:#754831;margin:.9rem 0 -.24rem;font-size:.9rem}
 #beat-link{margin-top:.85rem;width:100%;padding:.65rem;border:2px solid var(--ink);border-radius:12px;color:var(--ink);font:inherit;background:#fffdf3}
+#save-actions:not([hidden]){display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;row-gap:0;margin:.72rem 0 -.77rem}
+#share-dialog #save-actions button,#saved-list button{border:0;box-shadow:none;background:transparent;padding:0;min-height:44px;font-size:.96rem}
+#share-dialog #save-actions button:hover{transform:none}
+#share-dialog #save-actions button:focus-visible{outline:2px solid #08787f;outline-offset:2px;border-radius:12px}
+#share-dialog #keep-beat svg,#saved-list button svg{stroke-width:2}
+#share-dialog #keep-beat[aria-pressed=true] svg,#saved-list button[aria-pressed=true] svg{fill:#ff7199}
+#view-beats{text-decoration:underline;text-underline-offset:3px}
+#saved-help,#saved-status{font-size:.96rem;color:#754831;line-height:1.45;margin:.6rem 0 0}
+#saved-status:empty{display:none}
+#saved-dialog .share-content{display:flex;flex-direction:column;max-height:calc(var(--screen-height) - 2rem - 6px)}
+#saved-list{list-style:none;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin:.86rem -.5rem -.35rem;padding:1px .5rem .35rem}
+#saved-list li{display:flex;align-items:center;background:#fffdf4;border:2px solid var(--ink);border-radius:17px;box-shadow:0 2px var(--ink);scroll-margin-block:4px}
+#saved-list li+li{margin-top:.63rem}
+#saved-list a{flex:1;display:flex;align-items:center;gap:1rem;padding:.72rem 0 .72rem .8rem;text-decoration:none;color:inherit;font-size:1.1rem;font-weight:600;border-radius:15px}
+#saved-list a:focus-visible,#saved-list button:focus-visible,#my-beats:focus-visible{outline:2px solid #08787f;outline-offset:-2px}
+#saved-list small{display:block;margin-top:.14rem;font-size:.85rem;font-weight:500;color:#76412a}
+#saved-list button{width:46px;border-radius:50%;flex:none;display:grid;place-items:center}
+#saved-dialog #saved-list button svg{width:1.56rem}
+#saved-list .portrait{width:3.45rem;flex:none}
+#saved-list .thumbnail{width:3.42rem;margin-left:auto}
+#saved-list .removed a{opacity:.6}
+@media(hover:hover){
+  #saved-list li:has(a:hover){background:#ffedbd}
+  #keep-beat:hover svg,#saved-list button:hover svg{transform:scale(1.1)}
+}
 .share-apps a:focus-visible{outline:3px solid #08787f;outline-offset:3px}
 @media(hover:hover){
   .share-apps a:hover .app-icon{transform:translateY(-4px) rotate(-5deg)}
@@ -618,7 +645,7 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 }
 .share-apps a:active .app-icon,#share-dialog button:active{transform:translateY(2px);box-shadow:none}
 @media(max-width:520px){
-  #share-dialog{margin:auto auto max(1rem,env(safe-area-inset-bottom));border-radius:24px}
+  #share-dialog,#saved-dialog{margin:auto auto max(1rem,env(safe-area-inset-bottom));border-radius:24px}
   .share-content{padding:1.2rem 1.1rem 1.35rem}
   .share-header{gap:.7rem}
   #share-heading{font-size:clamp(1.28rem,6.8vw,1.75rem)}
@@ -629,8 +656,19 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
   .share-actions{margin-top:1.22rem;gap:.65rem}
   .share-actions button,#beat-sheet{font-size:1rem}
   #share-feedback{font-size:.82rem}
+  #saved-list a{font-size:1rem;gap:.55rem;padding-left:.64rem}
+  #saved-list .portrait{width:2.72rem}
+  #saved-list .thumbnail{width:2.75rem}
+  #saved-list small{font-size:.77rem}
+  #saved-heading{font-size:1.65rem}
+  #share-dialog #save-actions button{font-size:clamp(.83rem,3.8vw,.95rem)}
+  #save-actions:not([hidden]){column-gap:.72rem}
 }
 @media(max-width:360px){
+  #saved-list .thumbnail{width:2.19rem}
+  #saved-list .portrait{width:2.25rem}
+  #saved-list a{padding-left:.5rem;font-size:.92rem;gap:.4rem}
+  #saved-list button{width:44px}
   #share-heading{font-size:6vw}
   #share-summary{font-size:.84rem}
   .share-header{gap:.5rem}
@@ -642,6 +680,10 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 }
 @media(max-height:380px){
   .share-content{padding-block:.8rem 1rem}
+  #save-actions:not([hidden]){margin-top:.36rem}
+  #share-feedback{margin-top:.58rem}
+  #saved-dialog .share-content{padding-block:.7rem .8rem}
+  #saved-help{margin-top:.25rem}
   .share-apps,.share-actions{margin-top:.85rem}
   .app-icon{width:2.8rem}
   #share-art{width:3rem}
@@ -650,6 +692,12 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
   #beat-qr{grid-area:1/1/3/2;width:min(100%,46dvh)}
   #qr-panel .share-actions{margin:0;align-self:start}
   #qr-panel .share-actions :is(button,a) svg{display:none}
+}
+@media(max-height:345px){
+  #share-dialog .share-content{padding-block:.58rem .78rem}
+  #share-dialog .share-apps,#share-dialog .share-actions{margin-top:.55rem}
+  #share-dialog .share-apps a{gap:.37rem}
+  #share-dialog #share-feedback{font-size:.8rem}
 }
 @media(prefers-reduced-motion:no-preference){
   #share-dialog[open]{animation:share-in .2s cubic-bezier(.2,.8,.3,1.15)}

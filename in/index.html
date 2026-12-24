@@ -32,7 +32,7 @@
   <link rel="preload" as="image" type="image/webp" href="../punjab.webp" fetchpriority="high">
   <link rel="preload" as="script" href="../sounds/india.js?v=c674e45d">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/Shrikhand.woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=9d7057f9">
+  <link rel="stylesheet" href="../style.css?v=3a655b45">
 </head>
 <body>
   <main id="stage" data-country="india">
@@ -68,6 +68,10 @@
             Daily sound quiz
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3H13V12"/></svg>
           </a>
+          <button id="my-beats" aria-haspopup="dialog" aria-controls="saved-dialog" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C8 17 2 13 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 5-6 9-10 13Z"/></svg>
+            Saved beats
+          </button>
         </div>
       </div>
       </div>
@@ -484,6 +488,13 @@
           <span>QR code</span>
         </button>
       </div>
+      <div id="save-actions" hidden>
+        <button id="keep-beat" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C8 17 2 13 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 5-6 9-10 13Z"/></svg>
+          <span>Save in this browser</span>
+        </button>
+        <button id="view-beats" aria-controls="saved-dialog" aria-haspopup="dialog" hidden>View saved</button>
+      </div>
       <div id="qr-panel" hidden>
         <p>Scan to play and remix</p>
         <img id="beat-qr" alt="QR code for this beat" width="320" height="320">
@@ -497,6 +508,19 @@
       </div>
       <p id="share-feedback" role="status"></p>
       <input id="beat-link" aria-label="Beat link" readonly hidden>
+    </div>
+  </dialog>
+  <dialog id="saved-dialog" aria-labelledby="saved-heading" aria-describedby="saved-help" closedby="any">
+    <div class="share-content">
+      <div class="share-header">
+        <h2 id="saved-heading">Saved <span>beats</span></h2>
+        <button id="saved-close" aria-label="Close saved beats" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <p id="saved-help">Only in this browser. Open a beat in a new tab.</p>
+      <ul id="saved-list"></ul>
+      <p id="saved-status" role="status"></p>
     </div>
   </dialog>
   <script src="../pads.js?v=8fedd947"></script>
@@ -513,10 +537,11 @@
   <script src="../drinks.js"></script>
   <script src="../themes.js?v=2d9355bf"></script>
   <script src="../worlds.js?v=5e34b604"></script>
-  <script src="../picker.js?v=fd80d472"></script>
+  <script src="../picker.js?v=eda296a0"></script>
   <script src="../pattern.js?v=1104058d"></script>
-  <script src="../share.js?v=52d9a995"></script>
+  <script src="../share.js?v=6410de46"></script>
   <script src="../sequencer.js?v=f1779b38"></script>
+  <script src="../saved.js?v=4a166561" defer></script>
   <!-- Keep Cloudflare Web Analytics off previews and offline copies. -->
   <script>
     if (location.hostname === 'musicalcat.com' || location.hostname === 'www.musicalcat.com') {

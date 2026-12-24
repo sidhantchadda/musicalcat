@@ -34,6 +34,8 @@ Tap grid cells to edit without starting playback. A new melody cell uses the las
 
 The address bar stays unchanged while you play. Use **Share → Copy link** to keep your current beat before reloading. If you opened a shared beat, reloading restores the original.
 
+**Share → Save in this browser** keeps a beat on this device. Choose **Saved beats** in the cat menu to open it in a new tab. Tap a filled heart to remove it. Tap it again before closing the list to undo. Only the beat code is stored, and only when you choose Save. Keep a copy of the link if you switch devices or clear your browser data.
+
 **Share** also lets you choose WhatsApp, Messages, Facebook, X or Discord. **More apps** opens the device’s share sheet when available. On desktop, Discord copies an invitation with your link and opens your chats so you can paste it. **Copy link** always copies just the URL. If Messages opens without the draft, use **Copy link** and paste it into your conversation.
 
 Your friend can press **Play**, edit the beat and share their own version. New links include a short country path (for example `/mx/`) so chat apps can preview the matching cat. Older links still play and get the group preview. Each link stores the cat, tempo, notes, rests and selected pitches in 4–21 characters after `#`. The code is case-sensitive and needs no database. Local preview links only work on the computer running the preview. When playing from a file, copy the beat code and append it to the address of another copy of Musical Cat.

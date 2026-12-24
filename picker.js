@@ -3,6 +3,7 @@ const catOptions = [...byId('country-options').children];
 const dailyQuiz = byId('daily-quiz');
 
 function openPicker() {
+  if (typeof savedBeats!=='undefined') savedBeats.updateMenu();
   picker.hidden = false;
   catButton.setAttribute('aria-expanded','true');
   picker.querySelector('[aria-selected="true"]').focus();
@@ -51,7 +52,8 @@ picker.onkeydown = e => {
     catButton.focus();
     return;
   }
-  // The quiz is a link after the listbox, never a seventh selectable cat.
+  // The optional saved-beats button follows the quiz in natural tab order.
+  if (e.target.id==='my-beats') return;
   if (e.key === 'Tab') {
     if (!e.shiftKey) return;
     e.preventDefault();

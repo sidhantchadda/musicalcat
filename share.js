@@ -186,6 +186,7 @@ async function beatQR(url) {
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
 
+let savedBeats;
 function showShareSheet(country,pattern,original) {
   const dialog = byId('share-dialog');
   const field = byId('beat-link');
@@ -253,6 +254,7 @@ function showShareSheet(country,pattern,original) {
     apps.hidden = offline || visible;
     actions.hidden = visible;
     qrPanel.hidden = !visible;
+    savedBeats?.showSave(visible || offline ? null : hash);
   }
   async function openCode() {
     try {
