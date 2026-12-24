@@ -1,6 +1,9 @@
 // The first digit identifies the kit. Keep this order stable even if the
 // cat picker changes. Use only letters and numbers for chat auto-linking.
 const beatKits = ['india','china','mexico','nigeria','ireland','korea'];
+// Crawlers only see the part before #. These paths serve the same player
+// with a different cat's artwork in the initial HTML, in beatKits order.
+const beatPaths = ['in','cn','mx','ng','ie','kr'];
 const beatDigits = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const rhythmRows = [0,1,3,5,6];
 const melodyRows = [2,4];
@@ -103,20 +106,27 @@ function readOriginalBeat(hash, themes) {
   return {country,bpm,rows,selected:Array.from(selected,Number)};
 }
 
+function routeIndex(page) {
+  return beatPaths.indexOf(page.pathname.split('/').at(-2));
+}
+
 function beatLink(page, hash) {
   // Never pass a local file path or unrelated query parameters to a share target.
   if (page.protocol === 'file:') return hash;
-  return page.origin + page.pathname + hash;
+  const folder = new URL(routeIndex(page) < 0 ? '.' : '..',page).pathname;
+  return page.origin + folder + beatPaths[hash[1]] + '/' + hash;
 }
 
 // Facebook can drop fragments when it rewrites links. Read its query
 // parameter when the incoming link has no fragment.
 function incomingBeatHash(page) {
   const beat = new URLSearchParams(page.search).get('beat');
-  return page.hash || (beat ? '#'+beat : '');
+  if (page.hash || beat) return page.hash || '#'+beat;
+  const kit = beatKits[routeIndex(page)];
+  return kit ? '#'+kit : '';
 }
 
-function shareLinks({text,url},device) {
+function shareLinks({text,url},device,post=text) {
   const ios = /iPhone|iPad|iPod/.test(device.userAgent) ||
     (device.platform === 'MacIntel' && device.maxTouchPoints > 1);
   const android = /Android/.test(device.userAgent);
@@ -132,7 +142,7 @@ function shareLinks({text,url},device) {
       whatsapp:'https://wa.me/?text='+message,
       messages:messages ? 'sms:'+(ios ? '&' : '?')+'body='+message : url,
       facebook:'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(facebook.href),
-      x:'https://x.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url),
+      x:'https://x.com/intent/tweet?text='+encodeURIComponent(post)+'&url='+encodeURIComponent(url),
       discord:'https://discord.com/channels/@me'
     }
   };
@@ -169,7 +179,7 @@ async function shareBeat(device, data) {
   return copyBeat(device,data.url);
 }
 
-function showShareSheet(country,pattern) {
+function showShareSheet(country,pattern,original) {
   const dialog = byId('share-dialog');
   const field = byId('beat-link');
   const copy = byId('copy-beat');
@@ -178,7 +188,14 @@ function showShareSheet(country,pattern) {
   const cat = document.querySelector('h1').textContent.trim();
   const url = beatLink(location,beatHash(country,pattern));
   const offline = url.startsWith('#');
-  const data = {title:document.title,text:'Play my '+cat+' beat at '+pattern.bpm+' BPM 🐾',url};
+  const remix = original && (original.country !== country || original.bpm !== pattern.bpm ||
+    original.rows.some((row,i)=>row.some((value,j)=>value !== pattern.rows[i][j])));
+  let text = '🐱 I made you a song with '+cat+'! Remix it and send it back.';
+  if (original) text = remix ? '🐱 Here’s my '+cat+' remix. Your turn!' :
+    '🐱 Listen to this '+cat+' beat! Send me your remix.';
+  const post = '🐱 Who can remix this '+cat+' beat?';
+  const data = {title:document.title,text,url};
+  const message = text+'\n'+url;
   const preview = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   const label = offline ? 'Copy beat code' : 'Copy link';
   const hint = preview ? 'This preview link only works on this device.' : '';
@@ -208,10 +225,11 @@ function showShareSheet(country,pattern) {
     }
     copyText.textContent = 'Copied!';
     copy.classList.add('copied');
-    if (destination) feedback.textContent = 'Link copied. Paste it in '+destination+'.';
+    if (destination) feedback.textContent = 'Message copied. Paste it in '+destination+'.';
     timer = setTimeout(reset,2600);
   }
 
+  byId('share-heading').querySelector('span').textContent = remix ? 'remix' : 'beat';
   byId('share-art').innerHTML = catPortrait(country,'share');
   byId('share-summary').textContent = cat+' · '+pattern.bpm+' BPM';
   field.value = url;
@@ -221,21 +239,21 @@ function showShareSheet(country,pattern) {
   native.onclick = () => finish(shareBeat(navigator,data));
   apps.hidden = offline;
   if (!offline) {
-    const {mobile,messagesLabel,links} = shareLinks(data,navigator);
+    const {mobile,messagesLabel,links} = shareLinks(data,navigator,post);
     for (const [app,href] of Object.entries(links)) byId('share-'+app).href = href;
     byId('messages-label').textContent = messagesLabel;
     const messages = byId('share-messages');
     const openMessages = links.messages.startsWith('sms:');
-    messages.title = openMessages ? 'Open Messages' : 'Copy link for iMessage';
+    messages.title = openMessages ? 'Open Messages' : 'Copy message for iMessage';
     messages.onclick = event => {
       // Desktop browsers outside macOS may have no Messages handler.
       if (openMessages) return;
       event.preventDefault();
-      return finish(copyBeat(navigator,url),'iMessage');
+      return finish(copyBeat(navigator,message),'iMessage');
     };
     const discord = byId('share-discord');
     const useSheet = mobile && !native.hidden;
-    discord.title = useSheet ? 'Choose Discord in the share sheet' : 'Copy link and open Discord';
+    discord.title = useSheet ? 'Choose Discord in the share sheet' : 'Copy message and open Discord';
     discord.onclick = event => {
       if (useSheet) {
         event.preventDefault();
@@ -243,7 +261,7 @@ function showShareSheet(country,pattern) {
       }
       // Begin copying during the click, before Discord opens in another tab.
       if (!navigator.clipboard?.writeText) event.preventDefault();
-      return finish(copyBeat(navigator,url),'Discord');
+      return finish(copyBeat(navigator,message),'Discord');
     };
   }
   reset();

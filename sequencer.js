@@ -8,6 +8,8 @@ sequencer = (() => {
   const clear = byId('beat-clear');
   const share = byId('share');
   const status = byId('share-status');
+  const makeBeat = byId('make-beat');
+  let original, suggestionTimer, freeHits = 0, discovered = false;
   let statusTimer;
   const slower = byId('slower'), faster = byId('faster');
   let playing = false, previous;
@@ -73,6 +75,12 @@ sequencer = (() => {
 
   function setOpen(open) {
     if (!open && playing) stopJam();
+    if (open) {
+      discovered = true;
+      clearTimeout(suggestionTimer);
+      makeBeat.hidden = true;
+      hint.hidden = false;
+    }
     deck.classList.toggle('sequencing',open);
     toggle.setAttribute('aria-expanded',String(open));
     grid.hidden = controls.hidden = !open;
@@ -82,6 +90,10 @@ sequencer = (() => {
     });
   }
   toggle.onclick = () => setOpen(grid.hidden);
+  makeBeat.onclick = () => {
+    setOpen(true);
+    (play.disabled ? cells[0][0] : play).focus({preventScroll:true});
+  };
 
   function highlight(col) {
     if (col === previous) return;
@@ -134,10 +146,10 @@ sequencer = (() => {
     status.textContent = message;
     statusTimer = setTimeout(() => status.textContent = '',2400);
   }
-  share.onclick = () => showShareSheet(country,pattern);
+  share.onclick = () => showShareSheet(country,pattern,original);
 
   // Keep Space available for Meow after clicking a transport control.
-  for (const button of [toggle,play,slower,faster,share,clear]) {
+  for (const button of [toggle,makeBeat,play,slower,faster,share,clear]) {
     button.addEventListener('click',e => { if (e.detail) button.blur(); });
     button.addEventListener('keydown',e => { if (e.key === ' ') e.stopPropagation(); });
   }
@@ -146,7 +158,24 @@ sequencer = (() => {
 
   return {
     refresh, notify,
+    // Reuse the existing hint after a pause in free play. No overlay or auto-open.
+    suggest() {
+      if (discovered) return;
+      freeHits++;
+      if (freeHits < 4) return;
+      clearTimeout(suggestionTimer);
+      const melodic = scene.classList.contains('playable');
+      if (melodic) {
+        hint.hidden = false;
+        makeBeat.hidden = true;
+      }
+      suggestionTimer = setTimeout(() => {
+        hint.hidden = true;
+        makeBeat.hidden = false;
+      },melodic ? 4000 : 1400);
+    },
     restore(beat) {
+      original = beat;
       pattern.restore(beat);
       showTempo();
       refresh();

@@ -92,6 +92,7 @@ function hit(id, degree) {
   if (sequencer?.open) degree = sequencer.record(id,degree);
   perform(id,degree);
   trigger(music.live(id, degree),false);
+  if (sequencer && !sequencer.open) sequencer.suggest();
 }
 
 function schedule() {
