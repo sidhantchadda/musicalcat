@@ -1,10 +1,17 @@
 // Audio is bundled so that a first tap works offline with no fetch or decode delay.
 const music = (() => {
   const rate = 32000;
+  // Read little-endian PCM straight into the playback arrays. Avoid copying
+  // the whole sound bank through two per-byte callbacks on the main thread.
   const samples = bank.map(data => {
-    const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0));
-    const pcm = new DataView(bytes.buffer);
-    return Float32Array.from({length: bytes.length / 2}, (_, i) => pcm.getInt16(i * 2, true) / 32768);
+    const bytes = atob(data);
+    const pcm = new Float32Array(bytes.length / 2);
+    for (let i = 0; i < pcm.length; i++) {
+      const high = bytes.charCodeAt(2*i+1);
+      const signed = high < 128 ? high : high - 256;
+      pcm[i] = (signed * 256 + bytes.charCodeAt(2*i)) / 32768;
+    }
+    return pcm;
   });
   // Pad numbers stay fixed across instrument kits.
   const major = [0,2,4,5,7,9,11,12,14,16];

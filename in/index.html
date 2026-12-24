@@ -5,7 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffefbc">
-  <meta name="description" content="Jam with six musical cats from India, China, Mexico, Nigeria, Ireland and South Korea. Play on your keyboard or touchscreen, switch cats and sequence your own beat.">
+  <meta name="description" content="Tap either side of the dhol for bass or treble. Play ten notes on the tumbi or algoza, add chimta and share a loop with Bhangra Cat.">
+  <link rel="canonical" href="https://musicalcat.com/in/">
   <!-- Social preview -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Musical Cat">
@@ -23,10 +24,10 @@
   <meta name="twitter:image" content="https://musicalcat.com/cards/india.jpg">
   <meta name="twitter:image:alt" content="Bhangra Cat playing a dhol in a field in Punjab.">
   <!-- End social preview -->
-  <title>Bhangra Cat · Musical Cat</title>
+  <title>Bhangra Cat · Play dhol, tumbi and algoza | Musical Cat</title>
   <link rel="icon" type="image/svg+xml" href="../paw.svg">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/Shrikhand.woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=387184e0">
+  <link rel="stylesheet" href="../style.css?v=b00291ee">
 </head>
 <body>
   <main id="stage" data-country="india">
@@ -44,12 +45,12 @@
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6L8 11 13 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div id="countries" role="listbox" aria-label="Choose a cat" hidden>
-          <button role="option" tabindex="-1" value="india" aria-selected="true"><span>India</span><small>Bhangra Cat</small></button>
-          <button role="option" tabindex="-1" value="china" aria-selected="false"><span>China</span><small>Lantern Cat</small></button>
-          <button role="option" tabindex="-1" value="mexico" aria-selected="false"><span>Mexico</span><small>Mariachi Cat</small></button>
-          <button role="option" tabindex="-1" value="nigeria" aria-selected="false"><span>Nigeria</span><small>Afrobeat Cat</small></button>
-          <button role="option" tabindex="-1" value="ireland" aria-selected="false"><span>Ireland</span><small>Celtic Cat</small></button>
-          <button role="option" tabindex="-1" value="korea" aria-selected="false"><span>South Korea</span><small>K-Pop Cat</small></button>
+          <a role="option" tabindex="-1" href="../in/" data-kit="india" aria-selected="true"><span>India</span><small>Bhangra Cat</small></a>
+          <a role="option" tabindex="-1" href="../cn/" data-kit="china" aria-selected="false"><span>China</span><small>Lantern Cat</small></a>
+          <a role="option" tabindex="-1" href="../mx/" data-kit="mexico" aria-selected="false"><span>Mexico</span><small>Mariachi Cat</small></a>
+          <a role="option" tabindex="-1" href="../ng/" data-kit="nigeria" aria-selected="false"><span>Nigeria</span><small>Afrobeat Cat</small></a>
+          <a role="option" tabindex="-1" href="../ie/" data-kit="ireland" aria-selected="false"><span>Ireland</span><small>Celtic Cat</small></a>
+          <a role="option" tabindex="-1" href="../kr/" data-kit="korea" aria-selected="false"><span>South Korea</span><small>K-Pop Cat</small></a>
         </div>
       </div>
       </div>
@@ -74,9 +75,14 @@
       <div class="landscape"></div>
       <div class="kite kite-a" aria-hidden="true"><svg viewBox="0 0 180 205"><path d="M0 199 Q37 177 66 140T134 77" fill="none" stroke="#b7764f" stroke-width="1.6"/><g transform="rotate(24 132 50)"><path d="M132 8 L170 49 132 91 94 49Z" fill="#fd6477"/><path d="M132 8V91L170 49Z" fill="#ea405c"/><path d="M118 76Q132 70 146 76L132 91ZM132 30L96 51 94 49 132 8 170 49 168 51Z" fill="#ffac38"/><path d="M94 49Q132 9 170 49 M132 8V91" stroke="#ac4938" fill="none" stroke-width="1.3"/><path d="M132 88L145 104Q132 101 119 104Z" fill="#f25062"/></g><path fill="#ff9e21" d="M80 114L85 120 93 119 94 129 85 125 77 127Z"/><path fill="#fa5259" d="M55 139L59 146 69 145 68 155 58 150 49 151Z"/></svg></div>
       <div class="kite kite-b" aria-hidden="true"><svg viewBox="0 0 160 174"><path d="M159 169 Q118 142 93 106T48 66" fill="none" stroke="#ac7957" stroke-width="1.4"/><g transform="rotate(-19 40 46)"><path d="M40 4 L78 45 40 87 2 45Z" fill="#3bbcb0"/><path d="M40 4V87L78 45Z" fill="#119b9f"/><path d="M2 45L40 10 78 45 40 33Z M40 84L54 98Q40 96 26 98Z" fill="#ffab28"/><path d="M2 45Q40 4 78 45M40 4V87" stroke="#377979" fill="none" stroke-width="1.3"/></g><path fill="#fb6a56" d="M81 102L89 102 95 94 100 105 91 106 85 113Z"/><path fill="#19a8a1" d="M109 134L115 132 122 125 126 134 118 136 112 143Z"/></svg></div>
-      <div class="dancer" data-instrument="dhol">
+      <div class="dancer" data-instrument="dhol" data-pose="0">
         <svg id="cat" viewBox="0 0 760 600" aria-hidden="true" fill="#ff9b30" stroke="#382015" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <defs>
+            <g id="mitten">
+              <path d="M-39 10C-50 -9 -34 -31 -18 -30C-5 -45 14 -42 23 -29C43 -27 49 -6 39 12C32 30 15 40 -9 36C-25 35 -37 25 -39 10Z" fill="#fff7e3" stroke-width="6"/>
+              <path d="M-18 -30Q-25 -21 -20 -13M22 -29Q12 -26 13 -14" stroke-width="4.5" fill="none"/>
+              <path d="M32 19Q10 27 -8 19Q-24 16 -34 14Q-25 31 -5 33Q19 35 32 19Z" fill="#f7d2a9" stroke="none"/>
+            </g>
             <path id="star" d="M0 -24Q3 -4 18 0Q3 4 0 24Q-3 4 -18 0Q-3 -4 0 -24Z"/>
             <g id="note"><ellipse rx="14" ry="10" transform="rotate(-22)"/><path d="M7 0V-48Q10 -53 15 -48Q20 -38 30 -32Q42 -22 32 -8Q34 -25 15 -27V-2Z"/></g>
             <g id="notes"><ellipse rx="13" ry="10" transform="rotate(-24)"/><ellipse cx="40" cy="-6" rx="13" ry="10" transform="rotate(-24 40 -6)"/><path d="M6 0V-47Q6 -50 9 -51L43 -59Q46 -60 46 -56V-6H38V-40L14 -35V-1Z"/></g>
@@ -169,6 +175,20 @@
               <use href="#motif" transform="translate(299 338)"/><use href="#motif" transform="translate(457 352)"/>
               </g>
               <g id="outfit"></g>
+              <g class="costume">
+                <path d="M280 332Q310 310 380 310T479 330L491 412L510 477Q431 504 251 474L269 396Z" fill="#fff8dc"/>
+                <path d="M264 338L284 315H348L369 417L323 457L259 433Z M418 313H469L492 339L498 432L437 457L394 415Z" fill="#009f9c"/>
+                <path d="M278 340L272 422L321 441L356 412L340 323M426 323L406 412L441 442L486 422L480 343" stroke="#ffbc21" stroke-width="9" fill="none"/>
+                <path d="M275 409L320 430L346 408L334 335M437 320L420 409L443 430L484 414" stroke="#fff485" stroke-width="4" stroke-dasharray="2 10" fill="none"/>
+                <path d="M263 447Q383 473 496 448L504 472Q375 496 255 467Z" fill="#f52668" stroke-width="4"/>
+                <path d="M278 457Q368 478 493 461" stroke="#ffd530" stroke-width="6" stroke-dasharray="8 9" fill="none"/>
+                <use href="#motif" transform="translate(311 355) scale(1.4)"/>
+                <use href="#motif" transform="translate(445 357) scale(1.4)"/>
+                <use href="#motif" transform="translate(319 391)"/>
+                <use href="#motif" transform="translate(442 392)"/>
+                <circle cx="381" cy="354" r="5" fill="#f8c040" stroke-width="3"/>
+                <circle cx="381" cy="382" r="5" fill="#f8c040" stroke-width="3"/>
+              </g>
               <g id="head">
                 <g id="scarf" transform="translate(19 -19) rotate(7 229 194)">
                   <path d="M281 157C208 152 218 241 140 211L155 239L132 255C207 303 226 211 285 236Z" fill="#f6346c"/>
@@ -258,13 +278,14 @@
                   </g>
                 </g>
               </g>
+              <g id="ensemble"></g>
             </g>
           </g>
         </svg>
         <div id="shout" aria-hidden="true"></div>
         <div id="bursts" aria-hidden="true"></div>
-        <button class="hit hit-l" tabindex="-1" aria-label="Play bass drum" data-hit="0"></button>
-        <button class="hit hit-r" tabindex="-1" aria-label="Play treble drum" data-hit="1"></button>
+        <button class="hit hit-l" tabindex="-1" aria-label="Play Dhol Bass" data-hit="0"></button>
+        <button class="hit hit-r" tabindex="-1" aria-label="Play Dhol Treble" data-hit="1"></button>
         <button class="hit hit-head" tabindex="-1" aria-label="Meow" data-hit="6"></button>
       </div>
     </section>
@@ -293,13 +314,110 @@
         </button>
       </div>
       <div class="keyboard">
-        <div class="pads"></div>
+        <div class="pads">
+          <button class="pad" data-hit="0" style="--color:#ffbd56" aria-label="Dhol Bass (A)" aria-keyshortcuts="A">
+            <kbd>A</kbd>
+            <svg viewBox="0 0 88 68" stroke="#392217" fill="#392217" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-19 44 36)">
+    <path fill="#c96424" d="M23 13H66Q84 37 66 58H23Z"/>
+    <path fill="#fd9844" d="M27 13H66Q73 22 74 31H30Z" stroke="none"/>
+    <path fill="#f1455b" d="M57 13H66Q84 36 66 58H57Q74 35 57 13Z"/>
+    <path d="M27 13L43 57L41 13L58 57L56 13" fill="none" stroke-width="4"/>
+    <path d="M27 13L43 57L41 13L58 57L56 13" fill="none" stroke="#fff3c6" stroke-width="1.8"/>
+    <ellipse cx="23" cy="35.5" rx="15" ry="22.5" fill="#ffc645"/>
+    <ellipse cx="21" cy="35.5" rx="11.5" ry="19.5" fill="#fff0c7" stroke-width="2"/>
+    <path d="M16 27Q16 24 20 22" fill="none" stroke="#ebab56" stroke-width="3"/>
+    <path d="M66 17L76 29 82 23Z" fill="#0ab7ad" stroke-width="2"/>
+    <circle cx="67" cy="18" r="3.5" fill="#ffcb33" stroke-width="2"/>
+  </g></svg>
+            <span>Dhol Bass</span>
+          </button>
+          <button class="pad" data-hit="1" style="--color:#ff946a" aria-label="Dhol Treble (D)" aria-keyshortcuts="D">
+            <kbd>D</kbd>
+            <svg viewBox="0 0 88 68" stroke="#392217" fill="#392217" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(88 0) scale(-1 1)">
+  <g transform="rotate(-19 44 36)">
+    <path fill="#bf4d21" d="M23 13H66Q84 37 66 58H23Z"/>
+    <path fill="#fd9844" d="M27 13H66Q73 22 74 31H30Z" stroke="none"/>
+    <path fill="#069a9c" d="M57 13H66Q84 36 66 58H57Q74 35 57 13Z"/>
+    <path d="M27 13L43 57L41 13L58 57L56 13" fill="none" stroke-width="4"/>
+    <path d="M27 13L43 57L41 13L58 57L56 13" fill="none" stroke="#fff3c6" stroke-width="1.8"/>
+    <ellipse cx="23" cy="35.5" rx="15" ry="22.5" fill="#ffc645"/>
+    <ellipse cx="21" cy="35.5" rx="11.5" ry="19.5" fill="#fff0c7" stroke-width="2"/>
+    <path d="M16 27Q16 24 20 22" fill="none" stroke="#ebab56" stroke-width="3"/>
+    <path d="M66 17L76 29 82 23Z" fill="#0ab7ad" stroke-width="2"/>
+    <circle cx="67" cy="18" r="3.5" fill="#ffcb33" stroke-width="2"/>
+  </g></g></svg>
+            <span>Dhol Treble</span>
+          </button>
+          <button class="pad pitched" data-hit="2" style="--color:#ff98b6" aria-label="Tumbi (1–0)" aria-keyshortcuts="1 2 3 4 5 6 7 8 9 0">
+            <kbd>1–0</kbd>
+            <svg viewBox="0 0 88 68" stroke="#392217" fill="#392217" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 44L61 6 68 13 32 51Z" fill="#bf5825"/>
+    <path d="M57 6L70 20M50 13L62 26" stroke-width="4"/>
+    <path d="M31 36Q51 48 32 62Q14 70 11 51Q9 34 31 36Z" fill="#ee5625"/>
+    <ellipse cx="29" cy="46" rx="14" ry="12" transform="rotate(-39 29 46)" fill="#ffd054"/>
+    <path d="M24 49L64 10" stroke="#ffebaa" stroke-width="2"/>
+    <path d="M22 45L31 54"/>
+    <path d="M66 13Q80 12 76 26L82 29 72 33 70 25Q76 16 65 16" stroke-width="2" fill="#0ab7a9"/>
+    <circle cx="67" cy="11" r="4" fill="#ee3a6a"/>
+    <path d="M18 25L12 22M22 19L20 14" stroke-width="3.5"/></svg>
+            <span>Tumbi</span>
+          </button>
+          <button class="pad" data-hit="3" style="--color:#7edcd0" aria-label="Chimta (F)" aria-keyshortcuts="F">
+            <kbd>F</kbd>
+            <svg viewBox="0 0 88 68" stroke="#392217" fill="#392217" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(39 44 33)">
+      <path d="M40 49L26 2H33L44 41L55 2H62L48 49Q44 59 40 49Z" fill="#afc8c3"/>
+      <circle cx="44" cy="56" r="7" fill="none"/><path d="M25 19L37 14M54 14L65 19M30 31L43 27M49 27L60 31"/>
+      <g fill="#ffe16c" stroke-width="2.3"><ellipse cx="27" cy="17" rx="4" ry="5"/><ellipse cx="31" cy="30" rx="4" ry="5"/><ellipse cx="62" cy="17" rx="4" ry="5"/><ellipse cx="58" cy="30" rx="4" ry="5"/>
+      <circle cx="44" cy="48" r="4.5" fill="#f64366"/></g>
+    </g>
+    <path d="M78 41L83 45M71 49L73 55M35 10L33 4M27 15L21 13"/></svg>
+            <span>Chimta</span>
+          </button>
+          <button class="pad pitched" data-hit="4" style="--color:#b7b1fb" aria-label="Algoza (Q–P)" aria-keyshortcuts="Q W E R T Y U I O P">
+            <kbd>Q–P</kbd>
+            <svg viewBox="0 0 88 68" stroke="#392217" fill="#392217" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(45 42 34)">
+      <g transform="translate(32,34) rotate(8)">
+        <path d="M-5-30H5L6 25L9 30H-9L-6 25Z" fill="#f9b23f"/>
+        <path d="M-6-24H6V-18H-6ZM-6 18H6V24H-6Z" fill="#ef4d49" stroke-width="2"/>
+        <path d="M0-12V12" stroke-dasharray=".3 7" stroke-width="3.7"/>
+        </g><g transform="translate(52,34) rotate(-8)">
+        <path d="M-5-30H5L6 25L9 30H-9L-6 25Z" fill="#f9b23f"/>
+        <path d="M-6-24H6V-18H-6ZM-6 18H6V24H-6Z" fill="#0cb6a0" stroke-width="2"/>
+        <path d="M0-12V12" stroke-dasharray=".3 7" stroke-width="3.7"/>
+        </g>
+    </g>
+    <path d="M21 19L16 17M27 12L24 6M69 46L75 49"/></svg>
+            <span>Algoza</span>
+          </button>
+          <button class="pad" data-hit="5" style="--color:#fdc749" aria-label="Clap (H)" aria-keyshortcuts="H">
+            <kbd>H</kbd>
+            <svg viewBox="0 0 88 68" stroke="#392217" fill="#392217" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 40L14 17Q15 11 20 15L20 26L31 6Q37 3 37 10L33 22L41 11Q47 9 47 15L35 43L25 56Q12 52 11 40Z" fill="#ffa131"/>
+    <path d="M26 52Q20 47 23 36L29 20Q32 14 36 19L33 32L49 9Q54 6 55 12L45 30L61 11Q67 9 67 15L52 36L68 20Q74 18 74 24L57 43L71 34Q78 33 76 40L58 56Q42 69 26 52Z" fill="#ffe079"/>
+    <path d="M40 39Q49 44 43 51M8 29L3 25M13 10L9 5M65 57L71 61M77 49L83 51" fill="none"/></svg>
+            <span>Clap</span>
+          </button>
+          <button class="pad" data-hit="6" style="--color:#ff93b1" aria-label="Meow (Space)" aria-keyshortcuts="Space">
+            <kbd>Space</kbd>
+            <svg viewBox="0 0 88 68" stroke="#392217" fill="#392217" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36Q10 20 16 10Q21 7 32 18Q44 15 56 18Q69 7 73 11Q78 20 76 36Q83 60 44 61Q5 60 12 36Z" fill="#ff9f35"/>
+    <path d="M15 29L18 15L27 22ZM62 22L70 15L72 29Z" fill="#fb7d75" stroke-width="1.7"/>
+    <path d="M34 19L37 26M44 18V26M54 19L51 26" stroke="#bd5620" stroke-width="4"/>
+    <ellipse cx="44" cy="49" rx="21" ry="10" stroke="none" fill="#fff6d7"/>
+    <path d="M23 37Q28 31 33 37M55 37Q60 31 65 37M36 44Q38 50 44 44Q50 50 52 44M6 40L16 42M7 49L16 47M72 42L82 40M72 47L81 50" fill="none"/>
+    <path d="M40 41L44 45 48 41Z"/><path d="M36 48Q44 62 52 48L44 46Z" fill="#f4465a" stroke-width="2"/></svg>
+            <span>Meow</span>
+          </button>
+        </div>
         <div id="steps" role="group" aria-label="Eight-step sequencer" hidden></div>
       </div>
       <footer class="credit">
         <a id="support" href="https://buymeacoffee.com/sidhantchadda" target="_blank" rel="noopener noreferrer" title="Support Musical Cat on Buy Me a Coffee">
-          <svg id="drink-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></svg>
-          <span id="drink-label"></span>
+          <svg id="drink-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 11Q11 8 15 4M24 10C19 6 26 5 24 2M33 11Q29 8 33 4"/>
+      <path d="M7 19Q8 32 15 43Q24 46 33 43Q40 32 41 19Z" fill="#ed7c41"/>
+      <path d="M32 23Q31 33 25 43L32 42Q37 34 39 22Z" stroke="none" fill="#bf5029"/>
+      <path d="M10 28Q24 33 38 28L36 34Q24 39 12 34Z" fill="#ffdf8c" stroke-width="2"/>
+      <ellipse cx="24" cy="19" rx="19" ry="5" fill="#ffbd76"/>
+      <ellipse cx="24" cy="20" rx="14" ry="2.8" fill="#a64f20" stroke="none"/>
+      <path d="M14 19l6-1" stroke="#ffdf9b" stroke-width="2"/></svg>
+          <span id="drink-label">Buy me a chai</span>
         </a>
       </footer>
     </section>
@@ -349,11 +467,11 @@
       <input id="beat-link" aria-label="Beat link" readonly hidden>
     </div>
   </dialog>
-  <script src="../pads.js"></script>
+  <script src="../pads.js?v=8fedd947"></script>
   <script src="../bank.js"></script>
-  <script src="../music.js?v=6c51cf62"></script>
+  <script src="../music.js?v=5a1956d8"></script>
   <script src="../stage.js?v=5809b357"></script>
-  <script src="../instruments.js?v=82dfdd9b"></script>
+  <script src="../instruments.js?v=a8ac6a4b"></script>
   <script src="../costumes.js"></script>
   <script src="../orchestra.js"></script>
   <script src="../wardrobe.js"></script>
@@ -361,8 +479,9 @@
   <script src="../jig.js"></script>
   <script src="../seoul.js"></script>
   <script src="../drinks.js"></script>
-  <script src="../worlds.js?v=6767f3f3"></script>
-  <script src="../picker.js?v=2e9b6717"></script>
+  <script src="../themes.js?v=2d9355bf"></script>
+  <script src="../worlds.js?v=d2d4522b"></script>
+  <script src="../picker.js?v=51fc625c"></script>
   <script src="../pattern.js?v=1104058d"></script>
   <script src="../share.js?v=ac37016e"></script>
   <script src="../sequencer.js?v=f3565924"></script>

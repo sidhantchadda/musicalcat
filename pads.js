@@ -55,15 +55,19 @@ const pads = [
     <path d="M40 41L44 45 48 41Z"/><path d="M36 48Q44 62 52 48L44 46Z" fill="#f4465a" stroke-width="2"/>`]
 ];
 const shortcuts = new Map();
-document.querySelector('.pads').innerHTML = pads.map(([binding,name,color,drawing],id) => {
+pads.forEach(([binding],id) => {
   const melodic = binding.length === 10;
   const keys = melodic ? [...binding] : [binding];
   keys.forEach((key, index) => shortcuts.set(key, {id, degree: melodic ? index : undefined}));
-  const label = melodic ? binding[0] + '–' + binding.at(-1) : binding;
-  return `
-    <button class="pad${melodic ? ' pitched' : ''}" data-hit="${id}" style="--color:${color}" aria-label="${name} (${label})" aria-keyshortcuts="${keys.join(' ')}">
-      <kbd>${label}</kbd>
-      <svg viewBox="0 0 88 68" stroke="#392217" fill="#392217" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${drawing}</svg>
-      <span>${name}</span>
-    </button>`;
-}).join('');
+});
+
+function padDisplay(kit, theme, i) {
+  const [binding,,,original] = pads[i];
+  const range = binding.length === 10 ? binding[0]+'–'+binding.at(-1) : binding;
+  const name = theme.labels[i];
+  const spoken = kit==='mexico' && i<2 ? 'Vihuela '+(i?'upstroke':'downstroke') : name;
+  const icon = theme.icons?.[i];
+  const drawing = icon ? '<g stroke-width="10">'+icon+'</g>' :
+    (theme.fur ? original.replace('#ff9f35',theme.fur).replace('#bd5620',theme.stripe) : original);
+  return {range, name, spoken, label:spoken+' ('+range+')', drawing};
+}

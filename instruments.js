@@ -1,20 +1,4 @@
 // The same shoulders, tunic and paws can be posed around each instrument.
-byId('head').insertAdjacentHTML('beforebegin', `
-  <g class="costume">
-    <path d="M280 332Q310 310 380 310T479 330L491 412L510 477Q431 504 251 474L269 396Z" fill="#fff8dc"/>
-    <path d="M264 338L284 315H348L369 417L323 457L259 433Z M418 313H469L492 339L498 432L437 457L394 415Z" fill="#009f9c"/>
-    <path d="M278 340L272 422L321 441L356 412L340 323M426 323L406 412L441 442L486 422L480 343" stroke="#ffbc21" stroke-width="9" fill="none"/>
-    <path d="M275 409L320 430L346 408L334 335M437 320L420 409L443 430L484 414" stroke="#fff485" stroke-width="4" stroke-dasharray="2 10" fill="none"/>
-    <path d="M263 447Q383 473 496 448L504 472Q375 496 255 467Z" fill="#f52668" stroke-width="4"/>
-    <path d="M278 457Q368 478 493 461" stroke="#ffd530" stroke-width="6" stroke-dasharray="8 9" fill="none"/>
-    <use href="#motif" transform="translate(311 355) scale(1.4)"/>
-    <use href="#motif" transform="translate(445 357) scale(1.4)"/>
-    <use href="#motif" transform="translate(319 391)"/>
-    <use href="#motif" transform="translate(442 392)"/>
-    <circle cx="381" cy="354" r="5" fill="#f8c040" stroke-width="3"/>
-    <circle cx="381" cy="382" r="5" fill="#f8c040" stroke-width="3"/>
-  </g>`);
-
 const makeFlute = (angle, length, band, side) => `
   <g transform="translate(${side === 0 ? 372 : 388} 296) rotate(${angle})">
     <path d="M-9 0H9L14 ${length-22}L19 ${length-6}Q0 ${length+5} -19 ${length-6}L-14 ${length-22}Z" fill="#ffbd44" stroke-width="5"/>
@@ -39,11 +23,6 @@ const metal = (side) => `
 
 byId('torso').insertAdjacentHTML('beforeend', `
   <defs>
-    <g id="mitten">
-      <path d="M-39 10C-50 -9 -34 -31 -18 -30C-5 -45 14 -42 23 -29C43 -27 49 -6 39 12C32 30 15 40 -9 36C-25 35 -37 25 -39 10Z" fill="#fff7e3" stroke-width="6"/>
-      <path d="M-18 -30Q-25 -21 -20 -13M22 -29Q12 -26 13 -14" stroke-width="4.5" fill="none"/>
-      <path d="M32 19Q10 27 -8 19Q-24 16 -34 14Q-25 31 -5 33Q19 35 32 19Z" fill="#f7d2a9" stroke="none"/>
-    </g>
     <g id="clapper">
       <path d="M279 328Q222 336 220 399Q231 469 340 438L330 369Q297 367 279 328Z" fill="#fffaf0"/>
       <path d="M238 420Q260 435 303 400L316 441Q265 450 238 420Z" stroke="none" fill="#efce9d"/>
@@ -153,7 +132,7 @@ function switchTo(id,force = false) {
   dancer.dataset.pose = id < 2 ? 0 : id;
   document.querySelectorAll('.hit-l,.hit-r').forEach((button,i) => {
     button.dataset.hit = current < 2 ? i : current;
-    button.setAttribute('aria-label','Play '+labels[button.dataset.hit]);
+    button.setAttribute('aria-label','Play '+padDisplay(country,worlds[country],Number(button.dataset.hit)).spoken);
   });
   const target = local ? names[id] : 'ensemble';
   animate(target,[[0,'translateY(23px) scale(.91)'],[.62,'translateY(-5px) scale(1.03)'],[1,'none']],185);

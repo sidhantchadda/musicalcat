@@ -5,7 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffefbc">
-  <meta name="description" content="Jam with six musical cats from India, China, Mexico, Nigeria, Ireland and South Korea. Play on your keyboard or touchscreen, switch cats and sequence your own beat.">
+  <meta name="description" content="Pluck the pipa with the number keys, play the dizi with Q through P or tap the gong. Make a beat with Lantern Cat and send it to a friend.">
+  <link rel="canonical" href="https://musicalcat.com/cn/">
   <!-- Social preview -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Musical Cat">
@@ -23,33 +24,33 @@
   <meta name="twitter:image" content="https://musicalcat.com/cards/china.jpg">
   <meta name="twitter:image:alt" content="Lantern Cat playing a pipa between red lanterns.">
   <!-- End social preview -->
-  <title>Lantern Cat · Musical Cat</title>
+  <title>Lantern Cat · Play pipa, dizi and gong | Musical Cat</title>
   <link rel="icon" type="image/svg+xml" href="../paw.svg">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/Shrikhand.woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=387184e0">
+  <link rel="stylesheet" href="../style.css?v=b00291ee">
 </head>
 <body>
-  <main id="stage" data-country="india">
+  <main id="stage" data-country="china">
     <header>
       <div class="brand">
-      <h1>Bhangra <span>Cat</span><svg viewBox="0 0 38 40" aria-hidden="true"><path d="M4 19L7 2Q8 -1 14 2T15 7L7 20ZM12 24L28 10Q32 7 35 13Q37 17 33 18L14 27ZM16 32L32 30Q36 30 35 36T30 40L16 35Z"/></svg></h1>
+      <h1>Lantern <span>Cat</span><svg viewBox="0 0 38 40" aria-hidden="true"><path d="M4 19L7 2Q8 -1 14 2T15 7L7 20ZM12 24L28 10Q32 7 35 13Q37 17 33 18L14 27ZM16 32L32 30Q36 30 35 36T30 40L16 35Z"/></svg></h1>
       <div class="countries">
-        <button class="pick" id="choose-cat" aria-haspopup="listbox" aria-controls="countries" aria-expanded="false" aria-label="Choose a cat, India">
+        <button class="pick" id="choose-cat" aria-haspopup="listbox" aria-controls="countries" aria-expanded="false" aria-label="Choose a cat, China">
           <svg viewBox="0 0 32 32" aria-hidden="true" stroke="currentColor" stroke-linejoin="round">
             <circle cx="16" cy="16" r="14" fill="#7adeff"/>
             <path d="M3 11Q6 3 15 2L14 7 9 9 10 13 15 15 12 20 11 26 8 23 7 17Z M23 4L18 10 23 13 29 12Q28 7 23 4Z M30 16L23 15 19 19 22 23 21 29Q29 26 30 16Z" stroke-width="1.6" fill="#80d679"/>
             <circle cx="16" cy="16" r="14" fill="none" stroke-width="2.7"/>
           </svg>
-          <span id="country-name">India</span>
+          <span id="country-name">China</span>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6L8 11 13 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div id="countries" role="listbox" aria-label="Choose a cat" hidden>
-          <button role="option" tabindex="-1" value="india" aria-selected="true"><span>India</span><small>Bhangra Cat</small></button>
-          <button role="option" tabindex="-1" value="china" aria-selected="false"><span>China</span><small>Lantern Cat</small></button>
-          <button role="option" tabindex="-1" value="mexico" aria-selected="false"><span>Mexico</span><small>Mariachi Cat</small></button>
-          <button role="option" tabindex="-1" value="nigeria" aria-selected="false"><span>Nigeria</span><small>Afrobeat Cat</small></button>
-          <button role="option" tabindex="-1" value="ireland" aria-selected="false"><span>Ireland</span><small>Celtic Cat</small></button>
-          <button role="option" tabindex="-1" value="korea" aria-selected="false"><span>South Korea</span><small>K-Pop Cat</small></button>
+          <a role="option" tabindex="-1" href="../in/" data-kit="india" aria-selected="false"><span>India</span><small>Bhangra Cat</small></a>
+          <a role="option" tabindex="-1" href="../cn/" data-kit="china" aria-selected="true"><span>China</span><small>Lantern Cat</small></a>
+          <a role="option" tabindex="-1" href="../mx/" data-kit="mexico" aria-selected="false"><span>Mexico</span><small>Mariachi Cat</small></a>
+          <a role="option" tabindex="-1" href="../ng/" data-kit="nigeria" aria-selected="false"><span>Nigeria</span><small>Afrobeat Cat</small></a>
+          <a role="option" tabindex="-1" href="../ie/" data-kit="ireland" aria-selected="false"><span>Ireland</span><small>Celtic Cat</small></a>
+          <a role="option" tabindex="-1" href="../kr/" data-kit="korea" aria-selected="false"><span>South Korea</span><small>K-Pop Cat</small></a>
         </div>
       </div>
       </div>
@@ -70,13 +71,18 @@
         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" aria-hidden="true" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
       </a>
     </header>
-    <section class="scene" aria-label="Tap either side of the dhol to play">
+    <section class="scene" aria-label="Tap the left or right side for the drum or rim">
       <div class="landscape"></div>
       <div class="kite kite-a" aria-hidden="true"><svg viewBox="0 0 180 205"><path d="M0 199 Q37 177 66 140T134 77" fill="none" stroke="#b7764f" stroke-width="1.6"/><g transform="rotate(24 132 50)"><path d="M132 8 L170 49 132 91 94 49Z" fill="#fd6477"/><path d="M132 8V91L170 49Z" fill="#ea405c"/><path d="M118 76Q132 70 146 76L132 91ZM132 30L96 51 94 49 132 8 170 49 168 51Z" fill="#ffac38"/><path d="M94 49Q132 9 170 49 M132 8V91" stroke="#ac4938" fill="none" stroke-width="1.3"/><path d="M132 88L145 104Q132 101 119 104Z" fill="#f25062"/></g><path fill="#ff9e21" d="M80 114L85 120 93 119 94 129 85 125 77 127Z"/><path fill="#fa5259" d="M55 139L59 146 69 145 68 155 58 150 49 151Z"/></svg></div>
       <div class="kite kite-b" aria-hidden="true"><svg viewBox="0 0 160 174"><path d="M159 169 Q118 142 93 106T48 66" fill="none" stroke="#ac7957" stroke-width="1.4"/><g transform="rotate(-19 40 46)"><path d="M40 4 L78 45 40 87 2 45Z" fill="#3bbcb0"/><path d="M40 4V87L78 45Z" fill="#119b9f"/><path d="M2 45L40 10 78 45 40 33Z M40 84L54 98Q40 96 26 98Z" fill="#ffab28"/><path d="M2 45Q40 4 78 45M40 4V87" stroke="#377979" fill="none" stroke-width="1.3"/></g><path fill="#fb6a56" d="M81 102L89 102 95 94 100 105 91 106 85 113Z"/><path fill="#19a8a1" d="M109 134L115 132 122 125 126 134 118 136 112 143Z"/></svg></div>
-      <div class="dancer" data-instrument="dhol">
+      <div class="dancer" data-instrument="world" data-pose="0">
         <svg id="cat" viewBox="0 0 760 600" aria-hidden="true" fill="#ff9b30" stroke="#382015" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
           <defs>
+            <g id="mitten">
+              <path d="M-39 10C-50 -9 -34 -31 -18 -30C-5 -45 14 -42 23 -29C43 -27 49 -6 39 12C32 30 15 40 -9 36C-25 35 -37 25 -39 10Z" fill="#fff7e3" stroke-width="6"/>
+              <path d="M-18 -30Q-25 -21 -20 -13M22 -29Q12 -26 13 -14" stroke-width="4.5" fill="none"/>
+              <path d="M32 19Q10 27 -8 19Q-24 16 -34 14Q-25 31 -5 33Q19 35 32 19Z" fill="#f7d2a9" stroke="none"/>
+            </g>
             <path id="star" d="M0 -24Q3 -4 18 0Q3 4 0 24Q-3 4 -18 0Q-3 -4 0 -24Z"/>
             <g id="note"><ellipse rx="14" ry="10" transform="rotate(-22)"/><path d="M7 0V-48Q10 -53 15 -48Q20 -38 30 -32Q42 -22 32 -8Q34 -25 15 -27V-2Z"/></g>
             <g id="notes"><ellipse rx="13" ry="10" transform="rotate(-24)"/><ellipse cx="40" cy="-6" rx="13" ry="10" transform="rotate(-24 40 -6)"/><path d="M6 0V-47Q6 -50 9 -51L43 -59Q46 -60 46 -56V-6H38V-40L14 -35V-1Z"/></g>
@@ -168,7 +174,31 @@
               <path d="M258 462Q359 493 500 471L491 491Q375 511 260 475Z" fill="#fb345c" stroke-width="4"/>
               <use href="#motif" transform="translate(299 338)"/><use href="#motif" transform="translate(457 352)"/>
               </g>
-              <g id="outfit"></g>
+              <g id="outfit">
+      <path d="M268 330Q380 279 492 330L508 470Q380 513 252 470Z" fill="#ef392e"/>
+      <path d="M263 454Q380 490 497 454M380 319V470" stroke="#ffbd29" stroke-width="11" fill="none"/>
+      <g transform="translate(380 352)" stroke-width="4" fill="#ffc838">
+        <path d="M-25 -5H25V5H-25Z"/><circle cx="-27" r="8"/><circle cx="27" r="8"/><circle r="7" fill="#32c9a1"/></g><g transform="translate(380 390)" stroke-width="4" fill="#ffc838">
+        <path d="M-25 -5H25V5H-25Z"/><circle cx="-27" r="8"/><circle cx="27" r="8"/><circle r="7" fill="#32c9a1"/></g><g transform="translate(380 428)" stroke-width="4" fill="#ffc838">
+        <path d="M-25 -5H25V5H-25Z"/><circle cx="-27" r="8"/><circle cx="27" r="8"/><circle r="7" fill="#32c9a1"/></g>
+      <path d="M271 448L296 454L317 433L338 462" stroke="#ff9733" stroke-width="7" fill="none"/>
+        <use href="#motif" transform="translate(317 404) scale(1.35)"/><g transform="translate(760 0) scale(-1 1)"><path d="M271 448L296 454L317 433L338 462" stroke="#ff9733" stroke-width="7" fill="none"/>
+        <use href="#motif" transform="translate(317 404) scale(1.35)"/></g>
+    </g>
+              <g class="costume">
+                <path d="M280 332Q310 310 380 310T479 330L491 412L510 477Q431 504 251 474L269 396Z" fill="#fff8dc"/>
+                <path d="M264 338L284 315H348L369 417L323 457L259 433Z M418 313H469L492 339L498 432L437 457L394 415Z" fill="#009f9c"/>
+                <path d="M278 340L272 422L321 441L356 412L340 323M426 323L406 412L441 442L486 422L480 343" stroke="#ffbc21" stroke-width="9" fill="none"/>
+                <path d="M275 409L320 430L346 408L334 335M437 320L420 409L443 430L484 414" stroke="#fff485" stroke-width="4" stroke-dasharray="2 10" fill="none"/>
+                <path d="M263 447Q383 473 496 448L504 472Q375 496 255 467Z" fill="#f52668" stroke-width="4"/>
+                <path d="M278 457Q368 478 493 461" stroke="#ffd530" stroke-width="6" stroke-dasharray="8 9" fill="none"/>
+                <use href="#motif" transform="translate(311 355) scale(1.4)"/>
+                <use href="#motif" transform="translate(445 357) scale(1.4)"/>
+                <use href="#motif" transform="translate(319 391)"/>
+                <use href="#motif" transform="translate(442 392)"/>
+                <circle cx="381" cy="354" r="5" fill="#f8c040" stroke-width="3"/>
+                <circle cx="381" cy="382" r="5" fill="#f8c040" stroke-width="3"/>
+              </g>
               <g id="head">
                 <g id="scarf" transform="translate(19 -19) rotate(7 229 194)">
                   <path d="M281 157C208 152 218 241 140 211L155 239L132 255C207 303 226 211 285 236Z" fill="#f6346c"/>
@@ -223,7 +253,35 @@
                 <path d="M379 150L403 184L380 213L357 184Z" fill="#ffcc23" stroke-width="4"/>
                 <path d="M380 168L390 184L380 198L370 184Z" fill="#10b5a7" stroke-width="3"/>
                 </g>
-                <g id="headdress"></g>
+                <g id="headdress">
+      <path d="M258 129C219 133 180 77 205 48C230 16 288 58 298 90Z" fill="#ff5441"/>
+        <path d="M264 113C234 108 206 65 226 59Q246 52 276 87Z" fill="#ffbd28" stroke-width="5"/><g transform="translate(760 0) scale(-1 1)"><path d="M258 129C219 133 180 77 205 48C230 16 288 58 298 90Z" fill="#ff5441"/>
+        <path d="M264 113C234 108 206 65 226 59Q246 52 276 87Z" fill="#ffbd28" stroke-width="5"/></g>
+      <path d="M219 184C194 121 253 66 335 49Q380 19 425 49C507 66 566 121 541 184Q454 208 380 191Q306 208 219 184Z" fill="#e93526"/>
+      <path d="M227 164Q230 66 326 57Q380 20 434 57Q530 66 533 164" stroke="#ffc438" stroke-width="13" fill="none"/>
+      <path d="M221 156Q207 170 216 187Q191 197 211 217Q230 232 248 209Q268 218 284 198Q307 210 326 193Q353 205 380 189Q407 205 434 193Q453 210 476 198Q492 218 512 209Q530 232 549 217Q569 197 544 187Q553 170 539 156Q444 127 380 149Q316 127 221 156Z" fill="#fff8e0"/>
+      <g transform="translate(289 116) rotate(14)">
+        <path d="M-57 -15C-79 -63 -40 -78 -8 -65Q44 -77 59 -24L51 32Q21 80 -32 59Q-77 29 -57 -15Z" fill="#fff6db"/>
+        <circle r="53" fill="#ffb622"/><circle r="43" fill="#16ab9c" stroke-width="5"/>
+        <circle r="33" fill="#fff9d5" stroke-width="4"/><circle cx="4" cy="2" r="26" fill="#332433" stroke="none"/>
+        <circle cx="-5" cy="-8" r="11" fill="white" stroke="none"/><circle cx="15" cy="10" r="5" fill="white" stroke="none"/>
+        <path d="M-59 -14Q-72 -23 -64 -39Q-61 -51 -47 -49Q-44 -67 -21 -63Q-7 -81 12 -65Q39 -66 47 -41Q16 -62 -13 -47Q-39 -34 -59 -14Z" fill="#fff8e0" stroke-width="5"/>
+      </g><g transform="translate(760 0) scale(-1 1)"><g transform="translate(289 116) rotate(14)">
+        <path d="M-57 -15C-79 -63 -40 -78 -8 -65Q44 -77 59 -24L51 32Q21 80 -32 59Q-77 29 -57 -15Z" fill="#fff6db"/>
+        <circle r="53" fill="#ffb622"/><circle r="43" fill="#16ab9c" stroke-width="5"/>
+        <circle r="33" fill="#fff9d5" stroke-width="4"/><circle cx="4" cy="2" r="26" fill="#332433" stroke="none"/>
+        <circle cx="-5" cy="-8" r="11" fill="white" stroke="none"/><circle cx="15" cy="10" r="5" fill="white" stroke="none"/>
+        <path d="M-59 -14Q-72 -23 -64 -39Q-61 -51 -47 -49Q-44 -67 -21 -63Q-7 -81 12 -65Q39 -66 47 -41Q16 -62 -13 -47Q-39 -34 -59 -14Z" fill="#fff8e0" stroke-width="5"/>
+      </g></g>
+      <path d="M380 12Q399 27 392 43L380 64L368 43Q361 27 380 12Z" fill="#ffca43" stroke-width="5"/>
+      <circle cx="380" cy="73" r="29" fill="#ffc133" stroke-width="5"/>
+      <circle cx="380" cy="73" r="16" fill="#15ad9f" stroke-width="4"/>
+      <ellipse cx="375" cy="68" rx="6" ry="5" fill="white" stroke="none"/>
+      <path d="M365 101L380 122L395 101" fill="none" stroke="#ffce32" stroke-width="6"/>
+      <path d="M315 161C320 125 348 125 380 140C412 125 440 125 445 161C466 192 405 207 380 182C355 207 294 192 315 161Z" fill="#ffb727"/>
+      <path d="M380 148C342 115 321 148 339 162Q359 177 380 164Q401 177 421 162C439 148 418 115 380 148Z" fill="#ef4032" stroke-width="5"/>
+      <path d="M346 149Q355 145 363 155M414 149Q405 145 397 155" fill="none"/>
+    </g>
               </g>
               <g id="dhol">
                 <g transform="rotate(8 380 414)">
@@ -258,13 +316,141 @@
                   </g>
                 </g>
               </g>
+              <g id="ensemble">
+  <defs>
+    <g id="dagu">
+      <path d="M-142 0Q-165 66 -135 115C-103 154 103 154 135 115Q165 66 142 0Z" fill="#d82b23"/>
+      <path d="M-139 24Q-148 68 -130 105Q-34 138 88 116Q-6 105 -8 45Z" stroke="none" fill="#f94a2d"/>
+      <path d="M-142 93C-104 135 104 135 142 93L136 114C105 155 -105 155 -136 114Z" fill="#ffad25" stroke-width="5"/>
+      <path d="M-143 0V23C-105 69 105 69 143 23V0" fill="#ffa726" stroke-width="5"/>
+      <ellipse rx="143" ry="36" fill="#ffdeb0"/>
+      <ellipse rx="119" ry="26" fill="#fff2c9" stroke="#e89340" stroke-width="3"/>
+      <path d="M-134 17Q-11 73 134 17" stroke-width="7" stroke-dasharray="1 17" fill="none"/>
+      <path d="M-138 61Q-121 110 -66 86Q-42 74 -36 94M138 61Q121 110 66 86Q42 74 36 94" fill="none" stroke="#ffcf38" stroke-width="7"/>
+      <circle cy="87" r="30" fill="#ffca36" stroke-width="4"/>
+      <circle cy="87" r="20" fill="#129886" stroke-width="4"/>
+      <use href="#motif" transform="translate(0 87) scale(1.7)"/>
+      <g transform="translate(-109 64)" stroke-width="4"><circle r="11" fill="#ffcf47"/><ellipse cy="16" rx="13" ry="17" fill="none"/></g><g transform="translate(109 64)" stroke-width="4"><circle r="11" fill="#ffcf47"/><ellipse cy="16" rx="13" ry="17" fill="none"/></g>
+    </g>
+    <g id="pipa">
+      <path d="M-27 -113L-18 -246Q-37 -276 -22 -298Q0 -307 22 -298Q37 -276 18 -246L27 -113Z" fill="#99491e"/>
+      <path transform="translate(0 -281) scale(1 1)" d="M20 -4L49 -9Q58 -1 49 9L20 4Z" fill="#ffb434" stroke-width="5"/><path transform="translate(0 -270) scale(-1 1)" d="M20 -4L49 -9Q58 -1 49 9L20 4Z" fill="#ffb434" stroke-width="5"/><path transform="translate(0 -259) scale(1 1)" d="M20 -4L49 -9Q58 -1 49 9L20 4Z" fill="#ffb434" stroke-width="5"/><path transform="translate(0 -248) scale(-1 1)" d="M20 -4L49 -9Q58 -1 49 9L20 4Z" fill="#ffb434" stroke-width="5"/>
+      <path d="M-19 -224H19L25 -108C40 -53 110 -38 100 39C89 125 -89 125 -100 39C-110 -38 -40 -53 -25 -108Z" fill="#b25725"/>
+      <path d="M-18 -178H18C24 -34 99 -46 91 34C82 108 -82 108 -91 34C-99 -46 -24 -34 -18 -178Z" fill="#ffbe4c" stroke-width="5"/>
+      <path d="M-74 45Q0 110 74 45Q3 93 -74 45M-46 -24Q-81 -19 -68 13Q-65 -9 -46 -24M46 -24Q81 -19 68 13Q65 -9 46 -24" stroke-width="3" fill="#993d1f"/>
+      <path d="M-19 -222h38" stroke-width="5" stroke="#683a22"/><path d="M-20 -205h40" stroke-width="5" stroke="#683a22"/><path d="M-21 -188h42" stroke-width="5" stroke="#683a22"/><path d="M-22 -171h44" stroke-width="5" stroke="#683a22"/><path d="M-23 -154h46" stroke-width="5" stroke="#683a22"/><path d="M-24 -137h48" stroke-width="5" stroke="#683a22"/><path d="M-25 -120h50" stroke-width="5" stroke="#683a22"/><path d="M-26 -103h52" stroke-width="5" stroke="#683a22"/><path d="M-27 -86h54" stroke-width="5" stroke="#683a22"/><path d="M-28 -69h56" stroke-width="5" stroke="#683a22"/><path d="M-29 -52h58" stroke-width="5" stroke="#683a22"/><path d="M-30 -35h60" stroke-width="5" stroke="#683a22"/>
+      <rect x="-41" y="33" width="82" height="15" rx="6" fill="#86371c" stroke-width="4"/>
+      <path d="M-12 -260L-22.5 39" stroke="#fff8bd" stroke-width="3"/><path d="M-4 -260L-7.5 39" stroke="#fff8bd" stroke-width="3"/><path d="M4 -260L7.5 39" stroke="#fff8bd" stroke-width="3"/><path d="M12 -260L22.5 39" stroke="#fff8bd" stroke-width="3"/>
+      <circle cy="-283" r="12" fill="#28bca6" stroke-width="4"/>
+    </g>
+    <g id="gong">
+  <circle r="110" fill="#cd6721"/>
+  <circle r="98" fill="#ffbe2e" stroke-width="5"/>
+  <circle r="81" fill="#ffdf65" stroke-width="4"/>
+  <path d="M-88 -24A91 91 0 0 1 -14 -90M87 26A91 91 0 0 1 22 89" fill="none" stroke="#fff3ab" stroke-width="8"/>
+  <path d="M-14 -76L0 -45L14 -76Z" transform="rotate(0)" stroke="none" fill="#ffb226"/><path d="M-14 -76L0 -45L14 -76Z" transform="rotate(45)" stroke="none" fill="#ffb226"/><path d="M-14 -76L0 -45L14 -76Z" transform="rotate(90)" stroke="none" fill="#ffb226"/><path d="M-14 -76L0 -45L14 -76Z" transform="rotate(135)" stroke="none" fill="#ffb226"/><path d="M-14 -76L0 -45L14 -76Z" transform="rotate(180)" stroke="none" fill="#ffb226"/><path d="M-14 -76L0 -45L14 -76Z" transform="rotate(225)" stroke="none" fill="#ffb226"/><path d="M-14 -76L0 -45L14 -76Z" transform="rotate(270)" stroke="none" fill="#ffb226"/><path d="M-14 -76L0 -45L14 -76Z" transform="rotate(315)" stroke="none" fill="#ffb226"/>
+  <circle r="39" fill="#f99522" stroke-width="5"/>
+  <circle cy="-5" r="30" fill="#ffcb39" stroke="none"/>
+  <path d="M-22 -10Q-18 -22 -5 -22" stroke="#fffacf" fill="none" stroke-width="8"/></g>
+    <g id="dizi">
+      <rect x="-104" y="-16" width="378" height="32" rx="10" fill="#ffad37" stroke-width="5"/>
+      <path d="M-95 -9H265" stroke="#ffe285" stroke-width="4"/>
+      <rect x="-95" y="-17" width="13" height="34" rx="2" fill="#ed442e" stroke-width="3"/><rect x="-76" y="-17" width="7" height="34" rx="2" fill="#16a598" stroke-width="3"/><rect x="-46" y="-17" width="13" height="34" rx="2" fill="#ed442e" stroke-width="3"/><rect x="20" y="-17" width="7" height="34" rx="2" fill="#16a598" stroke-width="3"/><rect x="197" y="-17" width="13" height="34" rx="2" fill="#ed442e" stroke-width="3"/><rect x="234" y="-17" width="7" height="34" rx="2" fill="#16a598" stroke-width="3"/><rect x="252" y="-17" width="13" height="34" rx="2" fill="#ed442e" stroke-width="3"/>
+      <circle cx="50" r="6" fill="#5a2f11" stroke="none"/><circle cx="75" r="6" fill="#5a2f11" stroke="none"/><circle cx="100" r="6" fill="#5a2f11" stroke="none"/><circle cx="125" r="6" fill="#5a2f11" stroke="none"/><circle cx="150" r="6" fill="#5a2f11" stroke="none"/><circle cx="175" r="6" fill="#5a2f11" stroke="none"/>
+      <ellipse cx="273" rx="5" ry="13" fill="#7b3917" stroke-width="4"/>
+      <g transform="translate(240 23)" color="#ee2f2b">
+        <path d="M0 -4V24" stroke-width="4"/>
+        <path d="M0 8L14 22L0 36L-14 22Z" fill="#24c5ac" stroke-width="4"/>
+        <use href="#tassel" transform="translate(0 42) scale(1.3)"/>
+      </g>
+    </g>
+    <g id="brass">
+      <path d="M6 -97Q-16 -79 -21 -37Q-75 0 -21 37Q-16 79 6 97Z" fill="#ffbb25"/>
+      <ellipse cx="6" rx="24" ry="97" fill="#ffe068"/>
+      <ellipse cx="8" rx="16" ry="69" fill="#efa329" stroke-width="4"/>
+      <path d="M-17 -28Q-56 0 -17 28" stroke="#ffed90" stroke-width="7" fill="none"/>
+      <path d="M-44 -6Q-123 -52 -112 5Q-117 27 -133 39L-115 37L-110 52Q-91 30 -93 4Q-84 -11 -44 13Z" fill="#f33533" stroke-width="5"/>
+    </g>
+  </defs>
+  <g class="pose" id="pose0">
+    <path d="M286 357Q204 400 204 349" fill="none" stroke-width="77"/>
+      <path d="M286 357Q204 400 204 349" fill="none" stroke="var(--coat)" stroke-width="65"/>
+      <path d="M177 375q27 13 54 0" fill="none" stroke="#ffbc2d" stroke-width="10"/><path d="M474 357Q556 400 556 349" fill="none" stroke-width="77"/>
+      <path d="M474 357Q556 400 556 349" fill="none" stroke="var(--coat)" stroke-width="65"/>
+      <path d="M529 375q27 13 54 0" fill="none" stroke="#ffbc2d" stroke-width="10"/>
+    <g id="bigDrum"><use href="#dagu" transform="translate(380 366)"/></g>
+    <g id="drumstick0"><g transform="">
+      <path d="M209 371L159 257" stroke-width="20"/><path d="M209 371L159 257" stroke="#ffb647" stroke-width="10"/>
+      <ellipse cx="158" cy="257" rx="22" ry="18" transform="rotate(64 158 257)" fill="#e63529" stroke-width="5"/>
+      <path d="M147 251L155 245" stroke="#ff9971" stroke-width="5"/>
+      <use href="#mitten" transform="translate(200 350) rotate(15) scale(.88)"/>
+    </g></g><g id="drumstick1"><g transform="translate(760 0) scale(-1 1)">
+      <path d="M209 371L159 257" stroke-width="20"/><path d="M209 371L159 257" stroke="#ffb647" stroke-width="10"/>
+      <ellipse cx="158" cy="257" rx="22" ry="18" transform="rotate(64 158 257)" fill="#e63529" stroke-width="5"/>
+      <path d="M147 251L155 245" stroke="#ff9971" stroke-width="5"/>
+      <use href="#mitten" transform="translate(200 350) rotate(15) scale(.88)"/>
+    </g></g>
+  </g>
+  <g class="pose" id="pose2">
+    <path d="M286 357Q268 434 268 401" fill="none" stroke-width="77"/>
+      <path d="M286 357Q268 434 268 401" fill="none" stroke="var(--coat)" stroke-width="65"/>
+      <path d="M241 427q27 13 54 0" fill="none" stroke="#ffbc2d" stroke-width="10"/><path d="M474 357Q480 400 480 351" fill="none" stroke-width="77"/>
+      <path d="M474 357Q480 400 480 351" fill="none" stroke="var(--coat)" stroke-width="65"/>
+      <path d="M453 377q27 13 54 0" fill="none" stroke="#ffbc2d" stroke-width="10"/>
+    <use href="#pipa" transform="translate(305 418) rotate(68) scale(.98)"/>
+    <g id="pickPipa"><use href="#mitten" transform="translate(254 387) rotate(-18) scale(.88)"/></g>
+    <g id="holdPipa"><use href="#mitten" transform="translate(475 352) rotate(42) scale(.88)"/></g>
+  </g>
+  <g class="pose" id="pose3">
+    <path d="M286 357Q235 400 235 367" fill="none" stroke-width="77"/>
+      <path d="M286 357Q235 400 235 367" fill="none" stroke="var(--coat)" stroke-width="65"/>
+      <path d="M208 393q27 13 54 0" fill="none" stroke="#ffbc2d" stroke-width="10"/><path d="M474 357Q489 400 489 330" fill="none" stroke-width="77"/>
+      <path d="M474 357Q489 400 489 330" fill="none" stroke="var(--coat)" stroke-width="65"/>
+      <path d="M462 356q27 13 54 0" fill="none" stroke="#ffbc2d" stroke-width="10"/>
+    <g id="swingGong">
+      <path d="M368 344L489 308L501 375" fill="none" stroke="#a62b25" stroke-width="10"/>
+      <use href="#gong" transform="translate(417 419) scale(.92)"/>
+    </g>
+    <use href="#mitten" transform="translate(486 312) rotate(14) scale(.88)"/>
+    <g id="gongStick">
+      <path d="M213 379L317 343" stroke-width="23"/><path d="M213 379L317 343" stroke="#ffb030" stroke-width="12"/>
+      <circle cx="323" cy="340" r="28" fill="#f04137"/><path d="M308 336Q310 329 318 327" stroke="#ffa074"/>
+      <use href="#mitten" transform="translate(236 369) rotate(-17) scale(.88)"/>
+    </g>
+  </g>
+  <g class="pose" id="pose4">
+    <path d="M286 357Q325 400 325 327" fill="none" stroke-width="77"/>
+      <path d="M286 357Q325 400 325 327" fill="none" stroke="var(--coat)" stroke-width="65"/>
+      <path d="M298 353q27 13 54 0" fill="none" stroke="#ffbc2d" stroke-width="10"/><path d="M474 357Q530 400 530 322" fill="none" stroke-width="77"/>
+      <path d="M474 357Q530 400 530 322" fill="none" stroke="var(--coat)" stroke-width="65"/>
+      <path d="M503 348q27 13 54 0" fill="none" stroke="#ffbc2d" stroke-width="10"/>
+    <g id="bamboo">
+      <use href="#dizi" transform="translate(380 294) rotate(5)"/>
+      <g id="finger0"><use href="#mitten" transform="translate(317 306) rotate(-10) scale(.88)"/></g>
+      <g id="finger1"><use href="#mitten" transform="translate(527 326) rotate(16) scale(.88)"/></g>
+    </g>
+  </g>
+  <g class="pose" id="pose5">
+    <path d="M286 357Q231 419 231 386" fill="none" stroke-width="77"/>
+      <path d="M286 357Q231 419 231 386" fill="none" stroke="var(--coat)" stroke-width="65"/>
+      <path d="M204 412q27 13 54 0" fill="none" stroke="#ffbc2d" stroke-width="10"/><path d="M474 357Q529 419 529 386" fill="none" stroke-width="77"/>
+      <path d="M474 357Q529 419 529 386" fill="none" stroke="var(--coat)" stroke-width="65"/>
+      <path d="M502 412q27 13 54 0" fill="none" stroke="#ffbc2d" stroke-width="10"/>
+    <g id="clash0"><g transform="">
+      <use href="#brass" transform="translate(300 391) rotate(-11)"/>
+      <use href="#mitten" transform="translate(229 391) rotate(-17) scale(.88)"/>
+    </g></g><g id="clash1"><g transform="translate(760 0) scale(-1 1)">
+      <use href="#brass" transform="translate(300 391) rotate(-11)"/>
+      <use href="#mitten" transform="translate(229 391) rotate(-17) scale(.88)"/>
+    </g></g>
+  </g></g>
             </g>
           </g>
         </svg>
         <div id="shout" aria-hidden="true"></div>
         <div id="bursts" aria-hidden="true"></div>
-        <button class="hit hit-l" tabindex="-1" aria-label="Play bass drum" data-hit="0"></button>
-        <button class="hit hit-r" tabindex="-1" aria-label="Play treble drum" data-hit="1"></button>
+        <button class="hit hit-l" tabindex="-1" aria-label="Play Dagu" data-hit="0"></button>
+        <button class="hit hit-r" tabindex="-1" aria-label="Play Drum Rim" data-hit="1"></button>
         <button class="hit hit-head" tabindex="-1" aria-label="Meow" data-hit="6"></button>
       </div>
     </section>
@@ -293,13 +479,60 @@
         </button>
       </div>
       <div class="keyboard">
-        <div class="pads"></div>
+        <div class="pads">
+          <button class="pad" data-hit="0" style="--color:#ffbd56" aria-label="Dagu (A)" aria-keyshortcuts="A">
+            <kbd>A</kbd>
+            <svg viewBox="0 0 88 68" stroke="#392217" fill="#392217" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="10"><use href="#dagu" transform="translate(44 20) scale(.246)"/><path d="M26 3L44 21M63 4L49 21" fill="none" stroke-width="4"/></g></svg>
+            <span>Dagu</span>
+          </button>
+          <button class="pad" data-hit="1" style="--color:#ff946a" aria-label="Drum Rim (D)" aria-keyshortcuts="D">
+            <kbd>D</kbd>
+            <svg viewBox="0 0 88 68" stroke="#392217" fill="#392217" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="10"><use href="#dagu" transform="translate(44 20) scale(.246)"/><path d="M82 6L70 28M64 6L66 12M83 30L78 32" fill="none" stroke-width="4"/></g></svg>
+            <span>Drum Rim</span>
+          </button>
+          <button class="pad pitched" data-hit="2" style="--color:#ff98b6" aria-label="Pipa (1–0)" aria-keyshortcuts="1 2 3 4 5 6 7 8 9 0">
+            <kbd>1–0</kbd>
+            <svg viewBox="0 0 88 68" stroke="#392217" fill="#392217" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="10"><use href="#pipa" transform="translate(24 45) rotate(50) scale(.198)"/></g></svg>
+            <span>Pipa</span>
+          </button>
+          <button class="pad" data-hit="3" style="--color:#7edcd0" aria-label="Gong (F)" aria-keyshortcuts="F">
+            <kbd>F</kbd>
+            <svg viewBox="0 0 88 68" stroke="#392217" fill="#392217" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="10"><use href="#gong" transform="translate(48 34) scale(.28)"/><path d="M5 62L34 35"/><circle cx="32" cy="36" r="8" fill="#ed4030"/></g></svg>
+            <span>Gong</span>
+          </button>
+          <button class="pad pitched" data-hit="4" style="--color:#b7b1fb" aria-label="Dizi (Q–P)" aria-keyshortcuts="Q W E R T Y U I O P">
+            <kbd>Q–P</kbd>
+            <svg viewBox="0 0 88 68" stroke="#392217" fill="#392217" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="10"><use href="#dizi" transform="translate(28 44) rotate(-37) scale(.23 .36)"/></g></svg>
+            <span>Dizi</span>
+          </button>
+          <button class="pad" data-hit="5" style="--color:#fdc749" aria-label="Cymbals (H)" aria-keyshortcuts="H">
+            <kbd>H</kbd>
+            <svg viewBox="0 0 88 68" stroke="#392217" fill="#392217" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="10"><use href="#brass" transform="translate(34 32) rotate(-15) scale(.26 .29)"/><use href="#brass" transform="translate(54 36) rotate(15) scale(-.26 .29)"/></g></svg>
+            <span>Cymbals</span>
+          </button>
+          <button class="pad" data-hit="6" style="--color:#ff93b1" aria-label="Meow (Space)" aria-keyshortcuts="Space">
+            <kbd>Space</kbd>
+            <svg viewBox="0 0 88 68" stroke="#392217" fill="#392217" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36Q10 20 16 10Q21 7 32 18Q44 15 56 18Q69 7 73 11Q78 20 76 36Q83 60 44 61Q5 60 12 36Z" fill="#ffdfaf"/>
+    <path d="M15 29L18 15L27 22ZM62 22L70 15L72 29Z" fill="#fb7d75" stroke-width="1.7"/>
+    <path d="M34 19L37 26M44 18V26M54 19L51 26" stroke="#ee8937" stroke-width="4"/>
+    <ellipse cx="44" cy="49" rx="21" ry="10" stroke="none" fill="#fff6d7"/>
+    <path d="M23 37Q28 31 33 37M55 37Q60 31 65 37M36 44Q38 50 44 44Q50 50 52 44M6 40L16 42M7 49L16 47M72 42L82 40M72 47L81 50" fill="none"/>
+    <path d="M40 41L44 45 48 41Z"/><path d="M36 48Q44 62 52 48L44 46Z" fill="#f4465a" stroke-width="2"/></svg>
+            <span>Meow</span>
+          </button>
+        </div>
         <div id="steps" role="group" aria-label="Eight-step sequencer" hidden></div>
       </div>
       <footer class="credit">
         <a id="support" href="https://buymeacoffee.com/sidhantchadda" target="_blank" rel="noopener noreferrer" title="Support Musical Cat on Buy Me a Coffee">
-          <svg id="drink-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></svg>
-          <span id="drink-label"></span>
+          <svg id="drink-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 11q-4-3 0-8m21 9q-4-3 0-8" fill="none"/>
+      <path d="M5 38h38l-8 5H13Z" fill="#64cbba"/>
+      <path d="M4 18h40Q39 33 32 35v3H16v-3Q9 32 4 18Z" fill="#fffbed"/>
+      <path d="M5 18q4-7 16-7l-2-5h10l-2 5q12 0 16 7Z" fill="#7ee0c5"/>
+      <path d="M9 23q15 3 30 0" fill="none" stroke="#02958c"/>
+      <path d="M24 22c5-6 10 1 5 5 1 6-7 7-8 3-7 0-6-10 3-8Z" fill="#ff8d9e" stroke-width="1.8"/>
+      <circle cx="24" cy="26" r="2" fill="#ffe091" stroke="none"/></svg>
+          <span id="drink-label">Buy me a jasmine tea</span>
         </a>
       </footer>
     </section>
@@ -349,11 +582,11 @@
       <input id="beat-link" aria-label="Beat link" readonly hidden>
     </div>
   </dialog>
-  <script src="../pads.js"></script>
+  <script src="../pads.js?v=8fedd947"></script>
   <script src="../bank.js"></script>
-  <script src="../music.js?v=6c51cf62"></script>
+  <script src="../music.js?v=5a1956d8"></script>
   <script src="../stage.js?v=5809b357"></script>
-  <script src="../instruments.js?v=82dfdd9b"></script>
+  <script src="../instruments.js?v=a8ac6a4b"></script>
   <script src="../costumes.js"></script>
   <script src="../orchestra.js"></script>
   <script src="../wardrobe.js"></script>
@@ -361,8 +594,9 @@
   <script src="../jig.js"></script>
   <script src="../seoul.js"></script>
   <script src="../drinks.js"></script>
-  <script src="../worlds.js?v=6767f3f3"></script>
-  <script src="../picker.js?v=2e9b6717"></script>
+  <script src="../themes.js?v=2d9355bf"></script>
+  <script src="../worlds.js?v=d2d4522b"></script>
+  <script src="../picker.js?v=51fc625c"></script>
   <script src="../pattern.js?v=1104058d"></script>
   <script src="../share.js?v=ac37016e"></script>
   <script src="../sequencer.js?v=f3565924"></script>

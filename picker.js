@@ -50,10 +50,13 @@ catButton.onkeydown = e => {
 };
 
 for (const option of catOptions) {
-  option.insertAdjacentHTML('afterbegin',catPortrait(option.value));
+  option.insertAdjacentHTML('afterbegin',catPortrait(option.dataset.kit));
   option.onclick = e => {
+    // Keep standard link actions like opening another cat in a new tab.
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
+    e.preventDefault();
     closePicker();
-    changeCat(option.value);
+    changeCat(option.dataset.kit);
     if (e.detail === 0) catButton.focus();
   };
 }
@@ -68,6 +71,11 @@ picker.onkeydown = e => {
   }
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   const index = catOptions.indexOf(e.target);
+  if (e.key === ' ' && index >= 0) {
+    e.preventDefault();
+    if (!e.repeat) catOptions[index].click();
+    return;
+  }
   const count = catOptions.length;
   const next = {
     ArrowDown:(index+1)%count, ArrowUp:(index+count-1)%count,
@@ -78,7 +86,7 @@ picker.onkeydown = e => {
     catOptions[next].focus();
   } else if (/^[a-z]$/i.test(e.key)) {
     const ordered = catOptions.slice(index+1).concat(catOptions.slice(0,index+1));
-    ordered.find(option=>option.value.startsWith(e.key.toLowerCase()) ||
+    ordered.find(option=>option.dataset.kit.startsWith(e.key.toLowerCase()) ||
       option.querySelector('span').textContent.toLowerCase().startsWith(e.key.toLowerCase()))?.focus();
   }
 };
