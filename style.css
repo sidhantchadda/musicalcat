@@ -42,7 +42,7 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 #jam .stop,#jam[aria-pressed=true] .play{display:none}
 #jam[aria-pressed=true] .stop{display:block}
 .scene{flex:auto;min-height:0;position:relative;background:#ffefbc}
-.landscape{position:absolute;inset:0 0 -1px;background:url(punjab.png) center bottom/100% 100% no-repeat}
+.landscape{position:absolute;inset:0 0 -1px;background:url(punjab.webp) center bottom/100% 100% no-repeat}
 .kite{position:absolute;width:min(13vw,24vh);transform-origin:center}
 .kite-a{left:8%;top:35%;animation:drift 8s ease-in-out infinite}
 .kite-b{right:10%;top:31%;animation:drift 7s -2s ease-in-out infinite}
@@ -324,8 +324,8 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 
 [data-country=china]{--pink:#d22622;--paper:#fff5df;--coat:#ee3b2e;--pants:#138e86;--stripe:#ee8937;--fur:#ffdfaf}
 [data-country=mexico]{--pink:#e32247;--paper:#fff6dd;--coat:#303048;--pants:#35334b;--stripe:#656679;--fur:#acafc0}
-[data-country=china] .landscape{background-image:url(lantern.png)}
-[data-country=mexico] .landscape{background-image:url(mariachi.png)}
+[data-country=china] .landscape{background-image:url(lantern.webp)}
+[data-country=mexico] .landscape{background-image:url(mariachi.webp)}
 #stage:not([data-country=india]) :is(.kite,#pagri,#scarf,.costume){display:none}
 #stage:not([data-country=india]) #cat{fill:var(--fur)}
 #stage:not([data-country=india]) :is(#head [fill="#d65e20"],#tail [fill="#ca5923"]){fill:var(--stripe)}
@@ -390,9 +390,9 @@ h1 svg{fill:#f06025;position:absolute;top:-.12em;right:-.55em;width:.54em}
 [data-country=nigeria]{--pink:#00735b;--paper:#fff6d8;--coat:#049886;--pants:#18495d;--stripe:#89432b;--fur:#d38a52}
 [data-country=ireland]{--pink:#08764d;--paper:#fffbe1;--coat:#268250;--pants:#174432;--stripe:#c75b27;--fur:#ffb069}
 [data-country=korea]{--pink:#d41671;--gold:#ff8dce;--paper:#fff2fc;--coat:#9053da;--pants:#634ab8;--stripe:#b184da;--fur:#ffedfc}
-[data-country=nigeria] .landscape{background-image:url(afrobeat.jpg)}
-[data-country=ireland] .landscape{background-image:url(celtic.jpg)}
-[data-country=korea] .landscape{background-image:url(kpop.jpg)}
+[data-country=nigeria] .landscape{background-image:url(afrobeat.webp)}
+[data-country=ireland] .landscape{background-image:url(celtic.webp)}
+[data-country=korea] .landscape{background-image:url(kpop.webp)}
 [data-country=korea] h1{text-shadow:0 .055em #fff}
 [data-country=korea] h1 svg,[data-country=korea] #accents>path{fill:#e41f7f}
 [data-country=korea] .twinkle use:nth-child(even){fill:#00baca}
