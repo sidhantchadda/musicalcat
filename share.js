@@ -254,6 +254,9 @@ function showShareSheet(country,pattern,original) {
     apps.hidden = offline || visible;
     actions.hidden = visible;
     qrPanel.hidden = !visible;
+    // Keep the same copy action and feedback next to the scannable code.
+    if (visible) byId('qr-actions').append(copy);
+    else actions.prepend(copy);
     savedBeats?.showSave(visible || offline ? null : hash);
   }
   async function openCode() {
@@ -262,7 +265,6 @@ function showShareSheet(country,pattern,original) {
       if (!dialog.open || qr.onclick !== openCode) return;
       reset();
       byId('beat-qr').src = src;
-      byId('beat-sheet').href = new URL('../classroom/'+hash,url).href;
       showCode(true);
       back.focus({preventScroll:true});
     } catch {
@@ -272,6 +274,7 @@ function showShareSheet(country,pattern,original) {
   qr.hidden = offline;
   qr.onclick = openCode;
   back.onclick = () => {
+    reset();
     showCode(false);
     qr.focus({preventScroll:true});
   };

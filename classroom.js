@@ -63,6 +63,21 @@ function lessonEmbed({name,url}) {
 <a href="${href}" target="_blank" rel="noopener nofollow">Open the original ${name} grid in a new tab</a>`;
 }
 
+// A pasted link supplies notes only. Never navigate to the pasted host or
+// carry any extra parameters into a worksheet or its QR code.
+function sheetBeatHash(input, page, kits) {
+  const value = input.trim();
+  let hash = value.startsWith('#') ? value : '#'+value;
+  if (/^https?:\/\//i.test(value)) {
+    let link;
+    try { link = new URL(value); } catch { return ''; }
+    if (link.username || link.password || (link.origin!==page.origin &&
+      !['musicalcat.com','www.musicalcat.com'].includes(link.hostname))) return '';
+    hash = incomingBeatHash(link);
+  }
+  return readBeat(hash,kits) ? hash : '';
+}
+
 function mountWorksheet() {
   const element = id => document.getElementById(id);
   const {kits,keys} = JSON.parse(element('kit-data').textContent);
@@ -73,8 +88,18 @@ function mountWorksheet() {
   const qr = element('sheet-qr'), print = element('print-sheet');
   const undo = element('undo'), reset = element('reset');
   const embedCode = element('embed-code'), embedStatus = element('embed-status');
+  const source = element('beat-source'), imported = element('import-beat');
   let country = sheet.kit, revision = 0;
   if (sheet.custom) example.textContent = 'Your beat';
+  if (location.hash==='#teachers') element('teachers').open = true;
+  source.oninput = () => {
+    const hash = sheetBeatHash(source.value,location,kits);
+    imported.hidden = !hash;
+    if (hash) imported.href = hash;
+    else imported.removeAttribute('href');
+    element('import-status').textContent = !hash && source.value.trim()
+      ? 'Use the complete link from Share → Copy link.' : '';
+  };
   print.onclick = () => window.print();
   element('copy-embed').onclick = async () => {
     const version = revision;

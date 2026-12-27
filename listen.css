@@ -1,8 +1,6 @@
 /* Shared classroom type, button, palette and focus styles live in classroom.css. */
 main{max-width:48rem}
 header{max-width:64rem}
-.worksheet{display:flex;gap:.36rem;align-items:center;font-weight:600;text-underline-offset:4px}
-.worksheet svg{width:1.3rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .intro{margin:0 auto 1.25rem}
 .intro h1{font-size:clamp(1.24rem,6.85vw,3.62rem);letter-spacing:-.03em;word-spacing:.035em;line-height:1.13}
 .intro p{font-size:clamp(1.02rem,2vw,1.2rem)}
@@ -82,7 +80,6 @@ button[aria-busy=true] svg{opacity:.65}
 #invite{font-size:.95rem;color:#764c30}
 #manual-copy{width:min(92%,23rem);margin:0 auto .75rem;font:inherit;padding:.35rem .55rem;border:2px solid;border-radius:9px}
 details{padding-inline:.6rem}
-details+details{border-top:0}
 summary{padding:.2rem .45rem}
 details p{padding-inline:.45rem}
 .library section{
@@ -130,8 +127,6 @@ details p{padding-inline:.45rem}
   .result{display:block;min-height:auto;padding:1.33rem .76rem 1.08rem}
   #response,.result:has(#next:not([hidden])) #response{text-align:center;font-size:.99rem}
   #next{margin:.75rem auto 0;padding-block:.47rem}
-  .worksheet{font-size:.91rem;gap:.18rem}
-  .worksheet svg{width:1.1rem}
   .library section{grid-template-columns:repeat(4,minmax(0,1fr));gap:.32rem;padding:.84rem 0 1rem}
   .library h3{grid-column:1/-1;display:flex;align-items:baseline;gap:.5rem;margin-bottom:.45rem}
   .library button{font-size:clamp(.72rem,3vw,.92rem);justify-content:flex-start;border-radius:12px}
@@ -144,7 +139,6 @@ details p{padding-inline:.45rem}
 @media(max-width:360px){
   .choices{padding-inline:.44rem}
   .choices button{font-size:.79rem;min-height:6.1rem}
-  .worksheet{font-size:.8rem}
   .result{padding-inline:.58rem}
   .paws{width:179%;left:-39.5%;bottom:-26%}
   .complete{padding-inline:.4rem}

@@ -50,7 +50,7 @@ There’s a new set each day. **Copy round link** on the results screen saves th
 
 Open the [rhythm worksheet](https://musicalcat.com/classroom/) to mark eight steps on screen or print a sheet for a partner. Choose a cat and start with a blank grid or the player’s example. Tap squares, or use the arrow keys and Enter. On a melody row, type a number or letter from that row to choose the note.
 
-Scan the QR code or select **Open sequencer** to hear the result. Changes made in pencil need to be entered by hand. To print a loop you already made, choose **Share → QR code → Beat sheet** in the sequencer. QR codes are generated on your device.
+Scan the QR code or select **Open sequencer** to hear the result. Changes made in pencil need to be entered by hand. To print an existing loop, choose **Share → Copy link** in the sequencer. Open [Class tips and printable pack](https://musicalcat.com/classroom/#teachers), paste the link under **Make a sheet from a beat** and choose **Open beat sheet**. The new sheet opens in a separate tab. QR codes are generated on your device.
 
 To put a playable grid on a class website, choose **Class tips and printable pack → Copy embed code** on the worksheet. Paste it into an HTML block that accepts iframes. Each visitor gets a fresh copy of that grid. The link below the player opens the original in a new tab. Use **Share → Copy link** to keep edits. Embedded players skip Cloudflare Web Analytics and the saved beat library.
 

@@ -99,6 +99,11 @@ article p,details p{margin-top:.68rem;font-size:1.04rem;line-height:1.48;font-we
 details{border-block:2px dashed #d1b682;padding:1rem 1.25rem;background:#fff5d8b3}
 summary{cursor:pointer;font-size:1.13rem;font-weight:600}
 details p{max-width:51rem;margin:.8rem auto}
+#teachers{scroll-margin-top:1rem}
+#beat-source{display:block;width:100%;margin:.55rem 0 .35rem;padding:.6rem .8rem;border:2px solid #916f58;border-radius:.75rem;background:#fffdf6;color:inherit;font:inherit}
+#beat-source:focus{outline:3px solid #047f7a;outline-offset:2px}
+#import-beat{font-weight:600;text-underline-offset:3px}
+#import-status{color:#913715}
 #copy-embed{font-weight:650;text-decoration:underline;text-underline-offset:.15em;min-height:2rem}
 #embed-status{font-weight:600;color:#016763}
 #embed-code{width:100%;max-width:51rem;margin:0 auto 1rem;border:2px solid var(--ink);border-radius:.7rem;font-size:1rem;padding:.6rem;color:inherit;background:#fffdf5}

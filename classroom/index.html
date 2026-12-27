@@ -23,7 +23,7 @@
   <meta name="apple-mobile-web-app-title" content="Musical Cat">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/Shrikhand.woff2" crossorigin>
-  <link rel="stylesheet" href="../classroom.css?v=5ee0bf68">
+  <link rel="stylesheet" href="../classroom.css?v=0909b8c2">
   <link rel="stylesheet" href="../paper.css?v=fb03170c" media="print">
 </head>
 <body>
@@ -340,13 +340,20 @@
         <p>Keep the loop playing and pick another country. Which instrument changed the most? Which parts of the rhythm stayed the same?</p>
       </article>
     </section>
-    <details>
+    <details id="teachers">
       <summary>Class tips and printable pack</summary>
-      <p><a href="musical-cat-classroom.pdf" target="_blank" rel="noopener"><strong>Open the classroom pack (PDF, 8 pages)</strong></a> for all six blank sheets, a listening game and its answer key. It opens in a new tab so you can keep this beat.</p>
-      <p>Allow about ten minutes. You’ll need a pencil and a sheet for each person. One phone, tablet or computer per pair is enough. With no devices, take turns pointing at the columns while your partner claps.</p>
+      <p><a href="musical-cat-classroom.pdf" target="_blank" rel="noopener"><strong>Open the classroom pack (PDF, 8 pages)</strong></a> for a teacher guide, a listening game with an answer key and six blank rhythm sheets.</p>
+      <p><strong>Guess the instrument · 5 minutes.</strong> Print page 2 and open <a href="../guess-the-instrument/#rg23" target="_blank" rel="noopener">the six sounds on the sheet</a>. This round stays the same even when the daily game changes.</p>
+      <p>Play each sound twice. Give everyone time to circle a picture or hold up one, two or three fingers. After the vote, choose an answer and replay the choices. Which sound rang longest? Which sounded like a shake?</p>
+      <p>For another set, try the <a href="../guess-the-instrument/" target="_blank" rel="noopener">daily game</a>. Copy the round link on the results screen to keep those questions without your answers.</p>
+      <p><strong>Pass the Beat · 10 minutes.</strong> Print one rhythm sheet per person from pages 3 to 8, or use the grid above. With paper and pencils, pairs can point to the columns and clap without a device.</p>
       <p><strong>To start simply,</strong> use just the top two rows. If the class gets lost, lower the tempo with the minus button and say the counts together. To add a challenge, ask partners to leave one whole beat silent.</p>
       <p><strong>For a melody,</strong> move to a square with the arrow keys and type a number or a letter from its row. On paper, write the key in the square. Two marks in the same column sound together.</p>
-      <p><strong>To bring your own loop,</strong> open Share in the sequencer, choose the QR icon and select Beat sheet. The printed code opens that version of the loop. Pencil edits need to be entered on the grid.</p>
+      <p><label for="beat-source"><strong>Make a sheet from a beat.</strong> Choose Share → Copy link in the sequencer, then paste the link here. Your sheet opens in a new tab.</label>
+        <input id="beat-source" placeholder="Paste a Musical Cat beat link" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="import-status">
+        <span id="import-status" role="status"></span>
+        <a id="import-beat" target="_blank" rel="noopener" hidden>Open beat sheet ↗</a>
+      </p>
       <p><button id="copy-embed" type="button">Copy embed code</button> to put this playable grid on a class website. Each student can change their own copy. <span id="embed-status" role="status"></span></p>
       <textarea id="embed-code" aria-label="Player embed code" readonly hidden rows="5"></textarea>
     </details>
@@ -354,8 +361,8 @@
   <footer><a href="../">Play Musical Cat</a><span aria-hidden="true">·</span><a href="../guess-the-instrument/">Guess the instrument</a></footer>
   <script type="application/json" id="kit-data">{"kits":{"india":{"name":"Bhangra Cat","place":"India","labels":["Dhol Bass","Dhol Treble","Tumbi","Chimta","Algoza","Clap","Meow"]},"china":{"name":"Lantern Cat","place":"China","labels":["Dagu","Drum Rim","Pipa","Gong","Dizi","Cymbals","Meow"]},"mexico":{"name":"Mariachi Cat","place":"Mexico","labels":["Strum ↓","Strum ↑","Trumpet","Maracas","Violin","Guitarrón","Meow"]},"nigeria":{"name":"Afrobeat Cat","place":"Nigeria","labels":["Low Drum","High Drum","Guitar","Shekere","Sax","Agogo","Meow"]},"ireland":{"name":"Celtic Cat","place":"Ireland","labels":["Bodhrán","Rim Tap","Fiddle","Bones","Whistle","Harp","Meow"]},"korea":{"name":"K-Pop Cat","place":"South Korea","labels":["Kick","Snare","Synth","Bass","Vocal","Hi-hat","Meow"]}},"keys":["A","D","1234567890","F","QWERTYUIOP","H","Space"]}</script>
   <script src="../pattern.js?v=1104058d"></script>
-  <script src="../share.js?v=6410de46"></script>
-  <script src="../classroom.js?v=1838d0ea"></script>
+  <script src="../share.js?v=308c092c"></script>
+  <script src="../classroom.js?v=fa6ac4a0"></script>
   <!-- Keep Cloudflare Web Analytics off previews, offline copies and embedded players. -->
   <script>
     if (window.self === window.top && (location.hostname === 'musicalcat.com' || location.hostname === 'www.musicalcat.com')) {
